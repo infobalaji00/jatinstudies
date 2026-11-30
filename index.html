@@ -155,6 +155,59 @@ dialog{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px)}
   .fsbtn{padding:9px 12px}
 }
 
+/* VLC-style video player: always dark, orange accent */
+dialog#vlc{padding:0;border:0;background:#000;color:#fff;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;overflow:hidden}
+dialog#vlc::backdrop{background:#000;backdrop-filter:none}
+@media (min-width:900px) and (min-height:560px){dialog#vlc{width:min(1100px,94vw);height:min(82vh,720px);margin:auto;border-radius:18px}}
+.vp{--vo:#FF8800;position:absolute;inset:0;background:#000;overflow:hidden;-webkit-user-select:none;user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
+.vp video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.vp.fill video{object-fit:cover}
+.vp.stretch video{object-fit:fill}
+.vdim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+.vtap{position:absolute;inset:0;touch-action:none}
+.vflash{position:absolute;top:0;bottom:0;width:34%;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .2s;font:700 1.1rem var(--body);background:radial-gradient(closest-side,rgba(255,255,255,.22),transparent)}
+.vflash.l{left:0}.vflash.r{right:0}.vflash.on{opacity:1}
+.vspin{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border:4px solid rgba(255,255,255,.25);border-top-color:var(--vo);border-radius:50%;opacity:0;pointer-events:none;animation:vspin .8s linear infinite}
+.vspin.on{opacity:1}
+@keyframes vspin{to{transform:rotate(360deg)}}
+.vtoast{position:absolute;left:50%;top:16%;transform:translateX(-50%);max-width:90%;background:rgba(0,0,0,.7);padding:8px 16px;border-radius:12px;font:600 .95rem var(--body);opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap;font-variant-numeric:tabular-nums}
+.vtoast.on{opacity:1}
+.vui{position:absolute;inset:0;pointer-events:none;transition:opacity .25s}
+.vui *{pointer-events:none}
+.vui button,.vui input{pointer-events:auto}
+.vui.hide{opacity:0}
+.vui.hide button,.vui.hide input{pointer-events:none}
+.vtop{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:6px;padding:max(8px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 26px max(12px,env(safe-area-inset-left,0px));background:linear-gradient(rgba(0,0,0,.78),transparent)}
+.vtitle{flex:1;min-width:0;font:600 1rem var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vbtn{width:46px;height:46px;border:0;border-radius:50%;background:transparent;color:#fff;display:grid;place-items:center;flex:none;font:700 .95rem var(--display);padding:0}
+.vbtn svg{width:26px;height:26px}
+.vbtn:active{background:rgba(255,255,255,.2)}
+.vplay{width:62px;height:62px;background:var(--vo);color:#fff}
+.vplay svg{width:32px;height:32px}
+.vplay:active{background:#ffa033}
+.vbot{position:absolute;left:0;right:0;bottom:0;padding:36px max(14px,env(safe-area-inset-right,0px)) max(8px,env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.vseek{display:flex;align-items:center;gap:10px}
+.vt{font:500 .8rem var(--body);font-variant-numeric:tabular-nums;min-width:3.4em;text-align:center;color:#fff;background:none;border:0;padding:6px 0}
+input.vrange{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:30px;background:transparent;margin:0;--p:0%;--b:0%}
+input.vrange::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--vo) var(--p),rgba(255,255,255,.6) var(--p),rgba(255,255,255,.6) var(--b),rgba(255,255,255,.25) var(--b))}
+input.vrange::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--vo);margin-top:-6px;border:0}
+input.vrange::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--vo) var(--p),rgba(255,255,255,.6) var(--p),rgba(255,255,255,.6) var(--b),rgba(255,255,255,.25) var(--b))}
+input.vrange::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--vo);border:0}
+input.vrange:focus-visible{outline:2px solid var(--vo);outline-offset:2px}
+.vrow{display:flex;align-items:center;margin-top:2px}
+.vc{flex:1;display:flex;align-items:center;gap:2px;min-width:0}
+.vc.mid{flex:none;gap:4px;justify-content:center}
+.vc.end{justify-content:flex-end}
+.vmenu{position:absolute;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(max(8px,env(safe-area-inset-bottom,0px)) + 112px);display:none;flex-wrap:wrap;gap:5px;max-width:min(94vw,380px);background:rgba(22,22,22,.95);border-radius:16px;padding:8px}
+.vmenu.on{display:flex}
+.vui .vmenu.on{pointer-events:auto}
+.vchip{border:0;border-radius:999px;padding:9px 11px;background:rgba(255,255,255,.12);color:#fff;font:600 .85rem var(--body)}
+.vchip[aria-pressed=true]{background:var(--vo);color:#000}
+.vunlock{position:absolute;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:none;align-items:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;background:rgba(0,0,0,.75);color:#fff;font:600 .9rem var(--body)}
+.vunlock svg{width:20px;height:20px}
+.vunlock.on{display:inline-flex}
+@media (max-width:380px){.vbtn{width:40px;height:40px}.vbtn svg{width:24px;height:24px}.vplay{width:56px;height:56px}.vplay svg{width:30px;height:30px}}
+
 @media (max-width:760px){
   .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
   .tile,.tile:nth-child(-n+2){grid-column:span 1;min-height:190px}
@@ -188,6 +241,48 @@ dialog{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px)}
   </div>
   <div class="frame video" id="player-frame"></div>
   <p class="dnote">Not playing? <a id="player-drive" href="#" target="_blank" rel="noopener">Open it in Drive</a>. If Drive says you need access, tell the owner.</p>
+</dialog>
+
+<dialog id="vlc" aria-label="Video player">
+  <div class="vp" id="vp">
+    <video id="vv" playsinline webkit-playsinline preload="auto"></video>
+    <div class="vdim" id="vdim"></div>
+    <div class="vtap" id="vtap"></div>
+    <div class="vflash l" id="vfl"><span></span></div>
+    <div class="vflash r" id="vfr"><span></span></div>
+    <div class="vspin" id="vspin"></div>
+    <div class="vtoast" id="vtoast" role="status"></div>
+    <div class="vui" id="vui">
+      <div class="vtop">
+        <button class="vbtn" id="vback" type="button" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="vtitle" id="vtitle"></div>
+      </div>
+      <div class="vmenu" id="vmenu"></div>
+      <div class="vbot">
+        <div class="vseek">
+          <span class="vt" id="vcur">0:00</span>
+          <input class="vrange" id="vseek" type="range" min="0" max="1000" step="1" value="0" aria-label="Seek">
+          <button class="vt" id="vdur" type="button" aria-label="Switch between total and remaining time">0:00</button>
+        </div>
+        <div class="vrow">
+          <div class="vc">
+            <button class="vbtn" id="vlockbtn" type="button" aria-label="Lock screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
+            <button class="vbtn" id="vspeed" type="button" aria-label="Playback speed">1x</button>
+          </div>
+          <div class="vc mid">
+            <button class="vbtn" id="vrew" type="button" aria-label="Back 10 seconds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6"/><text x="12" y="16.6" text-anchor="middle" font-size="7" fill="currentColor" stroke="none" font-family="sans-serif" font-weight="700">10</text></svg></button>
+            <button class="vbtn vplay" id="vplay" type="button" aria-label="Play"></button>
+            <button class="vbtn" id="vfwd" type="button" aria-label="Forward 10 seconds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5V2l5 4-5 4V7a6 6 0 1 0 6 6"/><text x="12" y="16.6" text-anchor="middle" font-size="7" fill="currentColor" stroke="none" font-family="sans-serif" font-weight="700">10</text></svg></button>
+          </div>
+          <div class="vc end">
+            <button class="vbtn" id="vaspect" type="button" aria-label="Picture fit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="18" height="11" rx="2"/><path d="M7 10.5v3M17 10.5v3"/></svg></button>
+            <button class="vbtn" id="vfs" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="vunlock" id="vunlock" type="button" aria-label="Unlock screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/></svg><span>Tap to unlock</span></button>
+  </div>
 </dialog>
 
 <script src="content.js"></script>
@@ -332,7 +427,7 @@ function render(){
   window.scrollTo(0,0);
 }
 
-function openPlayer(it){
+function openClassic(it){
   exitPseudo();
   document.getElementById('player-title').textContent=it.title;
   document.getElementById('player-drive').href=openUrl(it.fid);
@@ -371,6 +466,280 @@ function onFsChange(){
 }
 document.addEventListener('fullscreenchange',onFsChange);
 document.addEventListener('webkitfullscreenchange',onFsChange);
+
+/* ===== VLC-style video player ===== */
+function vq(id){return document.getElementById(id)}
+var vlcDlg=vq('vlc'),vp=vq('vp'),vv=vq('vv'),vdim=vq('vdim'),vtap=vq('vtap'),vui=vq('vui'),vseek=vq('vseek'),vcur=vq('vcur'),vdur=vq('vdur'),
+    vplay=vq('vplay'),vtoast=vq('vtoast'),vspin=vq('vspin'),vmenu=vq('vmenu'),vspeed=vq('vspeed'),vaspect=vq('vaspect'),vfs=vq('vfs'),
+    vlockb=vq('vlockbtn'),vunlock=vq('vunlock'),vfl=vq('vfl'),vfr=vq('vfr');
+var VSPEEDS=[0.5,0.75,1,1.25,1.5,2];
+var VASP=[['Fit',''],['Fill','fill'],['Stretch','stretch']];
+var VI={
+  play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>',
+  pause:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4.2" height="15" rx="1"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1"/></svg>'
+};
+var vs={it:null,rate:1,locked:false,seeking:false,remain:false,aspect:0,bright:1,failed:{},hist:false,
+        hideT:0,failT:0,toastT:0,unlockT:0,flT:0,tapT:0,tapX:0,tapTimer:0,acc:0,accT:0,saveAt:0};
+var volOK=(function(){try{var a=document.createElement('video');a.volume=0.5;return a.volume===0.5}catch(e){return false}})();
+var gs=null;
+
+function vclamp(n,a,b){return Math.min(b,Math.max(a,n))}
+function vfmt(s){
+  if(!isFinite(s)||s<0)s=0;
+  var h=Math.floor(s/3600),m=Math.floor(s%3600/60),c=Math.floor(s%60);
+  return (h?h+':'+(m<10?'0':'')+m:m)+':'+(c<10?'0':'')+c;
+}
+function vdirect(id){return 'https://drive.usercontent.google.com/download?id='+encodeURIComponent(id)+'&export=download&confirm=t'}
+function vsay(msg){
+  vtoast.textContent=msg;vtoast.classList.add('on');
+  clearTimeout(vs.toastT);vs.toastT=setTimeout(function(){vtoast.classList.remove('on')},1000);
+}
+function vhidden(){return vui.classList.contains('hide')}
+function vshow(){
+  vui.classList.remove('hide');clearTimeout(vs.hideT);
+  if(!vv.paused&&!vs.seeking&&!vmenu.classList.contains('on'))vs.hideT=setTimeout(vhide,3500);
+}
+function vhide(){vui.classList.add('hide');vmenu.classList.remove('on');clearTimeout(vs.hideT)}
+function vicon(){
+  var p=vv.paused||vv.ended;
+  vplay.innerHTML=p?VI.play:VI.pause;
+  vplay.setAttribute('aria-label',p?'Play':'Pause');
+}
+function vupd(){
+  var d=vv.duration,t=vv.currentTime||0;
+  if(!isFinite(d)||d<=0)d=0;
+  if(!vs.seeking)vseek.value=d?Math.round(t/d*1000):0;
+  var tt=(vs.seeking&&d)?vseek.value/1000*d:t,b=0;
+  try{for(var i=0;i<vv.buffered.length;i++){if(vv.buffered.start(i)<=t+0.5&&vv.buffered.end(i)>=t)b=Math.max(b,vv.buffered.end(i))}}catch(e){}
+  vseek.style.setProperty('--p',(d?tt/d*100:0)+'%');
+  vseek.style.setProperty('--b',(d?Math.max(b,tt)/d*100:0)+'%');
+  vcur.textContent=vfmt(tt);
+  vdur.textContent=vs.remain?'-'+vfmt(d-tt):vfmt(d);
+}
+function vtoggle(){
+  if(vv.paused||vv.ended){
+    if(vv.ended)vv.currentTime=0;
+    var pr=vv.play();if(pr&&pr.catch)pr.catch(function(){});
+  }else vv.pause();
+  vshow();
+}
+function vseekBy(sec){
+  var d=vv.duration;
+  vv.currentTime=vclamp((vv.currentTime||0)+sec,0,(isFinite(d)&&d>0)?d:1e9);
+  vupd();
+}
+function vflash(sec){
+  vseekBy(sec);
+  var now=Date.now();
+  vs.acc=(now-vs.accT<900&&(vs.acc>0)===(sec>0))?vs.acc+sec:sec;vs.accT=now;
+  var el=sec<0?vfl:vfr;
+  (sec<0?vfr:vfl).classList.remove('on');
+  el.firstChild.textContent=(vs.acc>0?'+':'-')+Math.abs(vs.acc)+'s';
+  el.classList.add('on');
+  clearTimeout(vs.flT);vs.flT=setTimeout(function(){el.classList.remove('on')},650);
+}
+function vshowUnlock(){
+  vunlock.classList.add('on');clearTimeout(vs.unlockT);
+  vs.unlockT=setTimeout(function(){vunlock.classList.remove('on')},2500);
+}
+function vmenuMark(){
+  Array.prototype.forEach.call(vmenu.children,function(b){b.setAttribute('aria-pressed',String(+b.getAttribute('data-r')===vs.rate))});
+}
+vmenu.innerHTML=VSPEEDS.map(function(r){return '<button class="vchip" type="button" data-r="'+r+'" aria-pressed="false">'+r+'x</button>'}).join('');
+
+/* full screen: real full screen where the browser allows it (the player already fills the phone screen) */
+function vfsToggle(){
+  if(fsEl()){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return}
+  var req=vp.requestFullscreen||vp.webkitRequestFullscreen;
+  if(!req)return;
+  try{
+    var p=req.call(vp);
+    if(p&&p.then){p.then(function(){try{screen.orientation.lock('landscape').catch(function(){})}catch(e){}}).catch(function(){vsay('Full screen is not available')})}
+  }catch(e){}
+}
+if(!(vp.requestFullscreen||vp.webkitRequestFullscreen))vfs.style.display='none';
+
+/* resume position, Drive fallback */
+function vsave(){
+  if(!vs.it)return;
+  try{
+    var d=vv.duration,t=vv.currentTime;
+    if(isFinite(d)&&d>0){
+      if(t>3&&t<d-8)localStorage.setItem('vp-'+vs.it.fid,String(Math.floor(t)));
+      else localStorage.removeItem('vp-'+vs.it.fid);
+    }
+  }catch(e){}
+}
+function vArmFail(){
+  clearTimeout(vs.failT);
+  vs.failT=setTimeout(function(){if(vs.it&&vv.readyState<2)vFail()},12000);
+}
+function vFail(){
+  var it=vs.it;if(!it)return;
+  vs.failed[it.fid]=true;
+  vlcDlg.close();
+  openClassic(it);
+}
+function openVlc(it){
+  vs.it=it;vs.locked=false;vs.seeking=false;vs.rate=1;vs.aspect=0;
+  vp.classList.remove('locked','fill','stretch');
+  vunlock.classList.remove('on');vmenu.classList.remove('on');
+  vdim.style.opacity=((1-vs.bright)*0.9).toFixed(2);
+  vq('vtitle').textContent=it.title;
+  vspeed.textContent='1x';vmenuMark();
+  vseek.value=0;vupd();
+  vspin.classList.add('on');
+  vv.src=vdirect(it.fid);vv.defaultPlaybackRate=1;vv.playbackRate=1;
+  vicon();
+  vlcDlg.showModal();
+  try{history.pushState({vlc:1},'');vs.hist=true}catch(e){}
+  vArmFail();
+  var pr=vv.play();if(pr&&pr.catch)pr.catch(function(){});
+  vshow();
+}
+function vclose(){if(vlcDlg.open)vlcDlg.close()}
+function openPlayer(it){
+  if(it.kind==='video'&&!vs.failed[it.fid])openVlc(it);else openClassic(it);
+}
+vlcDlg.addEventListener('close',function(){
+  clearTimeout(vs.failT);clearTimeout(vs.hideT);
+  vsave();
+  try{vv.pause()}catch(e){}
+  vv.removeAttribute('src');try{vv.load()}catch(e){}
+  if(fsEl()){try{(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}}
+  vs.it=null;
+  if(vs.hist){vs.hist=false;try{history.back()}catch(e){}}
+});
+window.addEventListener('popstate',function(){if(vs.hist){vs.hist=false;if(vlcDlg.open)vlcDlg.close()}});
+
+/* video events */
+vv.addEventListener('play',function(){vicon();vshow()});
+vv.addEventListener('pause',function(){vicon();vshow()});
+vv.addEventListener('ended',function(){vicon();vshow()});
+vv.addEventListener('timeupdate',function(){
+  vupd();
+  var n=Date.now();if(n-vs.saveAt>5000){vs.saveAt=n;vsave()}
+});
+['durationchange','progress','seeked'].forEach(function(n){vv.addEventListener(n,vupd)});
+vv.addEventListener('loadstart',vArmFail);
+vv.addEventListener('progress',function(){if(vs.it&&vv.readyState<2)vArmFail()});
+vv.addEventListener('loadedmetadata',function(){
+  vupd();
+  if(!vs.it)return;
+  try{
+    var s=+localStorage.getItem('vp-'+vs.it.fid);
+    if(s>5&&s<vv.duration-10){vv.currentTime=s;vsay('Resumed from '+vfmt(s))}
+  }catch(e){}
+});
+vv.addEventListener('loadeddata',function(){clearTimeout(vs.failT)});
+['waiting','seeking'].forEach(function(n){vv.addEventListener(n,function(){vspin.classList.add('on')})});
+['playing','canplay','seeked'].forEach(function(n){vv.addEventListener(n,function(){vspin.classList.remove('on')})});
+vv.addEventListener('error',function(){if(vs.it&&vv.getAttribute('src'))vFail()});
+
+/* seek bar */
+vseek.addEventListener('input',function(){
+  var d=vv.duration;if(!isFinite(d)||!d)return;
+  vs.seeking=true;vv.currentTime=vseek.value/1000*d;vupd();vshow();
+});
+function vseekEnd(){vs.seeking=false;vupd();vshow()}
+vseek.addEventListener('change',vseekEnd);
+vseek.addEventListener('pointerup',vseekEnd);
+vseek.addEventListener('pointercancel',vseekEnd);
+
+/* buttons */
+vq('vback').addEventListener('click',vclose);
+vplay.addEventListener('click',vtoggle);
+vq('vrew').addEventListener('click',function(){vseekBy(-10);vsay('-10s');vshow()});
+vq('vfwd').addEventListener('click',function(){vseekBy(10);vsay('+10s');vshow()});
+vdur.addEventListener('click',function(){vs.remain=!vs.remain;vupd();vshow()});
+vfs.addEventListener('click',function(){vfsToggle();vshow()});
+vspeed.addEventListener('click',function(){
+  var open=!vmenu.classList.contains('on');
+  vmenu.classList.toggle('on',open);
+  if(open)clearTimeout(vs.hideT);else vshow();
+});
+vmenu.addEventListener('click',function(e){
+  var b=e.target.closest('[data-r]');if(!b)return;
+  vs.rate=+b.getAttribute('data-r');vv.playbackRate=vs.rate;
+  vspeed.textContent=vs.rate+'x';vmenuMark();vmenu.classList.remove('on');
+  vsay('Speed '+vs.rate+'x');vshow();
+});
+vaspect.addEventListener('click',function(){
+  vs.aspect=(vs.aspect+1)%VASP.length;
+  vp.classList.remove('fill','stretch');
+  if(VASP[vs.aspect][1])vp.classList.add(VASP[vs.aspect][1]);
+  vsay(VASP[vs.aspect][0]);vshow();
+});
+vlockb.addEventListener('click',function(){
+  vs.locked=true;vp.classList.add('locked');vhide();vsay('Screen locked');vshowUnlock();
+});
+vunlock.addEventListener('click',function(){
+  vs.locked=false;vp.classList.remove('locked');vunlock.classList.remove('on');vshow();
+});
+
+/* touch gestures: tap = controls, double tap = skip 10s, swipe sideways = seek, swipe up/down = brightness (left) / volume (right) */
+function vtap1(x,mouse){
+  if(vs.locked){vshowUnlock();return}
+  var now=Date.now(),r=vp.getBoundingClientRect();
+  if(now-vs.tapT<300&&Math.abs(x-vs.tapX)<90){
+    clearTimeout(vs.tapTimer);vs.tapT=now;vs.tapX=x;
+    var rel=(x-r.left)/r.width;
+    if(rel<0.34)vflash(-10);else if(rel>0.66)vflash(10);else vtoggle();
+    return;
+  }
+  vs.tapT=now;vs.tapX=x;
+  clearTimeout(vs.tapTimer);
+  vs.tapTimer=setTimeout(function(){if(mouse)vtoggle();else if(vhidden())vshow();else vhide()},280);
+}
+vtap.addEventListener('contextmenu',function(e){e.preventDefault()});
+vtap.addEventListener('pointerdown',function(e){
+  if(e.button>0)return;
+  var r=vp.getBoundingClientRect();
+  gs={id:e.pointerId,x:e.clientX,y:e.clientY,t:Date.now(),mode:null,touch:e.pointerType!=='mouse',
+      t0:vv.currentTime||0,vol:vv.volume,br:vs.bright,w:r.width,h:r.height,left:(e.clientX-r.left)<r.width/2,tgt:0};
+  try{vtap.setPointerCapture(e.pointerId)}catch(x){}
+});
+vtap.addEventListener('pointermove',function(e){
+  if(e.pointerType==='mouse'){if(!vs.locked)vshow();return}
+  if(!gs||e.pointerId!==gs.id||vs.locked)return;
+  var dx=e.clientX-gs.x,dy=e.clientY-gs.y;
+  if(!gs.mode){
+    if(Math.abs(dx)<14&&Math.abs(dy)<14)return;
+    gs.mode=Math.abs(dx)>Math.abs(dy)?'seek':(gs.left?'bright':(volOK?'vol':'none'));
+  }
+  var d=vv.duration;
+  if(gs.mode==='seek'){
+    if(!isFinite(d)||!d)return;
+    gs.tgt=vclamp(gs.t0+dx/gs.w*120,0,d);
+    vsay((gs.tgt>=gs.t0?'+':'-')+Math.abs(Math.round(gs.tgt-gs.t0))+'s   '+vfmt(gs.tgt)+' / '+vfmt(d));
+  }else if(gs.mode==='bright'){
+    vs.bright=vclamp(gs.br-dy/(gs.h*0.7),0.1,1);
+    vdim.style.opacity=((1-vs.bright)*0.9).toFixed(2);
+    vsay('Brightness '+Math.round(vs.bright*100)+'%');
+  }else if(gs.mode==='vol'){
+    vv.volume=vclamp(gs.vol-dy/(gs.h*0.7),0,1);
+    vsay('Volume '+Math.round(vv.volume*100)+'%');
+  }
+});
+function vgEnd(e){
+  if(!gs||e.pointerId!==gs.id)return;
+  var g0=gs;gs=null;
+  if(g0.mode==='seek'){if(e.type==='pointerup'&&g0.tgt!==g0.t0){vv.currentTime=g0.tgt;vupd()}return}
+  if(g0.mode||e.type==='pointercancel')return;
+  if(Date.now()-g0.t>500)return;
+  vtap1(e.clientX,!g0.touch);
+}
+vtap.addEventListener('pointerup',vgEnd);
+vtap.addEventListener('pointercancel',vgEnd);
+
+vlcDlg.addEventListener('keydown',function(e){
+  if(vs.locked||e.target===vseek||e.target.tagName==='BUTTON')return;
+  var k=e.key;
+  if(k===' '||k==='k'){e.preventDefault();vtoggle()}
+  else if(k==='ArrowRight'){e.preventDefault();vflash(10);vshow()}
+  else if(k==='ArrowLeft'){e.preventDefault();vflash(-10);vshow()}
+  else if(k==='f'){vfsToggle()}
+});
 
 app.addEventListener('click',function(e){
   var t=e.target.closest('[data-open]');
