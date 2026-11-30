@@ -7,11 +7,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.plyr.io/3.7.8/plyr.css">
 <style>
 :root{
   --bg:#F6F3FF; --ink:#1B1740; --muted:#6A6590; --surface:#FFFFFF; --line:rgba(90,70,190,.14);
   --glass:rgba(255,255,255,.66); --glass-edge:rgba(255,255,255,.95);
   --brand-a:#7C5CFF; --brand-b:#FF5FA2;
+  --plyr-color-main:#7C5CFF;
   --blob1:rgba(255,170,214,.65); --blob2:rgba(168,196,255,.7); --blob3:rgba(255,214,170,.6); --blob4:rgba(160,236,214,.6);
   --shadow:0 12px 32px rgba(90,70,190,.12);
   --display:'Outfit',system-ui,sans-serif; --body:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
@@ -22,6 +24,7 @@
     --bg:#0B0A1E; --ink:#F2F0FF; --muted:#A9A5D0; --surface:#171434; --line:rgba(170,150,255,.18);
     --glass:rgba(32,27,70,.62); --glass-edge:rgba(255,255,255,.1);
     --brand-a:#9A82FF; --brand-b:#FF7BB4;
+    --plyr-color-main:#9A82FF;
     --blob1:rgba(170,50,130,.5); --blob2:rgba(50,80,200,.5); --blob3:rgba(150,80,40,.4); --blob4:rgba(20,130,125,.45);
     --shadow:0 12px 32px rgba(0,0,0,.35);
     color-scheme:dark;
@@ -123,6 +126,7 @@ dialog::backdrop{background:rgba(12,8,40,.62);backdrop-filter:blur(6px)}
 .frame.video{aspect-ratio:16/9}
 .frame.pdf{height:min(82vh,880px);background:var(--bg)}
 .frame iframe,.frame video{width:100%;height:100%;border:0;display:block;outline:none}
+.plyr{width:100%;height:100%}
 
 .lock{max-width:440px;margin:6vh auto 0;border-radius:32px;padding:32px 26px;text-align:center;display:grid;gap:12px;justify-items:center}
 .lockicon{width:68px;height:68px;border-radius:22px;display:grid;place-items:center;background:linear-gradient(135deg,var(--brand-a),var(--brand-b));color:#fff}
@@ -167,6 +171,7 @@ dialog::backdrop{background:rgba(12,8,40,.62);backdrop-filter:blur(6px)}
   <div class="frame video" id="player-frame"></div>
 </dialog>
 
+<script src="https://cdn.plyr.io/3.7.8/plyr.polyfilled.js"></script>
 <script src="content.js"></script>
 <script>
 (function(){
@@ -198,6 +203,7 @@ var state={title:raw.title||'JatinStudies',api:String(raw.api||'').trim(),items:
 var app=document.getElementById('app');
 var player=document.getElementById('player');
 var playerFrame=document.getElementById('player-frame');
+var activePlyr=null;
 
 function count(sub,kind){return state.items.filter(function(i){return i.subject===sub&&i.kind===kind}).length}
 function plural(n,w){return n+' '+w+(n===1?'':'s')}
@@ -205,6 +211,13 @@ function parseRoute(){
   var h=location.hash.replace(/^#\/?/,'').split('/');
   var sub=SUBJECTS.filter(function(x){return x.id===h[0]})[0]||null;
   return {sub:sub,kind:h[1]==='pdfs'?'pdf':'video'};
+}
+
+function getYouTubeId(val){
+  var s=String(val||'').trim();
+  if(/^yt:[\w-]{11}$/i.test(s))return s.slice(3);
+  var m=s.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/i);
+  return m?m[1]:null;
 }
 
 function resolveUrl(val){
@@ -239,7 +252,10 @@ function card(it,i){
   var date='';
   try{date=new Date(it.added).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}catch(e){}
   var media='';
-  if(isDirectUrl(it.fid)){
+  var ytId=getYouTubeId(it.fid);
+  if(ytId){
+    media='<img loading="lazy" alt="" src="https://i.ytimg.com/vi/'+encodeURIComponent(ytId)+'/hqdefault.jpg">';
+  }else if(isDirectUrl(it.fid)){
     if(it.kind==='video'){
       media='<video preload="metadata" muted playsinline src="'+esc(resolveUrl(it.fid))+'#t=0.5"></video>';
     }
@@ -329,8 +345,20 @@ function render(){
 
 function openPlayer(it){
   document.getElementById('player-title').textContent=it.title;
+  var ytId=getYouTubeId(it.fid);
   var url=resolveUrl(it.fid);
   playerFrame.className='frame '+(it.kind==='pdf'?'pdf':'video');
+  if(ytId){
+    playerFrame.innerHTML='<div id="yt-plyr" data-plyr-provider="youtube" data-plyr-embed-id="'+esc(ytId)+'"></div>';
+    player.showModal();
+    if(window.Plyr){
+      activePlyr=new Plyr('#yt-plyr',{
+        autoplay:true,
+        youtube:{noCookie:true,rel:0,showinfo:0,iv_load_policy:3}
+      });
+    }
+    return;
+  }
   if(it.kind==='video'&&isDirectUrl(it.fid)){
     playerFrame.innerHTML='<video controls autoplay playsinline controlsList="nodownload" src="'+esc(url)+'"></video>';
   }else if(it.kind==='pdf'&&isDirectUrl(it.fid)){
@@ -342,7 +370,10 @@ function openPlayer(it){
   player.showModal();
 }
 function closePlayer(){if(player.open)player.close()}
-player.addEventListener('close',function(){playerFrame.innerHTML=''});
+player.addEventListener('close',function(){
+  if(activePlyr){try{activePlyr.destroy()}catch(e){}activePlyr=null}
+  playerFrame.innerHTML='';
+});
 player.addEventListener('click',function(e){if(e.target===player)closePlayer()});
 document.getElementById('player-close').addEventListener('click',closePlayer);
 
