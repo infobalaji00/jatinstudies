@@ -155,6 +155,13 @@ dialog{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px)}
   .fsbtn{padding:9px 12px}
 }
 
+.frame{position:relative}
+.frame .shield{position:absolute;top:0;right:0;width:84px;height:84px}
+.verr{position:absolute;inset:0;z-index:3;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;background:rgba(0,0,0,.86)}
+.verr.on{display:flex}
+.verr p{margin:0 0 6px;font:600 1.05rem var(--body);max-width:28ch}
+.verrbtn{border:0;border-radius:999px;padding:12px 26px;background:#FF8800;color:#000;font:700 .95rem var(--body);min-width:9rem}
+.verrbtn.alt{background:rgba(255,255,255,.14);color:#fff}
 /* VLC-style video player: always dark, orange accent */
 dialog#vlc{padding:0;border:0;background:#000;color:#fff;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;overflow:hidden}
 dialog#vlc::backdrop{background:#000;backdrop-filter:none}
@@ -240,7 +247,6 @@ input.vrange:focus-visible{outline:2px solid var(--vo);outline-offset:2px}
     <button class="x" type="button" id="player-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <div class="frame video" id="player-frame"></div>
-  <p class="dnote">Not playing? <a id="player-drive" href="#" target="_blank" rel="noopener">Open it in Drive</a>. If Drive says you need access, tell the owner.</p>
 </dialog>
 
 <dialog id="vlc" aria-label="Video player">
@@ -281,6 +287,7 @@ input.vrange:focus-visible{outline:2px solid var(--vo);outline-offset:2px}
         </div>
       </div>
     </div>
+    <div class="verr" id="verr" role="alert"><p>This video can't be played right now.</p><button class="verrbtn" id="verrbtn" type="button">Try again</button><button class="verrbtn alt" id="verrclose" type="button">Close</button></div>
     <button class="vunlock" id="vunlock" type="button" aria-label="Unlock screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/></svg><span>Tap to unlock</span></button>
   </div>
 </dialog>
@@ -311,7 +318,7 @@ function iconHtml(s){return ICON[s.icon]||esc(s.icon)}
 function cv(s){return '--c1:'+s.c1+';--c2:'+s.c2}
 
 var raw=window.STUDY_DATA||{};
-var state={title:raw.title||'JatinStudies',api:String(raw.api||'').trim(),items:Array.isArray(raw.items)?raw.items:[]};
+var state={title:raw.title||'JatinStudies',api:String(raw.api||'').trim(),driveKey:String(raw.driveKey||'').trim(),items:Array.isArray(raw.items)?raw.items:[]};
 
 var app=document.getElementById('app');
 var player=document.getElementById('player');
@@ -430,9 +437,8 @@ function render(){
 function openClassic(it){
   exitPseudo();
   document.getElementById('player-title').textContent=it.title;
-  document.getElementById('player-drive').href=openUrl(it.fid);
   playerFrame.className='frame '+(it.kind==='pdf'?'pdf':'video');
-  playerFrame.innerHTML='<iframe src="'+previewUrl(it.fid)+'" allow="autoplay; fullscreen" allowfullscreen title="'+esc(it.title)+'"></iframe>';
+  playerFrame.innerHTML='<iframe src="'+previewUrl(it.fid)+'" allow="autoplay; fullscreen" allowfullscreen title="'+esc(it.title)+'"></iframe><div class="shield"></div>';
   player.showModal();
 }
 function closePlayer(){if(player.open)player.close()}
@@ -478,7 +484,7 @@ var VI={
   play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>',
   pause:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4.2" height="15" rx="1"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1"/></svg>'
 };
-var vs={it:null,rate:1,locked:false,seeking:false,remain:false,aspect:0,bright:1,failed:{},hist:false,
+var vs={srcs:[],si:0,it:null,rate:1,locked:false,seeking:false,remain:false,aspect:0,bright:1,failed:{},hist:false,
         hideT:0,failT:0,toastT:0,unlockT:0,flT:0,tapT:0,tapX:0,tapTimer:0,acc:0,accT:0,saveAt:0};
 var volOK=(function(){try{var a=document.createElement('video');a.volume=0.5;return a.volume===0.5}catch(e){return false}})();
 var gs=null;
@@ -574,11 +580,24 @@ function vArmFail(){
   clearTimeout(vs.failT);
   vs.failT=setTimeout(function(){if(vs.it&&vv.readyState<2)vFail()},12000);
 }
+function vsources(it){
+  var a=[];
+  if(it.src)a.push(it.src);
+  if(state.driveKey)a.push('https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(it.fid)+'?alt=media&key='+encodeURIComponent(state.driveKey));
+  a.push(vdirect(it.fid));
+  return a;
+}
+function vload(i){
+  vs.si=i;
+  vv.src=vs.srcs[i];vv.defaultPlaybackRate=1;vv.playbackRate=vs.rate;
+  vArmFail();
+  var pr=vv.play();if(pr&&pr.catch)pr.catch(function(){});
+}
 function vFail(){
-  var it=vs.it;if(!it)return;
-  vs.failed[it.fid]=true;
-  vlcDlg.close();
-  openClassic(it);
+  if(!vs.it)return;
+  if(vs.si+1<vs.srcs.length){vspin.classList.add('on');vload(vs.si+1);return}
+  clearTimeout(vs.failT);vspin.classList.remove('on');
+  vq('verr').classList.add('on');vhide();
 }
 function openVlc(it){
   vs.it=it;vs.locked=false;vs.seeking=false;vs.rate=1;vs.aspect=0;
@@ -589,17 +608,17 @@ function openVlc(it){
   vspeed.textContent='1x';vmenuMark();
   vseek.value=0;vupd();
   vspin.classList.add('on');
-  vv.src=vdirect(it.fid);vv.defaultPlaybackRate=1;vv.playbackRate=1;
+  vq('verr').classList.remove('on');
+  vs.srcs=vsources(it);
   vicon();
   vlcDlg.showModal();
   try{history.pushState({vlc:1},'');vs.hist=true}catch(e){}
-  vArmFail();
-  var pr=vv.play();if(pr&&pr.catch)pr.catch(function(){});
+  vload(0);
   vshow();
 }
 function vclose(){if(vlcDlg.open)vlcDlg.close()}
 function openPlayer(it){
-  if(it.kind==='video'&&!vs.failed[it.fid])openVlc(it);else openClassic(it);
+  if(it.kind==='video')openVlc(it);else openClassic(it);
 }
 vlcDlg.addEventListener('close',function(){
   clearTimeout(vs.failT);clearTimeout(vs.hideT);
@@ -648,6 +667,8 @@ vseek.addEventListener('pointercancel',vseekEnd);
 
 /* buttons */
 vq('vback').addEventListener('click',vclose);
+vq('verrbtn').addEventListener('click',function(){vq('verr').classList.remove('on');vspin.classList.add('on');vshow();vload(0)});
+vq('verrclose').addEventListener('click',vclose);
 vplay.addEventListener('click',vtoggle);
 vq('vrew').addEventListener('click',function(){vseekBy(-10);vsay('-10s');vshow()});
 vq('vfwd').addEventListener('click',function(){vseekBy(10);vsay('+10s');vshow()});
