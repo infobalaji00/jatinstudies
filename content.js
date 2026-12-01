@@ -3,12 +3,12 @@ window.STUDY_DATA = {
  "api": "",
  "items": [
   {
-   "id": "imx4pujld9p71",
+   "id": "i1a23208f972a1b2",
    "subject": "social",
    "kind": "video",
-   "title": "Economics - Development L1",
+   "title": "Economics Development L1",
    "fid": "yt:5tHw6p_SLXg",
-   "added": 1796130707377
+   "added": 1796135778674
   }
  ]
 };
