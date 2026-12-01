@@ -1,6 +1,6 @@
 window.STUDY_DATA = {
  "title": "JatinStudies",
- "api": "",
+ "api": "https://script.google.com/macros/s/AKfycbzRhFo6OCQ-cj8IQlq931tAse39DvZjsiYQT22kt0R74HUepefcpxi8kh-p0soA3m4/exec",
  "items": [
   {
    "id": "i1a23208f972a1b2",
