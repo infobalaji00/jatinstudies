@@ -205,6 +205,41 @@ var player=document.getElementById('player');
 var playerFrame=document.getElementById('player-frame');
 var activePlyr=null;
 
+function lockLandscape(){
+  try{
+    if(screen.orientation&&screen.orientation.lock){
+      screen.orientation.lock('landscape').catch(function(){});
+    }
+  }catch(e){}
+}
+function unlockOrientation(){
+  try{
+    if(screen.orientation&&screen.orientation.unlock){
+      screen.orientation.unlock();
+    }
+  }catch(e){}
+}
+function enterLandscapeFullscreen(el){
+  if(!el)return;
+  var req=el.requestFullscreen||el.webkitRequestFullscreen||el.msRequestFullscreen;
+  if(req){
+    var p=req.call(el);
+    if(p&&p.then){p.then(lockLandscape).catch(function(){})}
+    else{lockLandscape()}
+  }else{
+    lockLandscape();
+  }
+}
+
+document.addEventListener('fullscreenchange',function(){
+  if(document.fullscreenElement){lockLandscape()}
+  else{unlockOrientation()}
+});
+document.addEventListener('webkitfullscreenchange',function(){
+  if(document.webkitFullscreenElement){lockLandscape()}
+  else{unlockOrientation()}
+});
+
 function count(sub,kind){return state.items.filter(function(i){return i.subject===sub&&i.kind===kind}).length}
 function plural(n,w){return n+' '+w+(n===1?'':'s')}
 function parseRoute(){
@@ -347,6 +382,7 @@ function openPlayer(it){
   document.getElementById('player-title').textContent=it.title;
   var ytId=getYouTubeId(it.fid);
   var url=resolveUrl(it.fid);
+  var isMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
   playerFrame.className='frame '+(it.kind==='pdf'?'pdf':'video');
   if(ytId){
     playerFrame.innerHTML='<div id="yt-plyr" data-plyr-provider="youtube" data-plyr-embed-id="'+esc(ytId)+'"></div>';
@@ -354,13 +390,23 @@ function openPlayer(it){
     if(window.Plyr){
       activePlyr=new Plyr('#yt-plyr',{
         autoplay:true,
+        fullscreen:{enabled:true,fallback:true,iosNative:true},
         youtube:{noCookie:true,rel:0,showinfo:0,iv_load_policy:3}
       });
+      activePlyr.on('enterfullscreen',lockLandscape);
+      activePlyr.on('exitfullscreen',unlockOrientation);
+      if(isMobile){
+        try{activePlyr.fullscreen.enter()}catch(e){}
+      }
     }
+    if(isMobile)enterLandscapeFullscreen(playerFrame);
     return;
   }
   if(it.kind==='video'&&isDirectUrl(it.fid)){
     playerFrame.innerHTML='<video controls autoplay playsinline controlsList="nodownload" src="'+esc(url)+'"></video>';
+    player.showModal();
+    if(isMobile)enterLandscapeFullscreen(playerFrame);
+    return;
   }else if(it.kind==='pdf'&&isDirectUrl(it.fid)){
     var viewer='https://docs.google.com/gview?embedded=true&url='+encodeURIComponent(url);
     playerFrame.innerHTML='<iframe src="'+viewer+'" title="'+esc(it.title)+'"></iframe>';
@@ -368,9 +414,15 @@ function openPlayer(it){
     playerFrame.innerHTML='<iframe src="'+esc(url)+'" allow="autoplay; fullscreen" allowfullscreen title="'+esc(it.title)+'"></iframe>';
   }
   player.showModal();
+  if(it.kind==='video'&&isMobile)enterLandscapeFullscreen(playerFrame);
 }
-function closePlayer(){if(player.open)player.close()}
+function closePlayer(){
+  if(document.fullscreenElement){try{document.exitFullscreen()}catch(e){}}
+  unlockOrientation();
+  if(player.open)player.close();
+}
 player.addEventListener('close',function(){
+  unlockOrientation();
   if(activePlyr){try{activePlyr.destroy()}catch(e){}activePlyr=null}
   playerFrame.innerHTML='';
 });
