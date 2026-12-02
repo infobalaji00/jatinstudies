@@ -1,6 +1,6 @@
 window.STUDY_DATA = {
  "title": "JatinStudies",
- "api": "https://script.google.com/macros/s/AKfycbzRhFo6OCQ-cj8IQlq931tAse39DvZjsiYQT22kt0R74HUepefcpxi8kh-p0soA3m4/exec",
+ "api": "",
  "items": [
   {
    "id": "i1a23208f972a1b2",
@@ -9,6 +9,14 @@ window.STUDY_DATA = {
    "title": "Economics Development L1",
    "fid": "yt:5tHw6p_SLXg",
    "added": 1796135778674
+  },
+  {
+   "id": "i1a236ad8c7cc3d4",
+   "subject": "science",
+   "kind": "video",
+   "title": "Life Processes L1",
+   "fid": "yt:c-_3MgIwS48",
+   "added": 1796213673084
   }
  ]
 };
