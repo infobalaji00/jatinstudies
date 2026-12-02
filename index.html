@@ -109,6 +109,7 @@ main{flex:1}
 .play svg{width:18px;height:18px;margin-left:3px}
 .card:hover .play{transform:scale(1.1)}
 .badge{position:absolute;left:10px;top:10px;padding:3px 10px;border-radius:999px;background:rgba(20,16,50,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;font-size:.7rem;font-weight:600;letter-spacing:.08em}
+.badge.live{background:#E0245E}
 .ctitle{display:block;padding:12px 10px 2px;font-family:var(--display);font-weight:500;font-size:1.02rem;overflow-wrap:anywhere}
 .cmeta{padding:0 10px 10px;color:var(--muted);font-size:.82rem}
 .empty{border:2px dashed var(--line);border-radius:28px;padding:40px 20px;text-align:center;color:var(--muted);background:var(--glass)}
@@ -171,6 +172,7 @@ dialog::backdrop{background:rgba(12,8,40,.62);backdrop-filter:blur(6px)}
   <div class="frame video" id="player-frame"></div>
 </dialog>
 
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
 <script src="https://cdn.plyr.io/3.7.8/plyr.polyfilled.js"></script>
 <script src="content.js"></script>
 <script>
@@ -204,6 +206,7 @@ var app=document.getElementById('app');
 var player=document.getElementById('player');
 var playerFrame=document.getElementById('player-frame');
 var activePlyr=null;
+var activeHls=null;
 
 function lockLandscape(){
   try{
@@ -255,6 +258,10 @@ function getYouTubeId(val){
   return m?m[1]:null;
 }
 
+function isHlsUrl(val){
+  return /\.m3u8(\?.*)?$/i.test(String(val||'').trim());
+}
+
 function resolveUrl(val){
   var s=String(val||'').trim();
   if(/^https?:\/\//i.test(s)){
@@ -288,20 +295,23 @@ function card(it,i){
   try{date=new Date(it.added).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}catch(e){}
   var media='';
   var ytId=getYouTubeId(it.fid);
+  var hls=isHlsUrl(it.fid);
   if(ytId){
     media='<img loading="lazy" alt="" src="https://i.ytimg.com/vi/'+encodeURIComponent(ytId)+'/hqdefault.jpg">';
-  }else if(isDirectUrl(it.fid)){
+  }else if(isDirectUrl(it.fid)&&!hls){
     if(it.kind==='video'){
       media='<video preload="metadata" muted playsinline src="'+esc(resolveUrl(it.fid))+'#t=0.5"></video>';
     }
-  }else{
+  }else if(!hls){
     media='<img loading="lazy" alt="" src="https://drive.google.com/thumbnail?id='+encodeURIComponent(it.fid)+'&sz=w640">';
   }
+  var badgeText=hls?'LIVE':(it.kind==='video'?'VIDEO':'PDF');
+  var badgeClass=hls?'badge live':'badge';
   return '<article class="card glass" style="--i:'+Math.min(i,10)+'">'+
     '<button class="open" type="button" data-open="'+esc(it.id)+'" aria-label="Open '+esc(it.title)+'">'+
       '<span class="thumb"><span class="ph">'+(it.kind==='video'?ICON.video:ICON.pdf)+'</span>'+
       media+
-      '<span class="badge">'+(it.kind==='video'?'VIDEO':'PDF')+'</span>'+
+      '<span class="'+badgeClass+'">'+badgeText+'</span>'+
       (it.kind==='video'?'<span class="play">'+ICON.play+'</span>':'')+'</span>'+
       '<span class="ctitle">'+esc(it.title)+'</span></button>'+
     '<div class="cmeta">'+esc(date)+'</div></article>';
@@ -384,6 +394,36 @@ function openPlayer(it){
   var url=resolveUrl(it.fid);
   var isMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
   playerFrame.className='frame '+(it.kind==='pdf'?'pdf':'video');
+
+  if(it.kind==='video'&&isHlsUrl(url)){
+    playerFrame.innerHTML='<video id="hls-video" controls autoplay playsinline></video>';
+    var videoEl=document.getElementById('hls-video');
+    player.showModal();
+    if(window.Plyr){
+      activePlyr=new Plyr(videoEl,{
+        autoplay:true,
+        fullscreen:{enabled:true,fallback:true,iosNative:true}
+      });
+      activePlyr.on('enterfullscreen',lockLandscape);
+      activePlyr.on('exitfullscreen',unlockOrientation);
+    }
+    if(window.Hls&&Hls.isSupported()){
+      activeHls=new Hls({enableWorker:true,lowLatencyMode:true});
+      activeHls.loadSource(url);
+      activeHls.attachMedia(videoEl);
+      activeHls.on(Hls.Events.MANIFEST_PARSED,function(){
+        videoEl.play().catch(function(){});
+      });
+    }else if(videoEl.canPlayType('application/vnd.apple.mpegurl')){
+      videoEl.src=url;
+      videoEl.addEventListener('loadedmetadata',function(){
+        videoEl.play().catch(function(){});
+      },{once:true});
+    }
+    if(isMobile)enterLandscapeFullscreen(playerFrame);
+    return;
+  }
+
   if(ytId){
     playerFrame.innerHTML='<div id="yt-plyr" data-plyr-provider="youtube" data-plyr-embed-id="'+esc(ytId)+'"></div>';
     player.showModal();
@@ -402,6 +442,7 @@ function openPlayer(it){
     if(isMobile)enterLandscapeFullscreen(playerFrame);
     return;
   }
+
   if(it.kind==='video'&&isDirectUrl(it.fid)){
     playerFrame.innerHTML='<video controls autoplay playsinline controlsList="nodownload" src="'+esc(url)+'"></video>';
     player.showModal();
@@ -416,6 +457,7 @@ function openPlayer(it){
   player.showModal();
   if(it.kind==='video'&&isMobile)enterLandscapeFullscreen(playerFrame);
 }
+
 function closePlayer(){
   if(document.fullscreenElement){try{document.exitFullscreen()}catch(e){}}
   unlockOrientation();
@@ -423,6 +465,7 @@ function closePlayer(){
 }
 player.addEventListener('close',function(){
   unlockOrientation();
+  if(activeHls){try{activeHls.destroy()}catch(e){}activeHls=null}
   if(activePlyr){try{activePlyr.destroy()}catch(e){}activePlyr=null}
   playerFrame.innerHTML='';
 });
