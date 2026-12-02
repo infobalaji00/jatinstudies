@@ -17,6 +17,14 @@ window.STUDY_DATA = {
    "title": "Life Processes L1",
    "fid": "yt:c-_3MgIwS48",
    "added": 1796213673084
+  },
+  {
+   "id": "i1a2377268fcp1",
+   "subject": "social",
+   "kind": "pdf",
+   "title": "Development L1",
+   "fid": "1DHMNtnCQvMlBiB4OB5QDeY7LzIGangzg",
+   "added": 1796226574588
   }
  ]
 };
