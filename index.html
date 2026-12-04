@@ -120,9 +120,11 @@ main{flex:1}
 
 dialog{border:1px solid var(--glass-edge);border-radius:26px;padding:0;overflow:hidden;background:var(--surface);color:var(--ink);width:min(980px,calc(100vw - 24px));max-height:calc(100vh - 24px);box-shadow:0 30px 80px rgba(10,6,40,.5)}
 dialog::backdrop{background:rgba(12,8,40,.62);backdrop-filter:blur(6px)}
-dialog.pdf-full{width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:100dvh;margin:0;border:0;border-radius:0;flex-direction:column}
-dialog.pdf-full[open]{display:flex}
-dialog.pdf-full.css-landscape{width:100vh;width:100dvh;max-width:100dvh;height:100vw;max-height:100vw;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) rotate(90deg);transform-origin:center center}
+
+.pdf-sheet{position:fixed;inset:0;z-index:9999;background:#1e1e24;color:var(--ink);display:none;flex-direction:column;width:100vw;height:100vh;height:100dvh;overflow:hidden}
+.pdf-sheet.open{display:flex}
+.pdf-sheet.css-landscape{width:100vh;width:100dvh;height:100vw;top:50%;left:50%;right:auto;bottom:auto;transform:translate(-50%,-50%) rotate(90deg);transform-origin:center center}
+
 .dhead{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--surface);border-bottom:1px solid var(--line);flex:none}
 .dhead h2{flex:1;min-width:0;font-size:1rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .act{border:1px solid var(--line);background:var(--bg);height:36px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;font-size:.84rem;font-weight:600;text-decoration:none;flex:none}
@@ -134,7 +136,7 @@ dialog.pdf-full.css-landscape{width:100vh;width:100dvh;max-width:100dvh;height:1
 .frame.video{aspect-ratio:16/9}
 .frame.pdf{flex:1;width:100%;height:100%;background:#1e1e24;overflow:hidden}
 .frame iframe,.frame video{width:100%;height:100%;border:0;display:block;outline:none}
-.drive-shield{position:absolute;top:0;right:0;width:88px;height:90px;z-index:10;background:transparent}
+.drive-shield{position:absolute;top:0;right:0;width:68px;height:68px;z-index:20;background:#1e1e24;border-bottom-left-radius:14px}
 .plyr{width:100%;height:100%}
 
 .lock{max-width:440px;margin:6vh auto 0;border-radius:32px;padding:32px 26px;text-align:center;display:grid;gap:12px;justify-items:center}
@@ -177,18 +179,26 @@ dialog.pdf-full.css-landscape{width:100vh;width:100dvh;max-width:100dvh;height:1
 <dialog id="player" aria-labelledby="player-title">
   <div class="dhead">
     <h2 id="player-title"></h2>
-    <button class="act" type="button" id="player-rotate" hidden aria-label="Rotate screen">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M3 21v-5h5"/><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
-      <span>Rotate</span>
-    </button>
-    <button class="act primary" type="button" id="player-download" hidden aria-label="Download PDF">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
-      <span>Download</span>
-    </button>
     <button class="x" type="button" id="player-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <div class="frame video" id="player-frame"></div>
 </dialog>
+
+<div class="pdf-sheet" id="pdf-sheet" role="dialog" aria-modal="true" aria-labelledby="pdf-title">
+  <div class="dhead">
+    <h2 id="pdf-title"></h2>
+    <button class="act" type="button" id="pdf-rotate" aria-label="Rotate screen">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M3 21v-5h5"/><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+      <span>Rotate</span>
+    </button>
+    <button class="act primary" type="button" id="pdf-download" aria-label="Download PDF">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+      <span>Download</span>
+    </button>
+    <button class="x" type="button" id="pdf-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="frame pdf" id="pdf-frame"></div>
+</div>
 <iframe id="dl-sink" title="Download" style="display:none"></iframe>
 
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
@@ -224,8 +234,10 @@ var state={title:raw.title||'JatinStudies',api:String(raw.api||'').trim(),items:
 var app=document.getElementById('app');
 var player=document.getElementById('player');
 var playerFrame=document.getElementById('player-frame');
-var rotateBtn=document.getElementById('player-rotate');
-var downloadBtn=document.getElementById('player-download');
+var pdfSheet=document.getElementById('pdf-sheet');
+var pdfFrame=document.getElementById('pdf-frame');
+var rotateBtn=document.getElementById('pdf-rotate');
+var downloadBtn=document.getElementById('pdf-download');
 var dlSink=document.getElementById('dl-sink');
 var activePlyr=null;
 var activeHls=null;
@@ -241,7 +253,7 @@ function lockLandscape(){
 }
 function unlockOrientation(){
   pdfRotated=false;
-  player.classList.remove('css-landscape');
+  pdfSheet.classList.remove('css-landscape');
   try{
     if(screen.orientation&&screen.orientation.unlock){
       screen.orientation.unlock();
@@ -262,17 +274,18 @@ function enterFullscreen(el,autoLandscape){
 
 document.addEventListener('fullscreenchange',function(){
   if(document.fullscreenElement){
-    if(!player.classList.contains('pdf-full'))lockLandscape();
+    if(!pdfSheet.classList.contains('open'))lockLandscape();
   }else{
     unlockOrientation();
-    if(player.classList.contains('pdf-full')&&player.open)player.close();
+    if(pdfSheet.classList.contains('open'))closePdf();
   }
 });
 document.addEventListener('webkitfullscreenchange',function(){
   if(document.webkitFullscreenElement){
-    if(!player.classList.contains('pdf-full'))lockLandscape();
+    if(!pdfSheet.classList.contains('open'))lockLandscape();
   }else{
     unlockOrientation();
+    if(pdfSheet.classList.contains('open'))closePdf();
   }
 });
 
@@ -281,12 +294,12 @@ rotateBtn.addEventListener('click',function(){
   var target=pdfRotated?'landscape':'portrait';
   if(screen.orientation&&screen.orientation.lock){
     screen.orientation.lock(target).then(function(){
-      player.classList.remove('css-landscape');
+      pdfSheet.classList.remove('css-landscape');
     }).catch(function(){
-      player.classList.toggle('css-landscape',pdfRotated);
+      pdfSheet.classList.toggle('css-landscape',pdfRotated);
     });
   }else{
-    player.classList.toggle('css-landscape',pdfRotated);
+    pdfSheet.classList.toggle('css-landscape',pdfRotated);
   }
 });
 
@@ -476,33 +489,38 @@ function render(){
   window.scrollTo(0,0);
 }
 
+function openPdf(it){
+  currentPdfItem=it;
+  pdfRotated=false;
+  document.getElementById('pdf-title').textContent=it.title;
+  var url=resolveUrl(it.fid);
+  if(isDirectUrl(it.fid)){
+    var viewer='https://docs.google.com/gview?embedded=true&url='+encodeURIComponent(url);
+    pdfFrame.innerHTML='<div class="drive-shield" aria-hidden="true"></div><iframe sandbox="allow-scripts allow-same-origin" src="'+viewer+'" title="'+esc(it.title)+'"></iframe>';
+  }else{
+    pdfFrame.innerHTML='<div class="drive-shield" aria-hidden="true"></div><iframe sandbox="allow-scripts allow-same-origin" src="'+esc(url)+'" title="'+esc(it.title)+'"></iframe>';
+  }
+  pdfSheet.classList.add('open');
+  enterFullscreen(document.documentElement,false);
+}
+
+function closePdf(){
+  pdfSheet.classList.remove('open','css-landscape');
+  pdfFrame.innerHTML='';
+  currentPdfItem=null;
+  unlockOrientation();
+  if(document.fullscreenElement){try{document.exitFullscreen()}catch(e){}}
+}
+
+document.getElementById('pdf-close').addEventListener('click',closePdf);
+
 function openPlayer(it){
+  if(it.kind==='pdf'){openPdf(it);return}
   document.getElementById('player-title').textContent=it.title;
   var ytId=getYouTubeId(it.fid);
   var url=resolveUrl(it.fid);
   var isMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-  var isPdf=it.kind==='pdf';
-
-  player.className=isPdf?'pdf-full':'';
-  playerFrame.className='frame '+(isPdf?'pdf':'video');
-  rotateBtn.hidden=!isPdf;
-  downloadBtn.hidden=!isPdf;
-  pdfRotated=false;
-
-  if(isPdf){
-    currentPdfItem=it;
-    if(isDirectUrl(it.fid)){
-      var viewer='https://docs.google.com/gview?embedded=true&url='+encodeURIComponent(url);
-      playerFrame.innerHTML='<div class="drive-shield" aria-hidden="true"></div><iframe sandbox="allow-scripts allow-same-origin" src="'+viewer+'" title="'+esc(it.title)+'"></iframe>';
-    }else{
-      playerFrame.innerHTML='<div class="drive-shield" aria-hidden="true"></div><iframe sandbox="allow-scripts allow-same-origin" src="'+esc(url)+'" title="'+esc(it.title)+'"></iframe>';
-    }
-    player.showModal();
-    enterFullscreen(player,false);
-    return;
-  }
-
-  currentPdfItem=null;
+  playerFrame.className='frame video';
 
   if(isHlsUrl(url)){
     playerFrame.innerHTML='<video id="hls-video" controls autoplay playsinline></video>';
@@ -571,10 +589,6 @@ function closePlayer(){
 }
 player.addEventListener('close',function(){
   unlockOrientation();
-  player.className='';
-  rotateBtn.hidden=true;
-  downloadBtn.hidden=true;
-  currentPdfItem=null;
   if(activeHls){try{activeHls.destroy()}catch(e){}activeHls=null}
   if(activePlyr){try{activePlyr.destroy()}catch(e){}activePlyr=null}
   playerFrame.innerHTML='';
