@@ -68,6 +68,14 @@ window.STUDY_DATA = {
    "title": "Real Numbers L2",
    "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/add3f5cf95c748ea91e6117fd6ca7607/index.m3u8?start=1796383714",
    "added": 1796384363856
+  },
+  {
+   "id": "i1a24190720es3",
+   "subject": "science",
+   "kind": "video",
+   "title": "Life Processes L2",
+   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/add3f5cf95c748ea91e6117fd6ca7607/index.m3u8?start=1796383714",
+   "added": 1796396315150
   }
  ]
 };
