@@ -74,7 +74,7 @@ window.STUDY_DATA = {
    "subject": "science",
    "kind": "video",
    "title": "Life Processes L2",
-   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/add3f5cf95c748ea91e6117fd6ca7607/index.m3u8?start=1796383714",
+   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/df4aad6929d24c36ba38879fa1bf5f8d/index.m3u8?start=1796396159",
    "added": 1796396315150
   }
  ]
