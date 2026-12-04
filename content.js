@@ -39,7 +39,7 @@ window.STUDY_DATA = {
    "subject": "science",
    "kind": "pdf",
    "folder": "NYQs",
-   "title": "Science NYQs",
+   "title": "Life Processes",
    "fid": "1MeSkuY2b4zZyLEo6k-g-JS0tukJxxRoj",
    "added": 1796359488715
   },
@@ -48,7 +48,7 @@ window.STUDY_DATA = {
    "subject": "science",
    "kind": "pdf",
    "folder": "Notes",
-   "title": "Science Notes",
+   "title": "Life Processes L1",
    "fid": "1r0D8-Tnn_3UYoZ7zz9D7Kiz9PRc_pQqF",
    "added": 1796359488714
   },
