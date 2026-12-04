@@ -33,6 +33,33 @@ window.STUDY_DATA = {
    "title": "Real Numbers L1",
    "fid": "yt:sRtn7AetSck",
    "added": 1796299668322
+  },
+  {
+   "id": "i1a23f5e84c9s1",
+   "subject": "science",
+   "kind": "pdf",
+   "folder": "NYQs",
+   "title": "Science NYQs",
+   "fid": "1MeSkuY2b4zZyLEo6k-g-JS0tukJxxRoj",
+   "added": 1796359488715
+  },
+  {
+   "id": "i1a23f5e84c9s2",
+   "subject": "science",
+   "kind": "pdf",
+   "folder": "Notes",
+   "title": "Science Notes",
+   "fid": "1r0D8-Tnn_3UYoZ7zz9D7Kiz9PRc_pQqF",
+   "added": 1796359488714
+  },
+  {
+   "id": "i1a23f5e84c9m2",
+   "subject": "maths",
+   "kind": "pdf",
+   "folder": "Notes",
+   "title": "Maths Notes",
+   "fid": "1DKMqH9PkO_90AWe4o9F-ns8SuVdKcbFu",
+   "added": 1796359488713
   }
  ]
 };
