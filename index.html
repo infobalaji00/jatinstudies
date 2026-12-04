@@ -94,8 +94,9 @@ main{flex:1}
 .folder[aria-current=page]{background:linear-gradient(135deg,var(--c1),var(--c2));border-color:transparent;color:#fff;box-shadow:0 14px 30px color-mix(in srgb,var(--c1) 38%,transparent)}
 .folder[aria-current=page] small{color:rgba(255,255,255,.85)}
 .folder[aria-current=page] .fi{background:rgba(255,255,255,.22)}
-.sechead{margin:30px 0 16px}
+.sechead{margin:30px 0 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .sechead h2{font-size:1.35rem;font-weight:600}
+.subfolders{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-bottom:22px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
 .card{display:flex;flex-direction:column;min-width:0;border-radius:26px;padding:8px;transition:transform .2s;animation:rise .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*50ms)}
 .card:hover{transform:translateY(-4px)}
@@ -248,7 +249,8 @@ function plural(n,w){return n+' '+w+(n===1?'':'s')}
 function parseRoute(){
   var h=location.hash.replace(/^#\/?/,'').split('/');
   var sub=SUBJECTS.filter(function(x){return x.id===h[0]})[0]||null;
-  return {sub:sub,kind:h[1]==='pdfs'?'pdf':'video'};
+  var folder=h[2]?decodeURIComponent(h[2]):'';
+  return {sub:sub,kind:h[1]==='pdfs'?'pdf':'video',folder:folder};
 }
 
 function getYouTubeId(val){
@@ -317,12 +319,36 @@ function card(it,i){
     '<div class="cmeta">'+esc(date)+'</div></article>';
 }
 
-function renderSubject(s,kind){
-  var items=state.items.filter(function(i){return i.subject===s.id&&i.kind===kind}).sort(function(a,b){return b.added-a.added});
+function renderSubject(s,kind,activeFolder){
+  var allKind=state.items.filter(function(i){return i.subject===s.id&&i.kind===kind}).sort(function(a,b){return b.added-a.added});
   var v=count(s.id,'video'),p=count(s.id,'pdf');
   var label=kind==='video'?'Videos':'PDFs';
-  var body=items.length?'<div class="cards">'+items.map(card).join('')+'</div>'
-    :'<div class="empty"><div class="ei">'+(kind==='video'?ICON.video:ICON.pdf)+'</div><b>No '+label.toLowerCase()+' here yet</b>Check back soon.</div>';
+
+  var folders=[];
+  allKind.forEach(function(it){
+    var f=(it.folder||'').trim();
+    if(f&&folders.indexOf(f)===-1)folders.push(f);
+  });
+
+  var body='';
+  var heading=s.name+' &middot; '+label;
+
+  if(folders.length&&!activeFolder){
+    var folderCards=folders.map(function(f){
+      var fCount=allKind.filter(function(it){return (it.folder||'').trim()===f}).length;
+      return '<a class="folder glass" href="#'+s.id+'/'+(kind==='video'?'videos':'pdfs')+'/'+encodeURIComponent(f)+'">'+
+        '<span class="fi">'+ICON.folder+'</span><span><b>'+esc(f)+'</b><small>'+plural(fCount,'file')+'</small></span></a>';
+    }).join('');
+    var looseItems=allKind.filter(function(it){return !(it.folder||'').trim()});
+    body='<div class="subfolders">'+folderCards+'</div>'+(looseItems.length?'<div class="cards">'+looseItems.map(card).join('')+'</div>':'');
+  }else{
+    var items=activeFolder?allKind.filter(function(it){return (it.folder||'').trim()===activeFolder}):allKind;
+    if(activeFolder)heading=s.name+' &middot; '+esc(activeFolder);
+    body=(activeFolder?'<p style="margin:0 0 14px"><a class="back glass" style="margin:0" href="#'+s.id+'/'+(kind==='video'?'videos':'pdfs')+'">&larr; All '+label+'</a></p>':'')+
+      (items.length?'<div class="cards">'+items.map(card).join('')+'</div>'
+      :'<div class="empty"><div class="ei">'+(kind==='video'?ICON.video:ICON.pdf)+'</div><b>No '+label.toLowerCase()+' here yet</b>Check back soon.</div>');
+  }
+
   app.innerHTML='<a class="back glass" href="#">&larr; All subjects</a>'+
     '<div class="banner" style="'+cv(s)+'"><span class="wm" aria-hidden="true">'+iconHtml(s)+'</span><span class="ibadge" aria-hidden="true">'+iconHtml(s)+'</span>'+
       '<div><h1>'+s.name+'</h1><div class="counts"><span class="cpill">'+ICON.video+plural(v,'video')+'</span><span class="cpill">'+ICON.pdf+plural(p,'PDF')+'</span></div></div></div>'+
@@ -330,7 +356,7 @@ function renderSubject(s,kind){
       '<a class="folder glass" href="#'+s.id+'/videos"'+(kind==='video'?' aria-current="page"':'')+'><span class="fi">'+ICON.folder+'</span><span><b>Videos</b><small>'+plural(v,'file')+'</small></span></a>'+
       '<a class="folder glass" href="#'+s.id+'/pdfs"'+(kind==='pdf'?' aria-current="page"':'')+'><span class="fi">'+ICON.folder+'</span><span><b>PDFs</b><small>'+plural(p,'file')+'</small></span></a>'+
     '</nav>'+
-    '<div class="sechead"><h2>'+s.name+' &middot; '+label+'</h2></div>'+
+    '<div class="sechead"><h2>'+heading+'</h2></div>'+
     '<div style="'+cv(s)+'">'+body+'</div>';
 }
 
@@ -384,7 +410,7 @@ function render(){
   document.getElementById('brand-name').textContent=state.title;
   if(!unlocked){renderLock();return}
   var r=parseRoute();
-  if(r.sub)renderSubject(r.sub,r.kind);else renderHome();
+  if(r.sub)renderSubject(r.sub,r.kind,r.folder);else renderHome();
   window.scrollTo(0,0);
 }
 
