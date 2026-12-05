@@ -563,23 +563,47 @@ function openPlayer(it){
     playerFrame.innerHTML='<video id="hls-video" controls autoplay playsinline></video>';
     var videoEl=document.getElementById('hls-video');
     player.showModal();
-    if(window.Plyr){
-      activePlyr=new Plyr(videoEl,{
-        autoplay:true,
-        fullscreen:{enabled:true,fallback:true,iosNative:true}
-      });
-      activePlyr.on('enterfullscreen',lockLandscape);
-      activePlyr.on('exitfullscreen',unlockOrientation);
-    }
     if(window.Hls&&Hls.isSupported()){
       activeHls=new Hls({enableWorker:true,lowLatencyMode:true});
       activeHls.loadSource(url);
-      activeHls.attachMedia(videoEl);
-      activeHls.on(Hls.Events.MANIFEST_PARSED,function(){
+      activeHls.on(Hls.Events.MANIFEST_PARSED,function(event,data){
+        var availableQualities=data.levels.map(function(l){return l.height}).filter(function(v,i,a){return v&&a.indexOf(v)===i}).sort(function(a,b){return b-a});
+        availableQualities.unshift(0);
+        if(window.Plyr){
+          activePlyr=new Plyr(videoEl,{
+            autoplay:true,
+            fullscreen:{enabled:true,fallback:true,iosNative:true},
+            quality:{
+              default:0,
+              options:availableQualities,
+              forced:true,
+              onChange:function(newQuality){
+                if(newQuality===0){activeHls.currentLevel=-1}
+                else{
+                  activeHls.levels.forEach(function(level,idx){
+                    if(level.height===newQuality)activeHls.currentLevel=idx;
+                  });
+                }
+              }
+            },
+            i18n:{qualityLabel:{0:'Auto'}}
+          });
+          activePlyr.on('enterfullscreen',lockLandscape);
+          activePlyr.on('exitfullscreen',unlockOrientation);
+        }
         videoEl.play().catch(function(){});
       });
+      activeHls.attachMedia(videoEl);
     }else if(videoEl.canPlayType('application/vnd.apple.mpegurl')){
       videoEl.src=url;
+      if(window.Plyr){
+        activePlyr=new Plyr(videoEl,{
+          autoplay:true,
+          fullscreen:{enabled:true,fallback:true,iosNative:true}
+        });
+        activePlyr.on('enterfullscreen',lockLandscape);
+        activePlyr.on('exitfullscreen',unlockOrientation);
+      }
       videoEl.addEventListener('loadedmetadata',function(){
         videoEl.play().catch(function(){});
       },{once:true});
