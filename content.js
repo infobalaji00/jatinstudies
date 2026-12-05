@@ -121,6 +121,14 @@ window.STUDY_DATA = {
    "title": "Analytical Paragraph",
    "fid": "1-9Itaa-ga_69ko06pifE9YyQ8HTKXw_G",
    "added": 1796468338366
+  },
+  {
+   "id": "i1a245fffe38m4",
+   "subject": "maths",
+   "kind": "video",
+   "title": "Real Numbers L3 / Polynomials L1",
+   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/add3f5cf95c748ea91e6117fd6ca7607/index.m3u8?start=1796470548",
+   "added": 1796470734392
   }
  ]
 };
