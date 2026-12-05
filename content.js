@@ -155,6 +155,15 @@ window.STUDY_DATA = {
    "title": "Real Numbers L3/Polynomial L1",
    "fid": "1NzqOHG3yjutvkTbUDrhSdRV7wfRxTtf5",
    "added": 1796489079371
+  },
+  {
+   "id": "i1a2471ef5eas5",
+   "subject": "science",
+   "kind": "pdf",
+   "folder": "Notes",
+   "title": "Life Processes L2",
+   "fid": "1ZTBa3FsgFGsiiV2bv3vRtMxBPm3s5MF6",
+   "added": 1796489541098
   }
  ]
 };
