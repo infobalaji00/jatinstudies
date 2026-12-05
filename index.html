@@ -84,7 +84,7 @@ main{flex:1}
 .banner .ibadge{width:72px;height:72px;border-radius:24px;font-size:2rem}
 .banner .ibadge svg{width:36px;height:36px}
 .banner h1{font-size:clamp(2rem,6vw,3rem);font-weight:700;letter-spacing:-.02em}
-.folders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.folders{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:20px}
 .folder{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:24px;text-decoration:none;min-width:0;transition:transform .15s}
 .folder:hover{transform:translateY(-2px)}
 .folder .fi{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff}
@@ -207,8 +207,8 @@ dialog::backdrop{background:rgba(12,8,40,.62);backdrop-filter:blur(6px)}
 <script>
 (function(){
 var SUBJECTS=[
-  {id:'hindi',name:'Hindi',icon:'pencil',c1:'#F0593A',c2:'#DB2777'},
-  {id:'english',name:'English',icon:'Aa',c1:'#3B6FE0',c2:'#6D5BE0'},
+  {id:'hindi',name:'Hindi',icon:'pencil',c1:'#F0593A',c2:'#DB2777',tree:{'Kshitij':['Lectures','Notes','MCQs'],'Kritika':['Lectures','Notes','MCQs']}},
+  {id:'english',name:'English',icon:'Aa',c1:'#3B6FE0',c2:'#6D5BE0',tree:{'Textbook':['Lectures','Notes'],'Supplementary':['Lectures','Notes'],'Writing Skills':['Lectures','Notes']}},
   {id:'maths',name:'Maths',icon:'π',c1:'#8B5CF6',c2:'#C026D3'},
   {id:'science',name:'Science',icon:'flask',c1:'#0D9488',c2:'#0E7490'},
   {id:'social',name:'Social',icon:'globe',c1:'#D97706',c2:'#C2410C'}
@@ -350,10 +350,10 @@ downloadBtn.addEventListener('click',function(){
 function count(sub,kind){return state.items.filter(function(i){return i.subject===sub&&i.kind===kind}).length}
 function plural(n,w){return n+' '+w+(n===1?'':'s')}
 function parseRoute(){
-  var h=location.hash.replace(/^#\/?/,'').split('/');
+  var h=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);
   var sub=SUBJECTS.filter(function(x){return x.id===h[0]})[0]||null;
-  var folder=h[2]?decodeURIComponent(h[2]):'';
-  return {sub:sub,kind:h[1]==='pdfs'?'pdf':'video',folder:folder};
+  var segs=h.slice(1).map(function(x){return decodeURIComponent(x)});
+  return {sub:sub,segs:segs};
 }
 
 function getYouTubeId(val){
@@ -384,7 +384,8 @@ function renderHome(){
   var tv=0,tp=0;
   var tiles=SUBJECTS.map(function(s,i){
     var v=count(s.id,'video'),p=count(s.id,'pdf');tv+=v;tp+=p;
-    return '<a class="tile" href="#'+s.id+'/videos" style="'+cv(s)+';--i:'+i+'">'+
+    var defaultHash=s.tree?('#'+s.id+'/'+encodeURIComponent(Object.keys(s.tree)[0])):('#'+s.id+'/videos');
+    return '<a class="tile" href="'+defaultHash+'" style="'+cv(s)+';--i:'+i+'">'+
       '<span class="wm" aria-hidden="true">'+iconHtml(s)+'</span>'+
       '<span class="ibadge" aria-hidden="true">'+iconHtml(s)+'</span>'+
       '<span><h3>'+s.name+'</h3>'+
@@ -422,7 +423,55 @@ function card(it,i){
     '<div class="cmeta">'+esc(date)+'</div></article>';
 }
 
-function renderSubject(s,kind,activeFolder){
+function renderCustomTree(s,segs){
+  var v=count(s.id,'video'),p=count(s.id,'pdf');
+  var allSub=state.items.filter(function(i){return i.subject===s.id}).sort(function(a,b){return b.added-a.added});
+  var topKeys=Object.keys(s.tree);
+  var topActive=segs[0]&&topKeys.indexOf(segs[0])>-1?segs[0]:topKeys[0];
+  var subKeys=s.tree[topActive]||[];
+  var subActive=segs[1]&&subKeys.indexOf(segs[1])>-1?segs[1]:'';
+
+  var topNav=topKeys.map(function(k){
+    var kItems=allSub.filter(function(it){
+      var f=(it.folder||'').trim();
+      return f===k||f.indexOf(k+'/')===0;
+    });
+    return '<a class="folder glass" href="#'+s.id+'/'+encodeURIComponent(k)+'"'+(k===topActive?' aria-current="page"':'')+'>'+
+      '<span class="fi">'+ICON.folder+'</span><span><b>'+esc(k)+'</b><small>'+plural(kItems.length,'file')+'</small></span></a>';
+  }).join('');
+
+  var heading=s.name+' &middot; '+esc(topActive)+(subActive?' &middot; '+esc(subActive):'');
+  var body='';
+
+  if(!subActive){
+    var subCards=subKeys.map(function(sk){
+      var fullPath=topActive+'/'+sk;
+      var skCount=allSub.filter(function(it){return (it.folder||'').trim()===fullPath}).length;
+      return '<a class="folder glass" href="#'+s.id+'/'+encodeURIComponent(topActive)+'/'+encodeURIComponent(sk)+'">'+
+        '<span class="fi">'+ICON.folder+'</span><span><b>'+esc(sk)+'</b><small>'+plural(skCount,'file')+'</small></span></a>';
+    }).join('');
+    var directItems=allSub.filter(function(it){return (it.folder||'').trim()===topActive});
+    body='<div class="subfolders">'+subCards+'</div>'+(directItems.length?'<div class="cards">'+directItems.map(card).join('')+'</div>':'');
+  }else{
+    var targetPath=topActive+'/'+subActive;
+    var items=allSub.filter(function(it){return (it.folder||'').trim()===targetPath});
+    body='<p style="margin:0 0 14px"><a class="back glass" style="margin:0" href="#'+s.id+'/'+encodeURIComponent(topActive)+'">&larr; '+esc(topActive)+'</a></p>'+
+      (items.length?'<div class="cards">'+items.map(card).join('')+'</div>'
+      :'<div class="empty"><div class="ei">'+ICON.folder+'</div><b>No files in '+esc(subActive)+' yet</b>Check back soon.</div>');
+  }
+
+  app.innerHTML='<a class="back glass" href="#">&larr; All subjects</a>'+
+    '<div class="banner" style="'+cv(s)+'"><span class="wm" aria-hidden="true">'+iconHtml(s)+'</span><span class="ibadge" aria-hidden="true">'+iconHtml(s)+'</span>'+
+      '<div><h1>'+s.name+'</h1><div class="counts"><span class="cpill">'+ICON.video+plural(v,'video')+'</span><span class="cpill">'+ICON.pdf+plural(p,'PDF')+'</span></div></div></div>'+
+    '<nav class="folders" style="'+cv(s)+'" aria-label="Folders">'+topNav+'</nav>'+
+    '<div class="sechead"><h2>'+heading+'</h2></div>'+
+    '<div style="'+cv(s)+'">'+body+'</div>';
+}
+
+function renderSubject(s,segs){
+  if(s.tree){renderCustomTree(s,segs);return}
+  var kind=segs[0]==='pdfs'?'pdf':'video';
+  var activeFolder=segs[1]||'';
   var allKind=state.items.filter(function(i){return i.subject===s.id&&i.kind===kind}).sort(function(a,b){return b.added-a.added});
   var v=count(s.id,'video'),p=count(s.id,'pdf');
   var label=kind==='video'?'Videos':'PDFs';
@@ -513,7 +562,7 @@ function render(){
   document.getElementById('brand-name').textContent=state.title;
   if(!unlocked){renderLock();return}
   var r=parseRoute();
-  if(r.sub)renderSubject(r.sub,r.kind,r.folder);else renderHome();
+  if(r.sub)renderSubject(r.sub,r.segs);else renderHome();
   window.scrollTo(0,0);
 }
 
