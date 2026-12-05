@@ -129,6 +129,14 @@ window.STUDY_DATA = {
    "title": "Real Numbers L3 / Polynomials L1",
    "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/add3f5cf95c748ea91e6117fd6ca7607/index.m3u8?start=1796470548",
    "added": 1796470734392
+  },
+  {
+   "id": "i1a246bea512s4",
+   "subject": "science",
+   "kind": "video",
+   "title": "Chemical Reactions and Equations L1",
+   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/df4aad6929d24c36ba38879fa1bf5f8d/index.m3u8?start=1796483085",
+   "added": 1796483228946
   }
  ]
 };
