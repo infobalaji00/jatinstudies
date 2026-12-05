@@ -76,6 +76,51 @@ window.STUDY_DATA = {
    "title": "Life Processes L2",
    "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/df4aad6929d24c36ba38879fa1bf5f8d/index.m3u8?start=1796396159",
    "added": 1796396315150
+  },
+  {
+   "id": "i1a245db6ebah1",
+   "subject": "hindi",
+   "kind": "pdf",
+   "folder": "Kshitij/MCQs",
+   "title": "Chapter1 Most Important Questions",
+   "fid": "1Gcxil1FDBHaorMthTO0LR0pvOT5sNb73",
+   "added": 1796468338362
+  },
+  {
+   "id": "i1a245db6ebah2",
+   "subject": "hindi",
+   "kind": "video",
+   "folder": "Kshitij/Lectures",
+   "title": "Ch - 1 surdas ke padh",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/file_library/videos/vod_non_drm_ios/4943134/1796380787_2484259179212684/welcome/1796380638952_654956670506253800_video_VOD.m3u8?start=null",
+   "added": 1796468338363
+  },
+  {
+   "id": "i1a245db6ebah3",
+   "subject": "hindi",
+   "kind": "pdf",
+   "folder": "Kshitij/Notes",
+   "title": "Ch - 1 surdas ke padh",
+   "fid": "1GURnB5qTb1MdEj5_yPQyFRYv4rG8Qxeu",
+   "added": 1796468338364
+  },
+  {
+   "id": "i1a245db6ebae1",
+   "subject": "english",
+   "kind": "video",
+   "folder": "Writing Skills/Lectures",
+   "title": "Analytical Paragraph",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/file_library/videos/vod_non_drm_ios/4626706/1765522841_6508433874047630/sunny/1765522472029_156715232399231840_video_VOD.m3u8?start=null",
+   "added": 1796468338365
+  },
+  {
+   "id": "i1a245db6ebae2",
+   "subject": "english",
+   "kind": "pdf",
+   "folder": "Writing Skills/Notes",
+   "title": "Analytical Paragraph",
+   "fid": "1-9Itaa-ga_69ko06pifE9YyQ8HTKXw_G",
+   "added": 1796468338366
   }
  ]
 };
