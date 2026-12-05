@@ -110,7 +110,6 @@ main{flex:1}
 .play svg{width:18px;height:18px;margin-left:3px}
 .card:hover .play{transform:scale(1.1)}
 .badge{position:absolute;left:10px;top:10px;padding:3px 10px;border-radius:999px;background:rgba(20,16,50,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;font-size:.7rem;font-weight:600;letter-spacing:.08em}
-
 .ctitle{display:block;padding:12px 10px 2px;font-family:var(--display);font-weight:500;font-size:1.02rem;overflow-wrap:anywhere}
 .cmeta{padding:0 10px 10px;color:var(--muted);font-size:.82rem}
 .empty{border:2px dashed var(--line);border-radius:28px;padding:40px 20px;text-align:center;color:var(--muted);background:var(--glass)}
@@ -412,7 +411,7 @@ function card(it,i){
     media='<img loading="lazy" alt="" src="https://drive.google.com/thumbnail?id='+encodeURIComponent(it.fid)+'&sz=w640">';
   }
   var badgeText=it.kind==='video'?'VIDEO':'PDF';
-var badgeClass='badge';
+  var badgeClass='badge';
   return '<article class="card glass" style="--i:'+Math.min(i,10)+'">'+
     '<button class="open" type="button" data-open="'+esc(it.id)+'" aria-label="Open '+esc(it.title)+'">'+
       '<span class="thumb"><span class="ph">'+(it.kind==='video'?ICON.video:ICON.pdf)+'</span>'+
