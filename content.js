@@ -57,7 +57,7 @@ window.STUDY_DATA = {
    "subject": "maths",
    "kind": "pdf",
    "folder": "Notes",
-   "title": "Maths Notes",
+   "title": "Real Numbers L1",
    "fid": "1DKMqH9PkO_90AWe4o9F-ns8SuVdKcbFu",
    "added": 1796359488713
   },
@@ -137,6 +137,24 @@ window.STUDY_DATA = {
    "title": "Chemical Reactions and Equations L1",
    "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/df4aad6929d24c36ba38879fa1bf5f8d/index.m3u8?start=1796483085",
    "added": 1796483228946
+  },
+  {
+   "id": "i1a24717ea4am5",
+   "subject": "maths",
+   "kind": "pdf",
+   "folder": "Notes",
+   "title": "Real Numbers L2",
+   "fid": "15uN67JO7l_qrQfGqF9dJ0IkJfbqgDAt6",
+   "added": 1796489079370
+  },
+  {
+   "id": "i1a24717ea4am6",
+   "subject": "maths",
+   "kind": "pdf",
+   "folder": "Notes",
+   "title": "Real Numbers L3/Polynomial L1",
+   "fid": "1NzqOHG3yjutvkTbUDrhSdRV7wfRxTtf5",
+   "added": 1796489079371
   }
  ]
 };
