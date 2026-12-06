@@ -164,6 +164,15 @@ window.STUDY_DATA = {
    "title": "Life Processes L2",
    "fid": "1ZTBa3FsgFGsiiV2bv3vRtMxBPm3s5MF6",
    "added": 1796489541098
+  },
+  {
+   "id": "i1a249d6694fs6",
+   "subject": "science",
+   "kind": "pdf",
+   "folder": "NYQs",
+   "title": "Chemical Reactions And Equations",
+   "fid": "1pkTF4pb3rMIxYWJwFDjfrH6mlI6_y9rI",
+   "added": 1796535118159
   }
  ]
 };
