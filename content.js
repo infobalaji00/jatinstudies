@@ -173,6 +173,14 @@ window.STUDY_DATA = {
    "title": "Chemical Reactions And Equations",
    "fid": "1pkTF4pb3rMIxYWJwFDjfrH6mlI6_y9rI",
    "added": 1796535118159
+  },
+  {
+   "id": "i1a24bebbbd8s7",
+   "subject": "science",
+   "kind": "video",
+   "title": "Chemical Reactions And Equations L2",
+   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/df4aad6929d24c36ba38879fa1bf5f8d/index.m3u8?start=1796569448",
+   "added": 1796570069976
   }
  ]
 };
