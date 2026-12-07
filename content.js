@@ -181,6 +181,14 @@ window.STUDY_DATA = {
    "title": "Chemical Reactions And Equations L2",
    "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/df4aad6929d24c36ba38879fa1bf5f8d/index.m3u8?start=1796569448",
    "added": 1796570069976
+  },
+  {
+   "id": "i1a25057d98bso2",
+   "subject": "social",
+   "kind": "video",
+   "title": "Power Sharing L1",
+   "fid": "https://dt5z057043aih.cloudfront.net/out/v1/54c39eb03d8e41f2a8378878c7515750/index.m3u8?start=1796644124",
+   "added": 1796644264331
   }
  ]
 };
