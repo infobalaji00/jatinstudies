@@ -189,6 +189,14 @@ window.STUDY_DATA = {
    "title": "Power Sharing L1",
    "fid": "https://dt5z057043aih.cloudfront.net/out/v1/54c39eb03d8e41f2a8378878c7515750/index.m3u8?start=1796644124",
    "added": 1796644264331
+  },
+  {
+   "id": "i1a250e3b5b5e3",
+   "subject": "brahmastra",
+   "kind": "pdf",
+   "title": "Brahmastra",
+   "fid": "1OMp9K0fc96hbAECiO7GTUpAzcrwb26po",
+   "added": 1796653430197
   }
  ]
 };
