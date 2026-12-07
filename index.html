@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>JatinStudies</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -203,7 +206,14 @@ dialog::backdrop{background:rgba(12,8,40,.62);backdrop-filter:blur(6px)}
 
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
 <script src="https://cdn.plyr.io/3.7.8/plyr.polyfilled.js"></script>
-<script src="content.js"></script>
+<script>
+(function(){
+var s=document.createElement('script');
+s.src='content.js?v='+Date.now();
+s.onload=function(){window.dispatchEvent(new Event('studydata-ready'))};
+document.head.appendChild(s);
+})();
+</script>
 <script>
 (function(){
 var SUBJECTS=[
@@ -228,8 +238,14 @@ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&am
 function iconHtml(s){return ICON[s.icon]||esc(s.icon)}
 function cv(s){return '--c1:'+s.c1+';--c2:'+s.c2}
 
-var raw=window.STUDY_DATA||{};
-var state={title:raw.title||'JatinStudies',api:String(raw.api||'').trim(),items:Array.isArray(raw.items)?raw.items:[]};
+var state={title:'JatinStudies',api:'',items:[]};
+function syncState(){
+  var raw=window.STUDY_DATA||{};
+  state.title=raw.title||'JatinStudies';
+  state.api=String(raw.api||'').trim();
+  state.items=Array.isArray(raw.items)?raw.items:[];
+}
+syncState();
 
 var app=document.getElementById('app');
 var player=document.getElementById('player');
@@ -512,7 +528,7 @@ function renderSubject(s,segs){
     '<div style="'+cv(s)+'">'+body+'</div>';
 }
 
-var unlocked=!state.api;
+var unlocked=false;
 var LS_CODE='studyhub-code',LS_DEV='studyhub-device',lockMsg='',checking=false,memDev=null;
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
@@ -714,8 +730,15 @@ app.addEventListener('click',function(e){
 });
 app.addEventListener('error',function(e){if(e.target.tagName==='IMG'||e.target.tagName==='VIDEO')e.target.remove()},true);
 window.addEventListener('hashchange',render);
-if(unlocked){render()}
-else{var savedCode=lsGet(LS_CODE);if(savedCode)verify(savedCode);else render()}
+
+function boot(){
+  syncState();
+  unlocked=!state.api;
+  if(unlocked){render()}
+  else{var savedCode=lsGet(LS_CODE);if(savedCode)verify(savedCode);else render()}
+}
+if(window.STUDY_DATA){boot()}
+else{window.addEventListener('studydata-ready',boot,{once:true})}
 })();
 </script>
 </body>
