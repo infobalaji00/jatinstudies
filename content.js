@@ -195,7 +195,7 @@ window.STUDY_DATA = {
    "subject": "brahmastra",
    "kind": "pdf",
    "title": "Brahmastra",
-   "fid": "1OMp9K0fc96hbAECiO7GTUpAzcrwb26po",
+   "fid": "1kEWpmfQilww2zFvAharlK1xlf8kr3klb",
    "added": 1796653430197
   },
   {
