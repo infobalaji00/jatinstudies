@@ -67,9 +67,10 @@ main{flex:1}
 .tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:30px}
 .tile,.banner{position:relative;overflow:hidden;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 16px 36px color-mix(in srgb,var(--c1) 38%,transparent)}
 .tile::after,.banner::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(280px 200px at 0% 0%,rgba(255,255,255,.3),transparent 70%)}
-.tile{grid-column:span 2;min-height:210px;border-radius:30px;padding:22px;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;gap:18px;
+.tile{grid-column:span 2;min-height:210px;border-radius:30px;padding:22px;text-decoration:none;text-align:left;border:0;display:flex;flex-direction:column;justify-content:space-between;gap:18px;
   transition:transform .2s,box-shadow .2s;animation:rise .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*70ms)}
 .tile:nth-child(-n+2){grid-column:span 3}
+.tile:last-child:nth-child(3n+1){grid-column:span 6}
 .tile:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 22px 44px color-mix(in srgb,var(--c1) 48%,transparent)}
 .tile>*:not(.wm),.banner>*:not(.wm){position:relative;z-index:1}
 .ibadge{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.35);font-family:var(--display);font-weight:700;font-size:1.5rem}
@@ -154,12 +155,11 @@ dialog::backdrop{background:rgba(12,8,40,.62);backdrop-filter:blur(6px)}
 
 @media (max-width:760px){
   .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-  .tile,.tile:nth-child(-n+2){grid-column:span 1;min-height:190px}
-  .tile:last-child{grid-column:span 2}
+  .tile,.tile:nth-child(-n+2),.tile:last-child:nth-child(3n+1){grid-column:span 1;min-height:190px}
 }
 @media (max-width:480px){
   .tiles{grid-template-columns:minmax(0,1fr)}
-  .tile:last-child{grid-column:span 1}
+  .tile,.tile:nth-child(-n+2),.tile:last-child:nth-child(3n+1){grid-column:span 1}
   .folders{gap:10px}
   .folder{padding:12px;gap:10px}
   .folder .fi{width:40px;height:40px}
@@ -221,7 +221,8 @@ var SUBJECTS=[
   {id:'english',name:'English',icon:'Aa',c1:'#3B6FE0',c2:'#6D5BE0',tree:{'Textbook':['Lectures','Notes'],'Supplementary':['Lectures','Notes'],'Writing Skills':['Lectures','Notes']}},
   {id:'maths',name:'Maths',icon:'π',c1:'#8B5CF6',c2:'#C026D3'},
   {id:'science',name:'Science',icon:'flask',c1:'#0D9488',c2:'#0E7490'},
-  {id:'social',name:'Social',icon:'globe',c1:'#D97706',c2:'#C2410C'}
+  {id:'social',name:'Social',icon:'globe',c1:'#D97706',c2:'#C2410C'},
+  {id:'brahmastra',name:'Brahmastra',icon:'spark',c1:'#E11D48',c2:'#9333EA',directPdf:true}
 ];
 var S='fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
 var ICON={
@@ -232,6 +233,7 @@ var ICON={
   pencil:'<svg viewBox="0 0 24 24" '+S+'><path d="M4 20l1.5-5L16 4.5a2.1 2.1 0 0 1 3 3L8.5 18z"/><path d="M13.5 7l3 3"/></svg>',
   flask:'<svg viewBox="0 0 24 24" '+S+'><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/><path d="M7.5 15h9"/></svg>',
   globe:'<svg viewBox="0 0 24 24" '+S+'><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>',
+  spark:'<svg viewBox="0 0 24 24" '+S+'><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>',
   lock:'<svg viewBox="0 0 24 24" '+S+'><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'
 };
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -400,6 +402,15 @@ function renderHome(){
   var tv=0,tp=0;
   var tiles=SUBJECTS.map(function(s,i){
     var v=count(s.id,'video'),p=count(s.id,'pdf');tv+=v;tp+=p;
+    if(s.directPdf){
+      var pdfItem=state.items.filter(function(it){return it.subject===s.id&&it.kind==='pdf'})[0];
+      var openAttr=pdfItem?' data-open="'+esc(pdfItem.id)+'"':'';
+      return '<button type="button" class="tile"'+openAttr+' style="'+cv(s)+';--i:'+i+'">'+
+        '<span class="wm" aria-hidden="true">'+iconHtml(s)+'</span>'+
+        '<span class="ibadge" aria-hidden="true">'+iconHtml(s)+'</span>'+
+        '<span><h3>'+s.name+'</h3>'+
+        '<span class="counts"><span class="cpill">'+ICON.pdf+plural(p,'PDF')+'</span></span></span></button>';
+    }
     var defaultHash=s.tree?('#'+s.id+'/'+encodeURIComponent(Object.keys(s.tree)[0])):('#'+s.id+'/videos');
     return '<a class="tile" href="'+defaultHash+'" style="'+cv(s)+';--i:'+i+'">'+
       '<span class="wm" aria-hidden="true">'+iconHtml(s)+'</span>'+
@@ -467,7 +478,11 @@ function renderCustomTree(s,segs){
         '<span class="fi">'+ICON.folder+'</span><span><b>'+esc(sk)+'</b><small>'+plural(skCount,'file')+'</small></span></a>';
     }).join('');
     var directItems=allSub.filter(function(it){return (it.folder||'').trim()===topActive});
-    body='<div class="subfolders">'+subCards+'</div>'+(directItems.length?'<div class="cards">'+directItems.map(card).join('')+'</div>':'');
+    if(subCards||directItems.length){
+      body=(subCards?'<div class="subfolders">'+subCards+'</div>':'')+(directItems.length?'<div class="cards">'+directItems.map(card).join('')+'</div>':'');
+    }else{
+      body='<div class="empty"><div class="ei">'+ICON.folder+'</div><b>No files in '+esc(topActive)+' yet</b>Check back soon.</div>';
+    }
   }else{
     var targetPath=topActive+'/'+subActive;
     var items=allSub.filter(function(it){return (it.folder||'').trim()===targetPath});
@@ -485,6 +500,12 @@ function renderCustomTree(s,segs){
 }
 
 function renderSubject(s,segs){
+  if(s.directPdf){
+    var pdfItem=state.items.filter(function(it){return it.subject===s.id&&it.kind==='pdf'})[0];
+    renderHome();
+    if(pdfItem)openPdf(pdfItem);
+    return;
+  }
   if(s.tree){renderCustomTree(s,segs);return}
   var kind=segs[0]==='pdfs'?'pdf':'video';
   var activeFolder=segs[1]||'';
