@@ -197,6 +197,14 @@ window.STUDY_DATA = {
    "title": "Brahmastra",
    "fid": "1OMp9K0fc96hbAECiO7GTUpAzcrwb26po",
    "added": 1796653430197
+  },
+  {
+   "id": "i1a25109ddd9m7",
+   "subject": "maths",
+   "kind": "video",
+   "title": "Polynomial L2",
+   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/add3f5cf95c748ea91e6117fd6ca7607/index.m3u8?start=1796655856",
+   "added": 1796655930841
   }
  ]
 };
