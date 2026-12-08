@@ -221,8 +221,7 @@ var SUBJECTS=[
   {id:'english',name:'English',icon:'Aa',c1:'#3B6FE0',c2:'#6D5BE0',tree:{'Textbook':['Lectures','Notes'],'Supplementary':['Lectures','Notes'],'Writing Skills':['Lectures','Notes']}},
   {id:'maths',name:'Maths',icon:'π',c1:'#8B5CF6',c2:'#C026D3'},
   {id:'science',name:'Science',icon:'flask',c1:'#0D9488',c2:'#0E7490'},
-  {id:'social',name:'Social',icon:'globe',c1:'#D97706',c2:'#C2410C'},
-  {id:'brahmastra',name:'Brahmastra',icon:'spark',c1:'#E11D48',c2:'#9333EA',directPdf:true}
+  {id:'social',name:'Social',icon:'globe',c1:'#D97706',c2:'#C2410C'}
 ];
 var S='fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
 var ICON={
@@ -233,7 +232,6 @@ var ICON={
   pencil:'<svg viewBox="0 0 24 24" '+S+'><path d="M4 20l1.5-5L16 4.5a2.1 2.1 0 0 1 3 3L8.5 18z"/><path d="M13.5 7l3 3"/></svg>',
   flask:'<svg viewBox="0 0 24 24" '+S+'><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/><path d="M7.5 15h9"/></svg>',
   globe:'<svg viewBox="0 0 24 24" '+S+'><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>',
-  spark:'<svg viewBox="0 0 24 24" '+S+'><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>',
   lock:'<svg viewBox="0 0 24 24" '+S+'><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'
 };
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
