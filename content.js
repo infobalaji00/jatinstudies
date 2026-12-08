@@ -191,14 +191,6 @@ window.STUDY_DATA = {
    "added": 1796644264331
   },
   {
-   "id": "i1a250e3b5b5e3",
-   "subject": "brahmastra",
-   "kind": "pdf",
-   "title": "Brahmastra",
-   "fid": "1kEWpmfQilww2zFvAharlK1xlf8kr3klb",
-   "added": 1796653430197
-  },
-  {
    "id": "i1a25109ddd9m7",
    "subject": "maths",
    "kind": "video",
@@ -213,6 +205,23 @@ window.STUDY_DATA = {
    "title": "Development L1",
    "fid": "https://dt5z057043aih.cloudfront.net/out/v1/54c39eb03d8e41f2a8378878c7515750/index.m3u8?start=1796730372",
    "added": 1796730528565
+  },
+  {
+   "id": "i1a255ebaa52so4",
+   "subject": "social",
+   "kind": "pdf",
+   "title": "Resource And Development",
+   "fid": "1qbKcAknpPas4yIxadWevrDasx1UoPfyp",
+   "added": 1796737837650
+  },
+  {
+   "id": "i1a255ebaa53so5",
+   "subject": "social",
+   "kind": "pdf",
+   "folder": "Homework Solutions",
+   "title": "Development HW Solutions",
+   "fid": "18BxYT8SWs9j4ttOHYY_HO577uSDt3pm8",
+   "added": 1796737837651
   }
  ]
 };
