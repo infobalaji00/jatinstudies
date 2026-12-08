@@ -227,7 +227,7 @@ window.STUDY_DATA = {
    "id": "i1a2561dbd81m8",
    "subject": "maths",
    "kind": "video",
-   "title": "Linear Pair L1",
+   "title": "Polynomials L2",
    "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/add3f5cf95c748ea91e6117fd6ca7607/index.m3u8?start=1796740893",
    "added": 1796741119361
   }
