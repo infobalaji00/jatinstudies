@@ -246,6 +246,42 @@ window.STUDY_DATA = {
    "title": "H- Rise of Nationalism In Europe L1",
    "fid": "https://dt5z057043aih.cloudfront.net/out/v1/54c39eb03d8e41f2a8378878c7515750/index.m3u8?start=1796827228",
    "added": 1796827330000
+  },
+  {
+   "id": "i1a25b992c26m9",
+   "subject": "maths",
+   "kind": "pdf",
+   "folder": "Notes",
+   "title": "Polynomials L2",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//7148167_148_20261207220326412.pdf",
+   "added": 1796833094694
+  },
+  {
+   "id": "i1a25b992c27m10",
+   "subject": "maths",
+   "kind": "pdf",
+   "folder": "Notes",
+   "title": "Polynomials L3",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//1385744_125_20261208212342409.pdf",
+   "added": 1796833094695
+  },
+  {
+   "id": "i1a25b992c28s9",
+   "subject": "science",
+   "kind": "pdf",
+   "folder": "Notes",
+   "title": "Chemical Equations L1",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//1272100_161_L1_Chemical_Reactions_and_Equations_Abhay_Prashant_Kirad_3_compressed.pdf",
+   "added": 1796833094696
+  },
+  {
+   "id": "i1a25b992c29s10",
+   "subject": "science",
+   "kind": "pdf",
+   "folder": "Notes",
+   "title": "Chemical Equations L2",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//3382513_161_20261206213356531.pdf",
+   "added": 1796833094697
   }
  ]
 };
