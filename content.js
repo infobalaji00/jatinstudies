@@ -230,6 +230,14 @@ window.STUDY_DATA = {
    "title": "Polynomials L2",
    "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/add3f5cf95c748ea91e6117fd6ca7607/index.m3u8?start=1796740893",
    "added": 1796741119361
+  },
+  {
+   "id": "i1a25a98fb84s8",
+   "subject": "science",
+   "kind": "video",
+   "title": "Chemical Reactions L3",
+   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/df4aad6929d24c36ba38879fa1bf5f8d/index.m3u8?start=1796816219",
+   "added": 1796816305028
   }
  ]
 };
