@@ -282,6 +282,14 @@ window.STUDY_DATA = {
    "title": "Chemical Equations L2",
    "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//3382513_161_20261206213356531.pdf",
    "added": 1796833094697
+  },
+  {
+   "id": "i1a24f31e640so7",
+   "subject": "social",
+   "kind": "pdf",
+   "title": "Power Sharing",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//6323750_148_Power%20Sharing.pdf",
+   "added": 1796625000000
   }
  ]
 };
