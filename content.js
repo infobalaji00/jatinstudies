@@ -290,6 +290,16 @@ window.STUDY_DATA = {
    "title": "Power Sharing",
    "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//6323750_148_Power%20Sharing.pdf",
    "added": 1796625000000
+  },
+  {
+   "id": "i1a260810d40s11",
+   "subject": "science",
+   "kind": "video",
+   "title": "Light – Reflection and Refraction L1",
+   "thumbText": "Light – Reflection and Refraction",
+   "sub": "Physics",
+   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/df4aad6929d24c36ba38879fa1bf5f8d/index.m3u8?start=1796915110",
+   "added": 1796915400000
   }
  ]
 };
