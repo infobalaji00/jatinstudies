@@ -295,8 +295,8 @@ window.STUDY_DATA = {
    "id": "i1a260810d40s11",
    "subject": "science",
    "kind": "video",
-   "title": "Light \u2013 Reflection and Refraction L1",
-   "thumbText": "Light \u2013 Reflection and Refraction",
+   "title": "Light – Reflection and Refraction L1",
+   "thumbText": "Light – Reflection and Refraction",
    "sub": "Physics",
    "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/df4aad6929d24c36ba38879fa1bf5f8d/index.m3u8?start=1796915110",
    "added": 1796915400000
@@ -315,11 +315,21 @@ window.STUDY_DATA = {
    "id": "i1a265a93e00s12",
    "subject": "science",
    "kind": "video",
-   "title": "Light \u2013 Reflection and Refraction L2",
-   "thumbText": "Light \u2013 Reflection and Refraction",
+   "title": "Light – Reflection and Refraction L2",
+   "thumbText": "Light – Reflection and Refraction",
    "sub": "Physics",
    "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/df4aad6929d24c36ba38879fa1bf5f8d/index.m3u8?start=1797001808",
    "added": 1797001920000
+  },
+  {
+   "id": "i1a26a0e6ce0m12",
+   "subject": "maths",
+   "kind": "video",
+   "title": "Pair of Linear Equations in Two Variables L2",
+   "thumbText": "Pair of Linear Equations in Two Variables",
+   "sub": "Algebra",
+   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/add3f5cf95c748ea91e6117fd6ca7607/index.m3u8?start=1797075637",
+   "added": 1797075660000
   }
  ]
 };
