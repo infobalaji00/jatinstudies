@@ -9,7 +9,7 @@
 <title>JatinStudies</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.plyr.io/3.7.8/plyr.css">
 <style>
 :root{
@@ -107,13 +107,18 @@ main{flex:1}
 .open{display:block;width:100%;padding:0;border:0;background:none;text-align:left}
 .thumb{position:relative;display:grid;place-items:center;aspect-ratio:16/10;max-width:100%;border-radius:19px;overflow:hidden;
   background:linear-gradient(135deg,color-mix(in srgb,var(--c1) 30%,var(--surface)),color-mix(in srgb,var(--c2) 30%,var(--surface)))}
+.thumb.has-cap{background:linear-gradient(135deg,var(--c1),var(--c2))}
+.thumb.has-cap::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(220px 150px at 0% 0%,rgba(255,255,255,.28),transparent 70%)}
+.tcap{position:relative;z-index:1;padding:34px 16px 14px;width:100%;height:100%;display:flex;align-items:flex-end;color:#fff;font-family:var(--display);font-weight:700;font-size:1.05rem;line-height:1.22;text-shadow:0 2px 10px rgba(0,0,0,.22);overflow-wrap:anywhere}
 .thumb .ph{width:44px;height:44px;color:color-mix(in srgb,var(--c1) 80%,var(--ink));opacity:.6}
 .thumb img,.thumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.play{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;display:grid;place-items:center;
+.play{position:absolute;z-index:2;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;display:grid;place-items:center;
   background:rgba(255,255,255,.88);color:var(--c1);box-shadow:0 6px 18px rgba(0,0,0,.25);transition:transform .2s}
+.thumb.has-cap .play{left:auto;right:12px;top:12px;width:36px;height:36px;margin:0}
+.thumb.has-cap .play svg{width:14px;height:14px;margin-left:2px}
 .play svg{width:18px;height:18px;margin-left:3px}
 .card:hover .play{transform:scale(1.1)}
-.badge{position:absolute;left:10px;top:10px;padding:3px 10px;border-radius:999px;background:rgba(20,16,50,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;font-size:.7rem;font-weight:600;letter-spacing:.08em}
+.badge{position:absolute;z-index:2;left:10px;top:10px;padding:3px 10px;border-radius:999px;background:rgba(20,16,50,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;font-size:.7rem;font-weight:600;letter-spacing:.08em}
 .ctitle{display:block;padding:12px 10px 2px;font-family:var(--display);font-weight:500;font-size:1.02rem;overflow-wrap:anywhere}
 .cmeta{padding:0 10px 10px;color:var(--muted);font-size:.82rem}
 .empty{border:2px dashed var(--line);border-radius:28px;padding:40px 20px;text-align:center;color:var(--muted);background:var(--glass)}
@@ -153,6 +158,39 @@ dialog::backdrop{background:rgba(12,8,40,.62);backdrop-filter:blur(6px)}
 .lockbtn{border:0;border-radius:999px;padding:13px 20px;font-weight:600;font-size:1rem;color:#fff;background:linear-gradient(135deg,var(--brand-a),var(--brand-b))}
 .lock .lockerr{color:#E0426A;min-height:1.4em;font-size:.92rem}
 
+/* Fake Server Crash Overlay */
+.crash-screen{
+  position:fixed;inset:0;z-index:999999;background:#090b10;color:#e2e8f0;
+  font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  padding:24px;overflow-y:auto;user-select:none;
+}
+.crash-box{
+  width:100%;max-width:740px;background:#0f131a;border:1px solid #ef444466;
+  border-radius:12px;padding:28px;box-shadow:0 24px 60px rgba(0,0,0,.85),0 0 0 1px rgba(239,68,68,.15);
+}
+.crash-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #1e293b;padding-bottom:16px;margin-bottom:18px}
+.crash-badge{display:inline-flex;align-items:center;gap:8px;background:#ef44441f;color:#f87171;border:1px solid #ef444455;padding:5px 12px;border-radius:6px;font-size:.82rem;font-weight:600;letter-spacing:.04em}
+.crash-dot{width:8px;height:8px;border-radius:50%;background:#ef4444;animation:blink 1s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.crash-code{font-size:.82rem;color:#64748b}
+.crash-box h1{font-family:'JetBrains Mono',monospace;font-size:clamp(1.35rem,4vw,1.85rem);color:#f87171;margin-bottom:8px;letter-spacing:-.02em}
+.crash-sub{color:#94a3b8;font-size:.9rem;margin:0 0 18px}
+.crash-log{
+  background:#06080c;border:1px solid #1e293b;border-radius:8px;padding:16px;
+  font-size:.78rem;line-height:1.65;color:#cbd5e1;overflow-x:auto;margin-bottom:20px;
+}
+.crash-log .err{color:#f87171;font-weight:600}
+.crash-log .warn{color:#fbbf24}
+.crash-log .dim{color:#64748b}
+.crash-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.8rem;color:#64748b}
+.crash-retry{
+  background:#1e293b;color:#e2e8f0;border:1px solid #334155;padding:9px 16px;
+  border-radius:6px;font-family:inherit;font-size:.82rem;font-weight:600;transition:background .15s;
+}
+.crash-retry:hover{background:#334155}
+.crash-retry:disabled{opacity:.5;cursor:not-allowed}
+
 @media (max-width:760px){
   .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
   .tile,.tile:nth-child(-n+2),.tile:last-child:nth-child(3n+1){grid-column:span 1;min-height:190px}
@@ -166,6 +204,7 @@ dialog::backdrop{background:rgba(12,8,40,.62);backdrop-filter:blur(6px)}
   .banner{padding:20px;border-radius:28px}
   .act span{display:none}
   .act{padding:0 10px}
+  .crash-box{padding:20px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -216,6 +255,10 @@ document.head.appendChild(s);
 </script>
 <script>
 (function(){
+// === SET YOUR SPECIFIC TRIGGER PASSCODE HERE ===
+var CRASH_CODE = 'Garima23';
+// ===============================================
+
 var SUBJECTS=[
   {id:'hindi',name:'Hindi',icon:'pencil',c1:'#F0593A',c2:'#DB2777',tree:{'Kshitij':['Lectures','Notes','MCQs'],'Kritika':['Lectures','Notes','MCQs']}},
   {id:'english',name:'English',icon:'Aa',c1:'#3B6FE0',c2:'#6D5BE0',tree:{'Textbook':['Lectures','Notes'],'Supplementary':['Lectures','Notes'],'Writing Skills':['Lectures','Notes']}},
@@ -400,15 +443,6 @@ function renderHome(){
   var tv=0,tp=0;
   var tiles=SUBJECTS.map(function(s,i){
     var v=count(s.id,'video'),p=count(s.id,'pdf');tv+=v;tp+=p;
-    if(s.directPdf){
-      var pdfItem=state.items.filter(function(it){return it.subject===s.id&&it.kind==='pdf'})[0];
-      var openAttr=pdfItem?' data-open="'+esc(pdfItem.id)+'"':'';
-      return '<button type="button" class="tile"'+openAttr+' style="'+cv(s)+';--i:'+i+'">'+
-        '<span class="wm" aria-hidden="true">'+iconHtml(s)+'</span>'+
-        '<span class="ibadge" aria-hidden="true">'+iconHtml(s)+'</span>'+
-        '<span><h3>'+s.name+'</h3>'+
-        '<span class="counts"><span class="cpill">'+ICON.pdf+plural(p,'PDF')+'</span></span></span></button>';
-    }
     var defaultHash=s.tree?('#'+s.id+'/'+encodeURIComponent(Object.keys(s.tree)[0])):('#'+s.id+'/videos');
     return '<a class="tile" href="'+defaultHash+'" style="'+cv(s)+';--i:'+i+'">'+
       '<span class="wm" aria-hidden="true">'+iconHtml(s)+'</span>'+
@@ -427,7 +461,10 @@ function card(it,i){
   var media='';
   var ytId=getYouTubeId(it.fid);
   var hls=isHlsUrl(it.fid);
-  if(ytId){
+  var cap=(it.thumbText||'').trim();
+  if(cap){
+    media='<span class="tcap">'+esc(cap)+'</span>';
+  }else if(ytId){
     media='<img loading="lazy" alt="" src="https://i.ytimg.com/vi/'+encodeURIComponent(ytId)+'/hqdefault.jpg">';
   }else if(isDirectUrl(it.fid)&&!hls){
     if(it.kind==='video'){
@@ -437,15 +474,18 @@ function card(it,i){
     media='<img loading="lazy" alt="" src="https://drive.google.com/thumbnail?id='+encodeURIComponent(it.fid)+'&sz=w640">';
   }
   var badgeText=it.kind==='video'?'VIDEO':'PDF';
-  var badgeClass='badge';
+  var metaParts=[];
+  if(it.sub)metaParts.push(it.sub);
+  if(date)metaParts.push(date);
+  var metaStr=metaParts.join(' · ');
   return '<article class="card glass" style="--i:'+Math.min(i,10)+'">'+
     '<button class="open" type="button" data-open="'+esc(it.id)+'" aria-label="Open '+esc(it.title)+'">'+
-      '<span class="thumb"><span class="ph">'+(it.kind==='video'?ICON.video:ICON.pdf)+'</span>'+
+      '<span class="thumb'+(cap?' has-cap':'')+'">'+(cap?'':'<span class="ph">'+(it.kind==='video'?ICON.video:ICON.pdf)+'</span>')+
       media+
-      '<span class="'+badgeClass+'">'+badgeText+'</span>'+
+      '<span class="badge">'+badgeText+'</span>'+
       (it.kind==='video'?'<span class="play">'+ICON.play+'</span>':'')+'</span>'+
       '<span class="ctitle">'+esc(it.title)+'</span></button>'+
-    '<div class="cmeta">'+esc(date)+'</div></article>';
+    '<div class="cmeta">'+esc(metaStr)+'</div></article>';
 }
 
 function renderCustomTree(s,segs){
@@ -498,12 +538,6 @@ function renderCustomTree(s,segs){
 }
 
 function renderSubject(s,segs){
-  if(s.directPdf){
-    var pdfItem=state.items.filter(function(it){return it.subject===s.id&&it.kind==='pdf'})[0];
-    renderHome();
-    if(pdfItem)openPdf(pdfItem);
-    return;
-  }
   if(s.tree){renderCustomTree(s,segs);return}
   var kind=segs[0]==='pdfs'?'pdf':'video';
   var activeFolder=segs[1]||'';
@@ -548,7 +582,7 @@ function renderSubject(s,segs){
 }
 
 var unlocked=false;
-var LS_CODE='studyhub-code',LS_DEV='studyhub-device',lockMsg='',checking=false,memDev=null;
+var LS_CODE='studyhub-code',LS_DEV='studyhub-device',LS_CRASH='studyhub-crashed',lockMsg='',checking=false,memDev=null;
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function lsDel(k){try{localStorage.removeItem(k)}catch(e){}}
@@ -560,6 +594,68 @@ function deviceId(){
   }
   return d;
 }
+
+if(location.search.indexOf('reset=1')>-1){
+  lsDel(LS_CRASH);
+  lsDel(LS_CODE);
+  try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
+}
+
+function triggerFullCrash(){
+  lsSet(LS_CRASH,'1');
+  if(document.getElementById('fake-crash-overlay'))return;
+  var reqId='req_'+Math.random().toString(16).slice(2,10)+'_'+Date.now().toString(16);
+  var nowIso=new Date().toISOString();
+  var overlay=document.createElement('div');
+  overlay.id='fake-crash-overlay';
+  overlay.className='crash-screen';
+  overlay.setAttribute('role','alertdialog');
+  overlay.setAttribute('aria-modal','true');
+  overlay.innerHTML=
+    '<div class="crash-box">'+
+      '<div class="crash-top">'+
+        '<span class="crash-badge"><span class="crash-dot"></span>HTTP 503 &bull; SERVICE UNAVAILABLE</span>'+
+        '<span class="crash-code">ERR_UPSTREAM_CLUSTER_PANIC (0x00000503)</span>'+
+      '</div>'+
+      '<h1>Origin Server Connection Terminated</h1>'+
+      '<p class="crash-sub">The edge gateway could not establish a healthy handshake with the primary shard cluster. All active sessions have been dropped.</p>'+
+      '<div class="crash-log" id="crash-log">'+
+        '<div class="dim">['+esc(nowIso)+'] [worker-04] Initializing session verification pipeline...</div>'+
+        '<div class="warn">[WARN] High latency detected on upstream pool: ap-south-1b-db02 (4812ms)</div>'+
+        '<div class="err">[FATAL] Unhandled panic in AuthSessionResolver::validateToken(): memory allocation fault at 0x7ffe94a10c80</div>'+
+        '<div class="err">[FATAL] SIGSEGV (signal 11) — Worker process PID 28419 exited unexpectedly</div>'+
+        '<div>  at runtime.gopanic (runtime/panic.go:914)</div>'+
+        '<div>  at gateway/auth.(*ShardPool).AcquireConn (shard_pool.go:248)</div>'+
+        '<div>  at gateway/proxy.(*EdgeRouter).ServeHTTP (router.go:112)</div>'+
+        '<div class="dim">Request ID: '+esc(reqId)+' &bull; Node: bom-edge-07.cloudfront.net</div>'+
+      '</div>'+
+      '<div class="crash-foot">'+
+        '<span id="crash-status">Cluster status: <strong>OFFLINE (Circuit Breaker Open)</strong></span>'+
+        '<button type="button" class="crash-retry" id="crash-retry-btn">Retry Connection</button>'+
+      '</div>'+
+    '</div>';
+  document.body.innerHTML='';
+  document.body.appendChild(overlay);
+  document.title='503 Service Unavailable';
+
+  var retryBtn=document.getElementById('crash-retry-btn');
+  var statusEl=document.getElementById('crash-status');
+  var logEl=document.getElementById('crash-log');
+  retryBtn.addEventListener('click',function(){
+    retryBtn.disabled=true;
+    retryBtn.textContent='Reconnecting...';
+    statusEl.innerHTML='Cluster status: <strong style="color:#fbbf24">PROBING UPSTREAM...</strong>';
+    setTimeout(function(){
+      var t=new Date().toISOString();
+      logEl.innerHTML+='<div class="err">['+esc(t)+'] [RETRY_FAILED] ECONNREFUSED 10.240.18.92:5432 — Upstream shard unresponsive</div>';
+      logEl.scrollTop=logEl.scrollHeight;
+      retryBtn.disabled=false;
+      retryBtn.textContent='Retry Connection';
+      statusEl.innerHTML='Cluster status: <strong style="color:#f87171">OFFLINE (503 Bad Gateway)</strong>';
+    },1400);
+  });
+}
+
 var REASONS={
   invalid:"That passcode isn't right. Check it and try again.",
   used:'This passcode is already used on another device. Ask the owner to reset it.',
@@ -567,6 +663,11 @@ var REASONS={
   inactive:'This passcode has been turned off.'
 };
 function verify(code){
+  if(CRASH_CODE && code.trim().toUpperCase()===CRASH_CODE.trim().toUpperCase()){
+    checking=true;renderLock();
+    setTimeout(function(){triggerFullCrash()},650);
+    return;
+  }
   checking=true;renderLock();
   var url=state.api+(state.api.indexOf('?')>-1?'&':'?')+'code='+encodeURIComponent(code)+'&device='+encodeURIComponent(deviceId());
   fetch(url).then(function(r){return r.json()}).then(function(res){
@@ -751,6 +852,7 @@ app.addEventListener('error',function(e){if(e.target.tagName==='IMG'||e.target.t
 window.addEventListener('hashchange',render);
 
 function boot(){
+  if(lsGet(LS_CRASH)==='1'){triggerFullCrash();return}
   syncState();
   unlocked=!state.api;
   if(unlocked){render()}
