@@ -187,4 +187,159 @@ window.STUDY_DATA = {
    "subject": "social",
    "kind": "video",
    "title": "Power Sharing L1",
-   "fid": "
+   "fid": "https://dt5z057043aih.cloudfront.net/out/v1/54c39eb03d8e41f2a8378878c7515750/index.m3u8?start=1796644124",
+   "added": 1796644264331
+  },
+  {
+   "id": "i1a25109ddd9m7",
+   "subject": "maths",
+   "kind": "video",
+   "title": "Polynomial L2",
+   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/add3f5cf95c748ea91e6117fd6ca7607/index.m3u8?start=1796655856",
+   "added": 1796655930841
+  },
+  {
+   "id": "i1a2557c2335so3",
+   "subject": "social",
+   "kind": "video",
+   "title": "Development L1",
+   "fid": "https://dt5z057043aih.cloudfront.net/out/v1/54c39eb03d8e41f2a8378878c7515750/index.m3u8?start=1796730372",
+   "added": 1796730528565
+  },
+  {
+   "id": "i1a255ebaa52so4",
+   "subject": "social",
+   "kind": "pdf",
+   "title": "Resource And Development",
+   "fid": "1qbKcAknpPas4yIxadWevrDasx1UoPfyp",
+   "added": 1796737837650
+  },
+  {
+   "id": "i1a255ebaa53so5",
+   "subject": "social",
+   "kind": "pdf",
+   "folder": "Homework Solutions",
+   "title": "Development HW Solutions",
+   "fid": "18BxYT8SWs9j4ttOHYY_HO577uSDt3pm8",
+   "added": 1796737837651
+  },
+  {
+   "id": "i1a2561dbd81m8",
+   "subject": "maths",
+   "kind": "video",
+   "title": "Polynomials L2",
+   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/add3f5cf95c748ea91e6117fd6ca7607/index.m3u8?start=1796740893",
+   "added": 1796741119361
+  },
+  {
+   "id": "i1a25a98fb84s8",
+   "subject": "science",
+   "kind": "video",
+   "title": "Chemical Reactions L3",
+   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/df4aad6929d24c36ba38879fa1bf5f8d/index.m3u8?start=1796816219",
+   "added": 1796816305028
+  },
+  {
+   "id": "i1a25b412e3cso6",
+   "subject": "social",
+   "kind": "video",
+   "title": "H- Rise of Nationalism In Europe L1",
+   "fid": "https://dt5z057043aih.cloudfront.net/out/v1/54c39eb03d8e41f2a8378878c7515750/index.m3u8?start=1796827228",
+   "added": 1796827330000
+  },
+  {
+   "id": "i1a25b992c26m9",
+   "subject": "maths",
+   "kind": "pdf",
+   "folder": "Notes",
+   "title": "Polynomials L2",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//7148167_148_20261207220326412.pdf",
+   "added": 1796833094694
+  },
+  {
+   "id": "i1a25b992c27m10",
+   "subject": "maths",
+   "kind": "pdf",
+   "folder": "Notes",
+   "title": "Polynomials L3",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//1385744_125_20261208212342409.pdf",
+   "added": 1796833094695
+  },
+  {
+   "id": "i1a25b992c28s9",
+   "subject": "science",
+   "kind": "pdf",
+   "folder": "Notes",
+   "title": "Chemical Equations L1",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//1272100_161_L1_Chemical_Reactions_and_Equations_Abhay_Prashant_Kirad_3_compressed.pdf",
+   "added": 1796833094696
+  },
+  {
+   "id": "i1a25b992c29s10",
+   "subject": "science",
+   "kind": "pdf",
+   "folder": "Notes",
+   "title": "Chemical Equations L2",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//3382513_161_20261206213356531.pdf",
+   "added": 1796833094697
+  },
+  {
+   "id": "i1a24f31e640so7",
+   "subject": "social",
+   "kind": "pdf",
+   "title": "Power Sharing",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//6323750_148_Power%20Sharing.pdf",
+   "added": 1796625000000
+  },
+  {
+   "id": "i1a260810d40s11",
+   "subject": "science",
+   "kind": "video",
+   "title": "Light – Reflection and Refraction L1",
+   "thumbText": "Light – Reflection and Refraction",
+   "sub": "Physics",
+   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/df4aad6929d24c36ba38879fa1bf5f8d/index.m3u8?start=1796915110",
+   "added": 1796915400000
+  },
+  {
+   "id": "i1a264e63c20m11",
+   "subject": "maths",
+   "kind": "video",
+   "title": "Pair of Linear Equations in Two Variables L1",
+   "thumbText": "Pair of Linear Equations in Two Variables",
+   "sub": "Algebra",
+   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/add3f5cf95c748ea91e6117fd6ca7607/index.m3u8?start=1796988968",
+   "added": 1796989140000
+  },
+  {
+   "id": "i1a265a93e00s12",
+   "subject": "science",
+   "kind": "video",
+   "title": "Light – Reflection and Refraction L2",
+   "thumbText": "Light – Reflection and Refraction",
+   "sub": "Physics",
+   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/df4aad6929d24c36ba38879fa1bf5f8d/index.m3u8?start=1797001808",
+   "added": 1797001920000
+  },
+  {
+   "id": "i1a26a0e6ce0m12",
+   "subject": "maths",
+   "kind": "video",
+   "title": "Pair of Linear Equations in Two Variables L2",
+   "thumbText": "Pair of Linear Equations in Two Variables",
+   "sub": "Algebra",
+   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/add3f5cf95c748ea91e6117fd6ca7607/index.m3u8?start=1797075637",
+   "added": 1797075660000
+  },
+  {
+   "id": "i1a26ac93160s13",
+   "subject": "science",
+   "kind": "video",
+   "title": "Light – Reflection and Refraction L3",
+   "thumbText": "Light – Reflection and Refraction",
+   "sub": "Physics",
+   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/df4aad6929d24c36ba38879fa1bf5f8d/index.m3u8?start=1797087708",
+   "added": 1797087900000
+  }
+ ]
+};
