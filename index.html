@@ -83,7 +83,7 @@ main{flex:1}
 .banner .ibadge{width:72px;height:72px;border-radius:24px;font-size:2rem}
 .banner .ibadge svg{width:36px;height:36px}
 .banner h1{font-size:clamp(2rem,6vw,3rem);font-weight:700;letter-spacing:-.02em}
-.folders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.folders{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:20px}
 .folder{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:24px;text-decoration:none;min-width:0;transition:transform .15s}
 .folder:hover{transform:translateY(-2px)}
 .folder .fi{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff}
@@ -122,10 +122,34 @@ dialog::backdrop{background:rgba(12,8,40,.62);backdrop-filter:blur(6px)}
 .dhead a{font-size:.85rem;color:var(--muted);white-space:nowrap}
 .x{border:0;background:var(--bg);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none}
 .x svg{width:18px;height:18px}
-.frame{background:#000}
+.frame{background:#000;flex:1;min-width:0}
 .frame.video{aspect-ratio:16/9}
 .frame.pdf{height:min(78vh,860px);background:var(--bg)}
-.frame iframe{width:100%;height:100%;border:0;display:block}
+.frame iframe,.frame video{width:100%;height:100%;border:0;display:block;background:#000}
+.player-body{display:flex;align-items:stretch;min-height:0;flex:1;position:relative;background:#000}
+.qbtn{display:none;align-items:center;gap:6px;flex:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:600;font-size:.88rem;background:var(--bg);color:var(--ink)}
+.qbtn.show{display:inline-flex}
+.qbtn[aria-expanded="true"]{background:linear-gradient(135deg,var(--brand-a),var(--brand-b));color:#fff;border-color:transparent}
+.qbtn svg{width:16px;height:16px}
+.qside{display:none;width:240px;flex:none;background:var(--surface);border-left:1px solid var(--line);padding:14px;overflow-y:auto;max-height:70vh}
+.qside.open{display:block}
+.qside-head{font-family:var(--display);font-weight:600;font-size:.92rem;margin-bottom:10px;color:var(--muted)}
+.qgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.qnum{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:9px 4px;font-weight:600;font-size:.9rem;text-align:center}
+.qnum:hover{border-color:var(--brand-a)}
+.qnum.active{background:linear-gradient(135deg,var(--brand-a),var(--brand-b));color:#fff;border-color:transparent}
+dialog.fs .qbtn{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.22)}
+dialog.fs .qbtn[aria-expanded="true"]{background:linear-gradient(135deg,var(--brand-a),var(--brand-b));border-color:transparent}
+dialog.fs .qside{max-height:none}
+.skipbtn{display:none;align-items:center;justify-content:center;flex:none;border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-weight:600;font-size:.85rem;background:var(--bg);color:var(--ink)}
+.skipbtn.show{display:inline-flex}
+.skipbtn:hover{border-color:var(--brand-a)}
+dialog.fs .skipbtn{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.22)}
+@media (max-width:700px){
+  .player-body{flex-direction:column}
+  .qside{width:100%;border-left:0;border-top:1px solid var(--line);max-height:220px}
+  .qgrid{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
 .dnote{margin:0;padding:12px 18px;font-size:.82rem;color:var(--muted)}
 
 .lock{max-width:440px;margin:6vh auto 0;border-radius:32px;padding:32px 26px;text-align:center;display:grid;gap:12px;justify-items:center}
@@ -183,13 +207,23 @@ dialog{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px)}
 <dialog id="player" aria-labelledby="player-title">
   <div class="dhead">
     <h2 id="player-title"></h2>
+    <button class="skipbtn" type="button" id="player-back10" aria-label="Rewind 10 seconds">-10s</button>
+    <button class="skipbtn" type="button" id="player-fwd10" aria-label="Forward 10 seconds">+10s</button>
+    <button class="qbtn" type="button" id="player-qbtn" aria-expanded="false" aria-controls="player-qside"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Question No.</span></button>
     <button class="fsbtn" type="button" id="player-fs" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button>
     <button class="x" type="button" id="player-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
-  <div class="frame video" id="player-frame"></div>
-  <p class="dnote">Not playing? <a id="player-drive" href="#" target="_blank" rel="noopener">Open it in Drive</a>. If Drive says you need access, tell the owner.</p>
+  <div class="player-body">
+    <div class="frame video" id="player-frame"></div>
+    <aside class="qside" id="player-qside" aria-label="Question Numbers">
+      <div class="qside-head">Questions</div>
+      <div class="qgrid" id="player-qgrid"></div>
+    </aside>
+  </div>
+  <p class="dnote" id="player-dnote">Not playing? <a id="player-drive" href="#" target="_blank" rel="noopener">Open it in Drive</a>. If Drive says you need access, tell the owner.</p>
 </dialog>
 
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
 <script src="content.js"></script>
 <script>
 (function(){
@@ -227,8 +261,11 @@ function plural(n,w){return n+' '+w+(n===1?'':'s')}
 function parseRoute(){
   var h=location.hash.replace(/^#\/?/,'').split('/');
   var sub=SUBJECTS.filter(function(x){return x.id===h[0]})[0]||null;
-  return {sub:sub,kind:h[1]==='pdfs'?'pdf':'video'};
+  var tab=h[1]==='pdfs'?'pdf':(h[1]==='worksheets'?'worksheets':'video');
+  var subFolder=h[2]?decodeURIComponent(h[2]):'';
+  return {sub:sub,kind:tab,subFolder:subFolder};
 }
+function isDriveId(fid){return fid&&!/^(https?:|yt:)/i.test(fid)}
 function previewUrl(id){return 'https://drive.google.com/file/d/'+id+'/preview'}
 function openUrl(id){return 'https://drive.google.com/file/d/'+id+'/view'}
 
@@ -250,29 +287,57 @@ function renderHome(){
 function card(it,i){
   var date='';
   try{date=new Date(it.added).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}catch(e){}
+  var src=it.fid||(it.questions&&it.questions[0])||'';
+  var thumb=isDriveId(src)?'<img loading="lazy" alt="" src="https://drive.google.com/thumbnail?id='+encodeURIComponent(src)+'&sz=w640">':'';
+  var qCount=(it.questions&&it.questions.length)?' &middot; '+it.questions.length+' Qs':'';
   return '<article class="card glass" style="--i:'+Math.min(i,10)+'">'+
     '<button class="open" type="button" data-open="'+esc(it.id)+'" aria-label="Open '+esc(it.title)+'">'+
       '<span class="thumb"><span class="ph">'+(it.kind==='video'?ICON.video:ICON.pdf)+'</span>'+
-      '<img loading="lazy" alt="" src="https://drive.google.com/thumbnail?id='+encodeURIComponent(it.fid)+'&sz=w640">'+
+      thumb+
       '<span class="badge">'+(it.kind==='video'?'VIDEO':'PDF')+'</span>'+
       (it.kind==='video'?'<span class="play">'+ICON.play+'</span>':'')+'</span>'+
       '<span class="ctitle">'+esc(it.title)+'</span></button>'+
-    '<div class="cmeta">'+esc(date)+'</div></article>';
+    '<div class="cmeta">'+esc(date)+qCount+'</div></article>';
 }
 
-function renderSubject(s,kind){
-  var items=state.items.filter(function(i){return i.subject===s.id&&i.kind===kind}).sort(function(a,b){return b.added-a.added});
+function renderSubject(s,kind,subFolder){
   var v=count(s.id,'video'),p=count(s.id,'pdf');
-  var label=kind==='video'?'Videos':'PDFs';
-  var body=items.length?'<div class="cards">'+items.map(card).join('')+'</div>'
-    :'<div class="empty"><div class="ei">'+(kind==='video'?ICON.video:ICON.pdf)+'</div><b>No '+label.toLowerCase()+' here yet</b>Check back soon.</div>';
+  var isMaths=s.id==='maths';
+  var wsItems=isMaths?state.items.filter(function(i){return i.subject==='maths'&&i.folder&&i.folder.indexOf('Worksheets')===0}):[];
+  var wsProb=wsItems.filter(function(i){return i.folder==='Worksheets/Problems'});
+  var wsSol=wsItems.filter(function(i){return i.folder==='Worksheets/Solutions'});
+
+  var items,label,body='',subNav='';
+  if(isMaths&&kind==='worksheets'){
+    if(subFolder==='Problems'||subFolder==='Solutions'){
+      items=(subFolder==='Problems'?wsProb:wsSol).slice().sort(function(a,b){return b.added-a.added});
+      label='Worksheets &middot; '+subFolder;
+      subNav='<div style="margin-top:14px"><a class="back glass" href="#maths/worksheets">&larr; Back to Worksheets</a></div>';
+      body=items.length?'<div class="cards">'+items.map(card).join('')+'</div>'
+        :'<div class="empty"><div class="ei">'+(subFolder==='Solutions'?ICON.video:ICON.pdf)+'</div><b>No '+subFolder.toLowerCase()+' here yet</b>Check back soon.</div>';
+    }else{
+      label='Worksheets';
+      body='<nav class="folders" style="'+cv(s)+'" aria-label="Worksheet Folders">'+
+        '<a class="folder glass" href="#maths/worksheets/Problems"><span class="fi">'+ICON.folder+'</span><span><b>Problems</b><small>'+plural(wsProb.length,'file')+'</small></span></a>'+
+        '<a class="folder glass" href="#maths/worksheets/Solutions"><span class="fi">'+ICON.folder+'</span><span><b>Solutions</b><small>'+plural(wsSol.length,'file')+'</small></span></a>'+
+      '</nav>';
+    }
+  }else{
+    items=state.items.filter(function(i){return i.subject===s.id&&i.kind===kind}).sort(function(a,b){return b.added-a.added});
+    label=kind==='video'?'Videos':'PDFs';
+    body=items.length?'<div class="cards">'+items.map(card).join('')+'</div>'
+      :'<div class="empty"><div class="ei">'+(kind==='video'?ICON.video:ICON.pdf)+'</div><b>No '+label.toLowerCase()+' here yet</b>Check back soon.</div>';
+  }
+
   app.innerHTML='<a class="back glass" href="#">&larr; All subjects</a>'+
     '<div class="banner" style="'+cv(s)+'"><span class="wm" aria-hidden="true">'+iconHtml(s)+'</span><span class="ibadge" aria-hidden="true">'+iconHtml(s)+'</span>'+
       '<div><h1>'+s.name+'</h1><div class="counts"><span class="cpill">'+ICON.video+plural(v,'video')+'</span><span class="cpill">'+ICON.pdf+plural(p,'PDF')+'</span></div></div></div>'+
     '<nav class="folders" style="'+cv(s)+'" aria-label="Folders">'+
       '<a class="folder glass" href="#'+s.id+'/videos"'+(kind==='video'?' aria-current="page"':'')+'><span class="fi">'+ICON.folder+'</span><span><b>Videos</b><small>'+plural(v,'file')+'</small></span></a>'+
       '<a class="folder glass" href="#'+s.id+'/pdfs"'+(kind==='pdf'?' aria-current="page"':'')+'><span class="fi">'+ICON.folder+'</span><span><b>PDFs</b><small>'+plural(p,'file')+'</small></span></a>'+
+      (isMaths?'<a class="folder glass" href="#maths/worksheets"'+(kind==='worksheets'?' aria-current="page"':'')+'><span class="fi">'+ICON.folder+'</span><span><b>Worksheets</b><small>'+plural(wsItems.length,'file')+'</small></span></a>':'')+
     '</nav>'+
+    subNav+
     '<div class="sechead"><h2>'+s.name+' &middot; '+label+'</h2></div>'+
     '<div style="'+cv(s)+'">'+body+'</div>';
 }
@@ -328,22 +393,128 @@ function render(){
   document.getElementById('brand-name').textContent=state.title;
   if(!unlocked){renderLock();return}
   var r=parseRoute();
-  if(r.sub)renderSubject(r.sub,r.kind);else renderHome();
+  if(r.sub)renderSubject(r.sub,r.kind,r.subFolder);else renderHome();
   window.scrollTo(0,0);
 }
 
+var qBtn=document.getElementById('player-qbtn');
+var qSide=document.getElementById('player-qside');
+var qGrid=document.getElementById('player-qgrid');
+var back10Btn=document.getElementById('player-back10');
+var fwd10Btn=document.getElementById('player-fwd10');
+var dNote=document.getElementById('player-dnote');
+var activeHls=null,activeItem=null,activeQ=0,activeVideo=null;
+
+function setSkipVisible(on){
+  back10Btn.classList.toggle('show',!!on);
+  fwd10Btn.classList.toggle('show',!!on);
+}
+function seekBy(sec){
+  if(!activeVideo)return;
+  var dur=isFinite(activeVideo.duration)?activeVideo.duration:Infinity;
+  activeVideo.currentTime=Math.max(0,Math.min(dur,activeVideo.currentTime+sec));
+}
+back10Btn.addEventListener('click',function(){seekBy(-10)});
+fwd10Btn.addEventListener('click',function(){seekBy(10)});
+document.addEventListener('keydown',function(e){
+  if(!player.open||!activeVideo)return;
+  if(e.key==='ArrowLeft'){e.preventDefault();seekBy(-10)}
+  else if(e.key==='ArrowRight'){e.preventDefault();seekBy(10)}
+});
+
+function destroyHls(){if(activeHls){try{activeHls.destroy()}catch(e){}activeHls=null}}
+function renderSource(src,title,onEnded){
+  destroyHls();
+  activeVideo=null;
+  setSkipVisible(false);
+  playerFrame.innerHTML='';
+  if(/^yt:/i.test(src)){
+    var yid=src.slice(3);
+    dNote.style.display='none';
+    playerFrame.innerHTML='<iframe src="https://www.youtube.com/embed/'+encodeURIComponent(yid)+'?autoplay=1&rel=0" allow="autoplay; fullscreen" allowfullscreen title="'+esc(title)+'"></iframe>';
+    return;
+  }
+  if(/^https?:/i.test(src)){
+    if(/\.pdf(\?|$)/i.test(src)){
+      dNote.style.display='none';
+      playerFrame.innerHTML='<iframe src="'+esc(src)+'" allow="fullscreen" allowfullscreen title="'+esc(title)+'"></iframe>';
+      return;
+    }
+    dNote.style.display='none';
+    var vid=document.createElement('video');
+    vid.controls=true;vid.autoplay=true;vid.playsInline=true;
+    if(onEnded)vid.addEventListener('ended',onEnded);
+    playerFrame.appendChild(vid);
+    activeVideo=vid;
+    setSkipVisible(true);
+    if(/\.m3u8(\?|$)/i.test(src)&&window.Hls&&Hls.isSupported()){
+      activeHls=new Hls();
+      activeHls.loadSource(src);
+      activeHls.attachMedia(vid);
+      activeHls.on(Hls.Events.MANIFEST_PARSED,function(){vid.play().catch(function(){})});
+    }else{
+      vid.src=src;
+      vid.play().catch(function(){});
+    }
+    return;
+  }
+  dNote.style.display='';
+  document.getElementById('player-drive').href=openUrl(src);
+  playerFrame.innerHTML='<iframe src="'+previewUrl(src)+'" allow="autoplay; fullscreen" allowfullscreen title="'+esc(title)+'"></iframe>';
+}
+
+function updateQuestionUI(){
+  var qNo=activeQ+1;
+  qBtn.querySelector('span').textContent='Question No. Q'+qNo;
+  var btns=qGrid.querySelectorAll('.qnum');
+  for(var i=0;i<btns.length;i++)btns[i].classList.toggle('active',i===activeQ);
+}
+function playQuestion(idx){
+  if(!activeItem||!activeItem.questions||idx<0||idx>=activeItem.questions.length)return;
+  activeQ=idx;
+  updateQuestionUI();
+  document.getElementById('player-title').textContent=activeItem.title+' — Q'+(idx+1);
+  renderSource(activeItem.questions[idx],activeItem.title+' Q'+(idx+1),function(){
+    if(activeItem&&activeItem.questions&&activeQ+1<activeItem.questions.length){
+      playQuestion(activeQ+1);
+    }
+  });
+}
+qBtn.addEventListener('click',function(){
+  var open=qSide.classList.toggle('open');
+  qBtn.setAttribute('aria-expanded',open?'true':'false');
+});
+qGrid.addEventListener('click',function(e){
+  var b=e.target.closest('[data-q]');
+  if(!b)return;
+  playQuestion(Number(b.getAttribute('data-q')));
+});
+
 function openPlayer(it){
   exitPseudo();
-  document.getElementById('player-title').textContent=it.title;
-  document.getElementById('player-drive').href=openUrl(it.fid);
+  activeItem=it;
+  qSide.classList.remove('open');
+  qBtn.setAttribute('aria-expanded','false');
+  var isWsSol=it.subject==='maths'&&it.folder==='Worksheets/Solutions'&&Array.isArray(it.questions)&&it.questions.length>0;
   playerFrame.className='frame '+(it.kind==='pdf'?'pdf':'video');
-  playerFrame.innerHTML='<iframe src="'+previewUrl(it.fid)+'" allow="autoplay; fullscreen" allowfullscreen title="'+esc(it.title)+'"></iframe>';
+  if(isWsSol){
+    qBtn.classList.add('show');
+    qGrid.innerHTML=it.questions.map(function(_,i){
+      return '<button class="qnum" type="button" data-q="'+i+'">'+(i+1)+'</button>';
+    }).join('');
+    playQuestion(0);
+  }else{
+    qBtn.classList.remove('show');
+    qGrid.innerHTML='';
+    document.getElementById('player-title').textContent=it.title;
+    renderSource(it.fid,it.title,null);
+  }
   player.showModal();
 }
 function closePlayer(){if(player.open)player.close()}
 player.addEventListener('close',function(){
   if(fsEl()){try{(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}}
-  exitPseudo();playerFrame.innerHTML='';
+  exitPseudo();destroyHls();activeItem=null;activeVideo=null;setSkipVisible(false);playerFrame.innerHTML='';
 });
 player.addEventListener('click',function(e){if(e.target===player)closePlayer()});
 document.getElementById('player-close').addEventListener('click',closePlayer);
