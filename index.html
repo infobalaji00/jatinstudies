@@ -102,7 +102,7 @@ main{flex:1}
 .sechead h2{font-size:1.35rem;font-weight:600}
 .subfolders{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-bottom:22px}
 
-/* Video Bars */
+/* Video Bars (No Thumbnails) */
 .bars{display:flex;flex-direction:column;gap:12px}
 .vbar{display:flex;align-items:center;width:100%;border-radius:22px;padding:14px 18px;transition:transform .18s,box-shadow .18s;animation:rise .45s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*40ms)}
 .vbar:hover{transform:translateY(-2px)}
@@ -132,7 +132,6 @@ main{flex:1}
 .empty .ei svg{width:28px;height:28px}
 .empty b{display:block;color:var(--ink);font-family:var(--display);font-size:1.1rem;margin-bottom:4px}
 
-/* Video Player Dialog */
 dialog{border:1px solid var(--glass-edge);border-radius:26px;padding:0;overflow:hidden;background:var(--surface);color:var(--ink);width:min(980px,calc(100vw - 24px));max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);box-shadow:0 30px 80px rgba(10,6,40,.5)}
 dialog[open]{display:flex;flex-direction:column}
 dialog::backdrop{background:rgba(12,8,40,.62);backdrop-filter:blur(6px)}
@@ -141,49 +140,60 @@ dialog::backdrop{background:rgba(12,8,40,.62);backdrop-filter:blur(6px)}
 .pdf-sheet.open{display:flex}
 .pdf-sheet.css-landscape{width:100vh;width:100dvh;height:100vw;top:50%;left:50%;right:auto;bottom:auto;transform:translate(-50%,-50%) rotate(90deg);transform-origin:center center}
 
-.dhead{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--surface);border-bottom:1px solid var(--line);flex:none;flex-wrap:wrap}
-.pdf-sheet .dhead{flex-wrap:nowrap;position:absolute;top:0;left:0;right:0;z-index:30;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:transform .28s ease,opacity .28s ease}
+.dhead{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--surface);border-bottom:1px solid var(--line);flex:none}
+.pdf-sheet .dhead{position:absolute;top:0;left:0;right:0;z-index:30;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:transform .28s ease,opacity .28s ease}
 .pdf-sheet.bar-hidden .dhead{transform:translateY(-100%);opacity:0;pointer-events:none}
-.dhead h2{flex:1 1 180px;min-width:0;font-size:1rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dacts{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dhead h2{flex:1;min-width:0;font-size:1rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .act{border:1px solid var(--line);background:var(--bg);height:36px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;font-size:.84rem;font-weight:600;text-decoration:none;flex:none}
 .act svg{width:16px;height:16px}
 .act.primary{background:linear-gradient(135deg,var(--brand-a),var(--brand-b));color:#fff;border:0}
 .x{border:0;background:var(--bg);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none}
 .x svg{width:18px;height:18px}
 
-.player-body{display:flex;align-items:stretch;min-height:0;flex:1;position:relative;background:#000}
-.frame{background:#000;position:relative;flex:1;min-width:0}
-.frame.video{aspect-ratio:16/9}
+/* Video Frame: houses stage + controls bar + question sidebar so all controls stay inside fullscreen */
+.frame{background:#000;position:relative}
+.frame.video{display:flex;flex-direction:column;width:100%;min-height:0;overflow:hidden}
 .frame.pdf{flex:1;width:100%;height:100%;background:#1e1e24;overflow:hidden}
-.frame iframe,.frame video{width:100%;height:100%;border:0;display:block;outline:none}
+.player-main{position:relative;display:flex;flex-direction:column;flex:1;min-width:0;min-height:0;background:#000}
+.player-stage{position:relative;width:100%;aspect-ratio:16/9;background:#000;min-height:0}
+.player-stage iframe,.player-stage video{width:100%;height:100%;border:0;display:block;outline:none}
+.frame.pdf iframe{width:100%;height:100%;border:0;display:block;outline:none}
 .plyr{width:100%;height:100%}
 
-.skipbtn{display:none;align-items:center;justify-content:center;flex:none;border:1px solid var(--line);border-radius:999px;height:34px;padding:0 11px;font-weight:600;font-size:.82rem;background:var(--bg);color:var(--ink)}
-.skipbtn.show{display:inline-flex}
-.skipbtn:hover{border-color:var(--brand-a)}
-.qbtn{display:none;align-items:center;gap:6px;flex:none;border:1px solid var(--line);border-radius:999px;height:34px;padding:0 12px;font-weight:600;font-size:.84rem;background:var(--bg);color:var(--ink)}
-.qbtn.show{display:inline-flex}
-.qbtn[aria-expanded="true"]{background:linear-gradient(135deg,var(--brand-a),var(--brand-b));color:#fff;border-color:transparent}
-.qbtn svg{width:15px;height:15px}
-.qside{display:none;width:240px;flex:none;background:var(--surface);border-left:1px solid var(--line);padding:14px;overflow-y:auto;max-height:70vh}
+/* Universal -10s / +10s / Question No. control bar inside #player-frame */
+.qbar{display:none;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;padding:8px 12px;background:#121024;border-top:1px solid rgba(255,255,255,.1);color:#fff;flex:none;transition:opacity .25s ease,transform .25s ease}
+.qbar.show{display:flex}
+.qpill{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.12);color:#fff;height:34px;padding:0 12px;border-radius:999px;font-weight:600;font-size:.84rem;display:none;align-items:center;gap:6px;flex:none}
+.qpill.show{display:inline-flex}
+.qpill:hover{background:rgba(255,255,255,.22)}
+.qpill.qmain[aria-expanded="true"]{background:linear-gradient(135deg,var(--brand-a),var(--brand-b));border-color:transparent}
+.qpill svg{width:15px;height:15px}
+
+/* Question Sidebar inside #player-frame */
+.qside{display:none;background:var(--surface);color:var(--ink);border-top:1px solid var(--line);padding:12px 14px;overflow-y:auto;max-height:210px;flex:none}
 .qside.open{display:block}
-.qside-head{font-family:var(--display);font-weight:600;font-size:.92rem;margin-bottom:10px;color:var(--muted)}
-.qgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.qside-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-family:var(--display);font-weight:600;font-size:.92rem;color:var(--muted)}
+.qside-x{border:0;background:var(--bg);color:var(--ink);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:1.1rem;line-height:1}
+.qgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
 .qnum{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:9px 4px;font-weight:600;font-size:.9rem;text-align:center}
 .qnum:hover{border-color:var(--brand-a)}
 .qnum.active{background:linear-gradient(135deg,var(--brand-a),var(--brand-b));color:#fff;border-color:transparent}
 
-/* Fullscreen dialog (includes -10s, +10s, Question No., and sidebar) */
-dialog:fullscreen,dialog:-webkit-full-screen,dialog.fs{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;border:0;border-radius:0;background:#000}
-dialog:fullscreen .dhead,dialog:-webkit-full-screen .dhead,dialog.fs .dhead{background:rgba(12,10,28,.85);color:#fff;border-bottom-color:rgba(255,255,255,.12);padding:max(8px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px))}
-dialog:fullscreen .x,dialog:-webkit-full-screen .x,dialog.fs .x{background:rgba(255,255,255,.16);color:#fff}
-dialog:fullscreen .act,dialog:-webkit-full-screen .act,dialog.fs .act,
-dialog:fullscreen .skipbtn,dialog:-webkit-full-screen .skipbtn,dialog.fs .skipbtn,
-dialog:fullscreen .qbtn,dialog:-webkit-full-screen .qbtn,dialog.fs .qbtn{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.22)}
-dialog:fullscreen .qbtn[aria-expanded="true"],dialog:-webkit-full-screen .qbtn[aria-expanded="true"],dialog.fs .qbtn[aria-expanded="true"]{background:linear-gradient(135deg,var(--brand-a),var(--brand-b));border-color:transparent}
-dialog:fullscreen .frame.video,dialog:-webkit-full-screen .frame.video,dialog.fs .frame.video{aspect-ratio:auto;height:100%}
-dialog:fullscreen .qside,dialog:-webkit-full-screen .qside,dialog.fs .qside{max-height:none}
+/* Fullscreen player layout (#player-frame is fullscreened cleanly by native/Plyr fullscreen) */
+.frame.video:fullscreen,.frame.video:-webkit-full-screen,.frame.video.plyr--fullscreen-fallback{flex-direction:row;align-items:stretch;width:100vw;height:100vh;height:100dvh;background:#000}
+.frame.video:fullscreen .player-stage,.frame.video:-webkit-full-screen .player-stage,.frame.video.plyr--fullscreen-fallback .player-stage{aspect-ratio:auto;flex:1;height:100%}
+.frame.video:fullscreen .qbar,.frame.video:-webkit-full-screen .qbar,.frame.video.plyr--fullscreen-fallback .qbar{
+  position:absolute;top:max(10px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));z-index:40;
+  padding:6px 8px;border:0;border-radius:999px;background:rgba(14,12,30,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.frame.video:fullscreen.qbar-hidden .qbar,.frame.video:-webkit-full-screen.qbar-hidden .qbar,.frame.video.plyr--fullscreen-fallback.qbar-hidden .qbar{
+  opacity:0;transform:translateY(-8px);pointer-events:none}
+.frame.video:fullscreen .qside,.frame.video:-webkit-full-screen .qside,.frame.video.plyr--fullscreen-fallback .qside{
+  width:240px;max-height:none;height:100%;border-top:0;border-left:1px solid rgba(255,255,255,.14);background:rgba(18,15,38,.96);color:#F2F0FF;padding:max(14px,env(safe-area-inset-top,0px)) 14px 14px}
+.frame.video:fullscreen .qside-head,.frame.video:-webkit-full-screen .qside-head,.frame.video.plyr--fullscreen-fallback .qside-head{color:#A9A5D0}
+.frame.video:fullscreen .qside-x,.frame.video:-webkit-full-screen .qside-x,.frame.video.plyr--fullscreen-fallback .qside-x{background:rgba(255,255,255,.14);color:#fff}
+.frame.video:fullscreen .qgrid,.frame.video:-webkit-full-screen .qgrid,.frame.video.plyr--fullscreen-fallback .qgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.frame.video:fullscreen .qnum,.frame.video:-webkit-full-screen .qnum,.frame.video.plyr--fullscreen-fallback .qnum{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.16);color:#fff}
+.frame.video:fullscreen .qnum.active,.frame.video:-webkit-full-screen .qnum.active,.frame.video.plyr--fullscreen-fallback .qnum.active{background:linear-gradient(135deg,var(--brand-a),var(--brand-b));border-color:transparent}
 
 .lock{max-width:440px;margin:6vh auto 0;border-radius:32px;padding:32px 26px;text-align:center;display:grid;gap:12px;justify-items:center}
 .lockicon{width:68px;height:68px;border-radius:22px;display:grid;place-items:center;background:linear-gradient(135deg,var(--brand-a),var(--brand-b));color:#fff}
@@ -199,12 +209,6 @@ dialog:fullscreen .qside,dialog:-webkit-full-screen .qside,dialog.fs .qside{max-
   .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
   .tile,.tile:nth-child(-n+2),.tile:last-child:nth-child(3n+1){grid-column:span 1;min-height:190px}
 }
-@media (max-width:700px){
-  dialog:not(:fullscreen):not(.fs){width:100vw;max-width:100vw;border-radius:0}
-  dialog:not(:fullscreen):not(.fs) .player-body{flex-direction:column}
-  dialog:not(:fullscreen):not(.fs) .qside{width:100%;border-left:0;border-top:1px solid var(--line);max-height:220px}
-  dialog:not(:fullscreen):not(.fs) .qgrid{grid-template-columns:repeat(6,minmax(0,1fr))}
-}
 @media (max-width:480px){
   .tiles{grid-template-columns:minmax(0,1fr)}
   .tile,.tile:nth-child(-n+2),.tile:last-child:nth-child(3n+1){grid-column:span 1}
@@ -212,7 +216,7 @@ dialog:fullscreen .qside,dialog:-webkit-full-screen .qside,dialog.fs .qside{max-
   .folder{padding:12px;gap:10px}
   .folder .fi{width:40px;height:40px}
   .banner{padding:20px;border-radius:28px}
-  .pdf-sheet .act span,#player-fs span{display:none}
+  .act span{display:none}
   .act{padding:0 10px}
   .vbar{padding:12px 14px;border-radius:18px}
   .vbar-btn{gap:12px}
@@ -234,18 +238,19 @@ dialog:fullscreen .qside,dialog:-webkit-full-screen .qside,dialog.fs .qside{max-
 <dialog id="player" aria-labelledby="player-title">
   <div class="dhead">
     <h2 id="player-title"></h2>
-    <div class="dacts">
-      <button class="skipbtn" type="button" id="player-back10" aria-label="Rewind 10 seconds">-10s</button>
-      <button class="skipbtn" type="button" id="player-fwd10" aria-label="Forward 10 seconds">+10s</button>
-      <button class="qbtn" type="button" id="player-qbtn" aria-expanded="false" aria-controls="player-qside"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Question No.</span></button>
-      <button class="act primary" type="button" id="player-fs" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button>
-      <button class="x" type="button" id="player-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    </div>
+    <button class="x" type="button" id="player-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
-  <div class="player-body">
-    <div class="frame video" id="player-frame"></div>
+  <div class="frame video" id="player-frame">
+    <div class="player-main">
+      <div class="player-stage" id="player-stage"></div>
+      <div class="qbar" id="player-qbar">
+        <button class="qpill" type="button" id="player-back10" aria-label="Rewind 10 seconds">-10s</button>
+        <button class="qpill" type="button" id="player-fwd10" aria-label="Forward 10 seconds">+10s</button>
+        <button class="qpill qmain" type="button" id="player-qbtn" aria-expanded="false" aria-controls="player-qside"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Question No.</span></button>
+      </div>
+    </div>
     <aside class="qside" id="player-qside" aria-label="Question Numbers">
-      <div class="qside-head">Questions</div>
+      <div class="qside-head"><span>Questions</span><button type="button" class="qside-x" id="player-qclose" aria-label="Close questions">&times;</button></div>
       <div class="qgrid" id="player-qgrid"></div>
     </aside>
   </div>
@@ -314,7 +319,8 @@ syncState();
 var app=document.getElementById('app');
 var player=document.getElementById('player');
 var playerFrame=document.getElementById('player-frame');
-var fsBtn=document.getElementById('player-fs');
+var playerStage=document.getElementById('player-stage');
+var qBar=document.getElementById('player-qbar');
 var qBtn=document.getElementById('player-qbtn');
 var qSide=document.getElementById('player-qside');
 var qGrid=document.getElementById('player-qgrid');
@@ -333,6 +339,7 @@ var activeQ=0;
 var currentPdfItem=null;
 var pdfRotated=false;
 var barTimer=null;
+var qBarTimer=null;
 var iframePoll=null;
 
 function showPdfBar(){
@@ -352,13 +359,28 @@ function showPdfBar(){
 ['touchstart','pointerdown','mousemove','wheel','scroll'].forEach(function(evt){
   pdfSheet.addEventListener(evt,showPdfBar,{passive:true});
 });
-window.addEventListener('blur',function(){if(pdfSheet.classList.contains('open'))showPdfBar()});
 
-function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement}
-function setFsLabel(on){
-  fsBtn.querySelector('span').textContent=on?'Exit full screen':'Full screen';
-  fsBtn.setAttribute('aria-label',on?'Exit full screen':'Full screen');
+window.addEventListener('blur',function(){
+  if(pdfSheet.classList.contains('open')){
+    showPdfBar();
+  }
+});
+
+function showQBar(){
+  playerFrame.classList.remove('qbar-hidden');
+  clearTimeout(qBarTimer);
+  var isFs=(document.fullscreenElement||document.webkitFullscreenElement)===playerFrame;
+  if(!isFs||qSide.classList.contains('open'))return;
+  qBarTimer=setTimeout(function(){
+    if((document.fullscreenElement||document.webkitFullscreenElement)===playerFrame&&!qSide.classList.contains('open')){
+      if(!activeVideo||!activeVideo.paused)playerFrame.classList.add('qbar-hidden');
+    }
+  },3000);
 }
+['touchstart','pointerdown','mousemove','click'].forEach(function(evt){
+  playerFrame.addEventListener(evt,showQBar,{passive:true});
+});
+
 function lockLandscape(){
   try{
     if(screen.orientation&&screen.orientation.lock){
@@ -378,47 +400,37 @@ function unlockOrientation(){
 function enterFullscreen(el,autoLandscape){
   if(!el)return;
   var req=el.requestFullscreen||el.webkitRequestFullscreen||el.msRequestFullscreen;
-  var pseudo=function(){
-    if(el===player){player.classList.add('fs');setFsLabel(true)}
-    if(autoLandscape)lockLandscape();
-  };
   if(req){
-    try{
-      var p=req.call(el);
-      if(p&&p.then){p.then(function(){if(autoLandscape)lockLandscape();setFsLabel(true)}).catch(pseudo)}
-      else{if(autoLandscape)lockLandscape();setFsLabel(true)}
-    }catch(e){pseudo()}
-  }else{pseudo()}
+    var p=req.call(el);
+    if(p&&p.then){p.then(function(){if(autoLandscape)lockLandscape()}).catch(function(){})}
+    else if(autoLandscape){lockLandscape()}
+  }else if(autoLandscape){
+    lockLandscape();
+  }
 }
 
-function togglePlayerFs(){
-  if(fsEl()){
-    (document.exitFullscreen||document.webkitExitFullscreen).call(document);
-    return;
-  }
-  if(player.classList.contains('fs')){
-    player.classList.remove('fs');
-    unlockOrientation();
-    setFsLabel(false);
-    return;
-  }
-  enterFullscreen(player,true);
-}
-fsBtn.addEventListener('click',togglePlayerFs);
-
-function onFsChange(){
-  var on=!!fsEl()||player.classList.contains('fs');
-  setFsLabel(on);
-  if(fsEl()){
+document.addEventListener('fullscreenchange',function(){
+  if(document.fullscreenElement){
     if(!pdfSheet.classList.contains('open'))lockLandscape();
+    showQBar();
   }else{
-    player.classList.remove('fs');
+    clearTimeout(qBarTimer);
+    playerFrame.classList.remove('qbar-hidden');
     unlockOrientation();
     if(pdfSheet.classList.contains('open'))closePdf();
   }
-}
-document.addEventListener('fullscreenchange',onFsChange);
-document.addEventListener('webkitfullscreenchange',onFsChange);
+});
+document.addEventListener('webkitfullscreenchange',function(){
+  if(document.webkitFullscreenElement){
+    if(!pdfSheet.classList.contains('open'))lockLandscape();
+    showQBar();
+  }else{
+    clearTimeout(qBarTimer);
+    playerFrame.classList.remove('qbar-hidden');
+    unlockOrientation();
+    if(pdfSheet.classList.contains('open'))closePdf();
+  }
+});
 
 rotateBtn.addEventListener('click',function(){
   showPdfBar();
@@ -452,11 +464,14 @@ downloadBtn.addEventListener('click',function(){
   }
 });
 
-function setSkipVisible(on){
-  back10Btn.classList.toggle('show',!!on);
-  fwd10Btn.classList.toggle('show',!!on);
+function updateQBarVisibility(hasSkip,hasQ){
+  back10Btn.classList.toggle('show',!!hasSkip);
+  fwd10Btn.classList.toggle('show',!!hasSkip);
+  qBtn.classList.toggle('show',!!hasQ);
+  qBar.classList.toggle('show',!!(hasSkip||hasQ));
 }
 function seekBy(sec){
+  showQBar();
   if(activePlyr&&typeof activePlyr.currentTime==='number'){
     var dur=isFinite(activePlyr.duration)?activePlyr.duration:Infinity;
     activePlyr.currentTime=Math.max(0,Math.min(dur,activePlyr.currentTime+sec));
@@ -747,7 +762,9 @@ function openPdf(it){
   showPdfBar();
   clearInterval(iframePoll);
   iframePoll=setInterval(function(){
-    if(document.activeElement&&document.activeElement.tagName==='IFRAME')showPdfBar();
+    if(document.activeElement&&document.activeElement.tagName==='IFRAME'){
+      showPdfBar();
+    }
   },300);
   enterFullscreen(document.documentElement,false);
 }
@@ -759,31 +776,32 @@ function closePdf(){
   pdfFrame.innerHTML='';
   currentPdfItem=null;
   unlockOrientation();
-  if(fsEl()){try{(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}}
+  if(document.fullscreenElement||document.webkitFullscreenElement){try{(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}}
 }
 document.getElementById('pdf-close').addEventListener('click',closePdf);
 
-function cleanupMedia(){
+function cleanupStage(){
   if(activeHls){try{activeHls.destroy()}catch(e){}activeHls=null}
   if(activePlyr){try{activePlyr.destroy()}catch(e){}activePlyr=null}
   activeVideo=null;
-  setSkipVisible(false);
-  playerFrame.innerHTML='';
+  playerStage.innerHTML='';
 }
 
-var PLYR_CONTROLS=['play-large','rewind','play','fast-forward','progress','current-time','duration','mute','volume','settings','pip'];
+var PLYR_CONTROLS=['play-large','rewind','play','fast-forward','progress','current-time','mute','volume','captions','settings','pip','airplay','fullscreen'];
 
-function renderVideoSource(rawSrc,title,onEnded){
-  cleanupMedia();
+function renderVideoSource(rawSrc,title,isWsSol,onEnded){
+  cleanupStage();
   var ytId=getYouTubeId(rawSrc);
   var url=resolveUrl(rawSrc);
 
   if(isHlsUrl(url)){
-    playerFrame.innerHTML='<video id="hls-video" controls autoplay playsinline></video>';
+    playerStage.innerHTML='<video id="hls-video" controls autoplay playsinline></video>';
     var videoEl=document.getElementById('hls-video');
     activeVideo=videoEl;
-    setSkipVisible(true);
+    updateQBarVisibility(true,isWsSol);
     if(onEnded)videoEl.addEventListener('ended',onEnded);
+    videoEl.addEventListener('pause',showQBar);
+    videoEl.addEventListener('play',showQBar);
     if(window.Hls&&Hls.isSupported()){
       activeHls=new Hls({enableWorker:true,lowLatencyMode:true});
       activeHls.loadSource(url);
@@ -795,7 +813,7 @@ function renderVideoSource(rawSrc,title,onEnded){
             autoplay:true,
             seekTime:10,
             controls:PLYR_CONTROLS,
-            fullscreen:{enabled:false},
+            fullscreen:{enabled:true,fallback:true,iosNative:true,container:'#player-frame'},
             quality:{
               default:0,
               options:availableQualities,
@@ -811,6 +829,8 @@ function renderVideoSource(rawSrc,title,onEnded){
             },
             i18n:{qualityLabel:{0:'Auto'}}
           });
+          activePlyr.on('enterfullscreen',lockLandscape);
+          activePlyr.on('exitfullscreen',unlockOrientation);
         }
         videoEl.play().catch(function(){});
       });
@@ -818,42 +838,65 @@ function renderVideoSource(rawSrc,title,onEnded){
     }else if(videoEl.canPlayType('application/vnd.apple.mpegurl')){
       videoEl.src=url;
       if(window.Plyr){
-        activePlyr=new Plyr(videoEl,{autoplay:true,seekTime:10,controls:PLYR_CONTROLS,fullscreen:{enabled:false}});
+        activePlyr=new Plyr(videoEl,{
+          autoplay:true,
+          seekTime:10,
+          controls:PLYR_CONTROLS,
+          fullscreen:{enabled:true,fallback:true,iosNative:true,container:'#player-frame'}
+        });
+        activePlyr.on('enterfullscreen',lockLandscape);
+        activePlyr.on('exitfullscreen',unlockOrientation);
       }
-      videoEl.addEventListener('loadedmetadata',function(){videoEl.play().catch(function(){})},{once:true});
+      videoEl.addEventListener('loadedmetadata',function(){
+        videoEl.play().catch(function(){});
+      },{once:true});
     }
     return;
   }
 
   if(ytId){
-    playerFrame.innerHTML='<div id="yt-plyr" data-plyr-provider="youtube" data-plyr-embed-id="'+esc(ytId)+'"></div>';
+    playerStage.innerHTML='<div id="yt-plyr" data-plyr-provider="youtube" data-plyr-embed-id="'+esc(ytId)+'"></div>';
     if(window.Plyr){
       activePlyr=new Plyr('#yt-plyr',{
         autoplay:true,
         seekTime:10,
         controls:PLYR_CONTROLS,
-        fullscreen:{enabled:false},
+        fullscreen:{enabled:true,fallback:true,iosNative:true,container:'#player-frame'},
         youtube:{noCookie:true,rel:0,showinfo:0,iv_load_policy:3}
       });
-      setSkipVisible(true);
+      activePlyr.on('enterfullscreen',lockLandscape);
+      activePlyr.on('exitfullscreen',unlockOrientation);
       if(onEnded)activePlyr.on('ended',onEnded);
+      updateQBarVisibility(true,isWsSol);
+    }else{
+      updateQBarVisibility(false,isWsSol);
     }
     return;
   }
 
   if(isDirectUrl(rawSrc)){
-    playerFrame.innerHTML='<video id="dir-video" controls autoplay playsinline controlsList="nodownload" src="'+esc(url)+'"></video>';
+    playerStage.innerHTML='<video id="dir-video" controls autoplay playsinline controlsList="nodownload" src="'+esc(url)+'"></video>';
     var dv=document.getElementById('dir-video');
     activeVideo=dv;
-    setSkipVisible(true);
+    updateQBarVisibility(true,isWsSol);
     if(onEnded)dv.addEventListener('ended',onEnded);
+    dv.addEventListener('pause',showQBar);
+    dv.addEventListener('play',showQBar);
     if(window.Plyr){
-      activePlyr=new Plyr(dv,{autoplay:true,seekTime:10,controls:PLYR_CONTROLS,fullscreen:{enabled:false}});
+      activePlyr=new Plyr(dv,{
+        autoplay:true,
+        seekTime:10,
+        controls:PLYR_CONTROLS,
+        fullscreen:{enabled:true,fallback:true,iosNative:true,container:'#player-frame'}
+      });
+      activePlyr.on('enterfullscreen',lockLandscape);
+      activePlyr.on('exitfullscreen',unlockOrientation);
     }
     return;
   }
 
-  playerFrame.innerHTML='<iframe src="'+esc(url)+'" allow="autoplay; fullscreen" allowfullscreen title="'+esc(title)+'"></iframe>';
+  updateQBarVisibility(false,isWsSol);
+  playerStage.innerHTML='<iframe src="'+esc(url)+'" allow="autoplay; fullscreen" allowfullscreen title="'+esc(title)+'"></iframe>';
 }
 
 function updateQuestionUI(){
@@ -867,17 +910,21 @@ function playQuestion(idx){
   activeQ=idx;
   updateQuestionUI();
   document.getElementById('player-title').textContent=activeItem.title+' — Q'+(idx+1);
-  renderVideoSource(activeItem.questions[idx],activeItem.title+' Q'+(idx+1),function(){
+  renderVideoSource(activeItem.questions[idx],activeItem.title+' Q'+(idx+1),true,function(){
     if(activeItem&&activeItem.questions&&activeQ+1<activeItem.questions.length){
       playQuestion(activeQ+1);
     }
   });
 }
 
-qBtn.addEventListener('click',function(){
-  var open=qSide.classList.toggle('open');
+function toggleQSide(force){
+  var open=typeof force==='boolean'?force:!qSide.classList.contains('open');
+  qSide.classList.toggle('open',open);
   qBtn.setAttribute('aria-expanded',open?'true':'false');
-});
+  showQBar();
+}
+qBtn.addEventListener('click',function(){toggleQSide()});
+document.getElementById('player-qclose').addEventListener('click',function(){toggleQSide(false)});
 qGrid.addEventListener('click',function(e){
   var b=e.target.closest('[data-q]');
   if(!b)return;
@@ -887,42 +934,38 @@ qGrid.addEventListener('click',function(e){
 function openPlayer(it){
   if(it.kind==='pdf'){openPdf(it);return}
   activeItem=it;
-  qSide.classList.remove('open');
-  qBtn.setAttribute('aria-expanded','false');
-  player.classList.remove('fs');
-  setFsLabel(false);
-  playerFrame.className='frame video';
+  toggleQSide(false);
+  playerFrame.classList.remove('qbar-hidden');
   var isWsSol=it.subject==='maths'&&it.folder==='Worksheets/Solutions'&&Array.isArray(it.questions)&&it.questions.length>0;
   var isMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
   if(!player.open)player.showModal();
   if(isWsSol){
-    qBtn.classList.add('show');
     qGrid.innerHTML=it.questions.map(function(_,i){
       return '<button class="qnum" type="button" data-q="'+i+'">'+(i+1)+'</button>';
     }).join('');
     playQuestion(0);
   }else{
-    qBtn.classList.remove('show');
     qGrid.innerHTML='';
     document.getElementById('player-title').textContent=it.title;
-    renderVideoSource(it.fid,it.title,null);
+    renderVideoSource(it.fid,it.title,false,null);
   }
-  if(isMobile)enterFullscreen(player,true);
+  if(isMobile)enterFullscreen(playerFrame,true);
 }
 
 function closePlayer(){
-  if(fsEl()){try{(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}}
-  player.classList.remove('fs');
+  if(document.fullscreenElement||document.webkitFullscreenElement){try{(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}}
   unlockOrientation();
   if(player.open)player.close();
 }
 player.addEventListener('close',function(){
-  player.classList.remove('fs');
+  clearTimeout(qBarTimer);
+  playerFrame.classList.remove('qbar-hidden');
+  toggleQSide(false);
   unlockOrientation();
-  setFsLabel(false);
   activeItem=null;
-  cleanupMedia();
+  updateQBarVisibility(false,false);
+  cleanupStage();
 });
 player.addEventListener('click',function(e){if(e.target===player)closePlayer()});
 document.getElementById('player-close').addEventListener('click',closePlayer);
