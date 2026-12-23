@@ -662,6 +662,15 @@ window.STUDY_DATA = {
     "https://dylnd2lqy6eys.cloudfront.net/file_library/videos/vod_non_drm_ios/4955821/1797676380_1431135068398271/s/1797676261996_18920124940685544_video_VOD.m3u8?start=null"
    ],
    "added": 1797950000000
+  },
+  {
+   "id": "i1a299000002so14",
+   "subject": "social",
+   "kind": "video",
+   "title": "Money and Credit L2",
+   "sub": "Economics",
+   "fid": "https://dt5z057043aih.cloudfront.net/out/v1/54c39eb03d8e41f2a8378878c7515750/index.m3u8?start=1798027417",
+   "added": 1798027417000
   }
  ]
 };
