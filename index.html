@@ -159,28 +159,18 @@ dialog::backdrop{background:rgba(12,8,40,.62);backdrop-filter:blur(6px)}
 .player-stage iframe,.player-stage video{width:100%;height:100%;border:0;display:block;outline:none}
 .frame.pdf iframe{width:100%;height:100%;border:0;display:block;outline:none}
 .plyr{width:100%;height:100%}
-.plyr__controls{z-index:4!important}
-.plyr__control--overlaid{z-index:5!important}
 
-/* VLC-style gesture overlay & HUD inside .player-main */
-.vgestures{position:absolute;inset:0;z-index:2;touch-action:none;user-select:none;-webkit-user-select:none;display:none}
-.vgestures.active{display:block}
-.vhud{position:absolute;top:50%;transform:translateY(-50%);z-index:35;pointer-events:none;opacity:0;transition:opacity .18s ease;
-  display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 10px;border-radius:18px;
-  background:rgba(14,12,30,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;min-width:52px}
-.vhud.show{opacity:1}
-.vhud.left{left:18px}
-.vhud.right{right:18px}
-.vhud svg{width:20px;height:20px}
-.vhud-bar{width:6px;height:96px;border-radius:999px;background:rgba(255,255,255,.22);position:relative;overflow:hidden}
-.vhud-fill{position:absolute;left:0;right:0;bottom:0;border-radius:999px;background:linear-gradient(180deg,var(--brand-b),var(--brand-a))}
-.vhud-txt{font-size:.78rem;font-weight:700;font-variant-numeric:tabular-nums}
-.vseek{position:absolute;top:50%;transform:translateY(-50%);z-index:34;pointer-events:none;opacity:0;transition:opacity .2s ease,transform .2s ease;
-  padding:12px 18px;border-radius:999px;background:rgba(14,12,30,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-  color:#fff;font-family:var(--display);font-weight:700;font-size:1rem;letter-spacing:.01em}
-.vseek.show{opacity:1}
-.vseek.left{left:10%}
-.vseek.right{right:10%}
+/* Visible left/right -10s / +10s buttons inside .player-main */
+.vskip{position:absolute;top:50%;transform:translateY(-50%);z-index:34;display:none;align-items:center;justify-content:center;
+  height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.24);
+  background:rgba(14,12,30,.66);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  color:#fff;font-family:var(--display);font-weight:700;font-size:.9rem;transition:opacity .25s ease,background .15s ease}
+.vskip.show{display:inline-flex}
+.vskip:hover{background:rgba(14,12,30,.88)}
+.vskip.left{left:12px}
+.vskip.right{right:12px}
+.frame.video:fullscreen.qbar-hidden .vskip,.frame.video:-webkit-full-screen.qbar-hidden .vskip,.frame.video.plyr--fullscreen-fallback.qbar-hidden .vskip{
+  opacity:0;pointer-events:none}
 
 /* Question No. bar inside #player-frame */
 .qbar{display:none;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;padding:8px 12px;background:#121024;border-top:1px solid rgba(255,255,255,.1);color:#fff;flex:none;transition:opacity .25s ease,transform .25s ease}
@@ -265,14 +255,8 @@ dialog::backdrop{background:rgba(12,8,40,.62);backdrop-filter:blur(6px)}
   <div class="frame video" id="player-frame">
     <div class="player-main" id="player-main">
       <div class="player-stage" id="player-stage"></div>
-      <div class="vgestures" id="player-gestures"></div>
-      <div class="vhud" id="vhud" aria-hidden="true">
-        <span id="vhud-icon"></span>
-        <div class="vhud-bar"><div class="vhud-fill" id="vhud-fill"></div></div>
-        <span class="vhud-txt" id="vhud-txt">100%</span>
-      </div>
-      <div class="vseek left" id="vseek-l" aria-hidden="true">-10s</div>
-      <div class="vseek right" id="vseek-r" aria-hidden="true">+10s</div>
+      <button class="vskip left" type="button" id="player-back10" aria-label="Rewind 10 seconds">-10s</button>
+      <button class="vskip right" type="button" id="player-fwd10" aria-label="Forward 10 seconds">+10s</button>
       <div class="qbar" id="player-qbar">
         <button class="qpill qmain" type="button" id="player-qbtn" aria-expanded="false" aria-controls="player-qside"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Question No.</span></button>
       </div>
@@ -347,15 +331,9 @@ syncState();
 var app=document.getElementById('app');
 var player=document.getElementById('player');
 var playerFrame=document.getElementById('player-frame');
-var playerMain=document.getElementById('player-main');
 var playerStage=document.getElementById('player-stage');
-var vGestures=document.getElementById('player-gestures');
-var vHud=document.getElementById('vhud');
-var vHudIcon=document.getElementById('vhud-icon');
-var vHudFill=document.getElementById('vhud-fill');
-var vHudTxt=document.getElementById('vhud-txt');
-var vSeekL=document.getElementById('vseek-l');
-var vSeekR=document.getElementById('vseek-r');
+var back10Btn=document.getElementById('player-back10');
+var fwd10Btn=document.getElementById('player-fwd10');
 var qBar=document.getElementById('player-qbar');
 var qBtn=document.getElementById('player-qbtn');
 var qSide=document.getElementById('player-qside');
@@ -370,17 +348,10 @@ var activeHls=null;
 var activeVideo=null;
 var activeItem=null;
 var activeQ=0;
-var playerBrightness=1;
-var playerVolume=1;
 var currentPdfItem=null;
 var pdfRotated=false;
 var barTimer=null;
 var qBarTimer=null;
-var hudTimer=null;
-var seekLTimer=null;
-var seekRTimer=null;
-var seekLAcc=0;
-var seekRAcc=0;
 var iframePoll=null;
 
 function showPdfBar(){
@@ -414,7 +385,8 @@ function showQBar(){
   if(!isFs||qSide.classList.contains('open'))return;
   qBarTimer=setTimeout(function(){
     if((document.fullscreenElement||document.webkitFullscreenElement)===playerFrame&&!qSide.classList.contains('open')){
-      if(!activeVideo||!activeVideo.paused)playerFrame.classList.add('qbar-hidden');
+      var isPaused=activePlyr?activePlyr.paused:(activeVideo?activeVideo.paused:false);
+      if(!isPaused)playerFrame.classList.add('qbar-hidden');
     }
   },3000);
 }
@@ -505,153 +477,26 @@ downloadBtn.addEventListener('click',function(){
   }
 });
 
-var BRIGHT_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
-var VOL_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
-
-function updateQBarVisibility(hasQ){
+function updateControlsVisibility(hasSkip,hasQ){
+  back10Btn.classList.toggle('show',!!hasSkip);
+  fwd10Btn.classList.toggle('show',!!hasSkip);
   qBtn.classList.toggle('show',!!hasQ);
   qBar.classList.toggle('show',!!hasQ);
-}
-function clamp(v,min,max){return Math.max(min,Math.min(max,v))}
-function applyBrightness(){
-  var wrap=playerStage.querySelector('.plyr__video-wrapper')||activeVideo;
-  if(wrap)wrap.style.filter='brightness('+playerBrightness+')';
-}
-function getVolume(){
-  if(activePlyr&&typeof activePlyr.volume==='number')return activePlyr.muted?0:activePlyr.volume;
-  if(activeVideo)return activeVideo.muted?0:activeVideo.volume;
-  return playerVolume;
-}
-function setVolume(v){
-  playerVolume=clamp(v,0,1);
-  if(activePlyr){
-    activePlyr.muted=playerVolume===0;
-    activePlyr.volume=playerVolume;
-  }else if(activeVideo){
-    activeVideo.muted=playerVolume===0;
-    activeVideo.volume=playerVolume;
-  }
-}
-function showHud(side,icon,pct,fillPct){
-  vHud.className='vhud show '+side;
-  vHudIcon.innerHTML=icon;
-  vHudFill.style.height=clamp(fillPct,0,100)+'%';
-  vHudTxt.textContent=Math.round(pct)+'%';
-  clearTimeout(hudTimer);
-  hudTimer=setTimeout(function(){vHud.classList.remove('show')},800);
-}
-function flashSeek(sec){
-  if(sec<0){
-    seekLAcc+=sec;
-    vSeekL.textContent=seekLAcc+'s';
-    vSeekL.classList.add('show');
-    clearTimeout(seekLTimer);
-    seekLTimer=setTimeout(function(){vSeekL.classList.remove('show');seekLAcc=0},650);
-  }else{
-    seekRAcc+=sec;
-    vSeekR.textContent='+'+seekRAcc+'s';
-    vSeekR.classList.add('show');
-    clearTimeout(seekRTimer);
-    seekRTimer=setTimeout(function(){vSeekR.classList.remove('show');seekRAcc=0},650);
-  }
 }
 function seekBy(sec){
   showQBar();
   if(activePlyr&&typeof activePlyr.currentTime==='number'){
     var dur=isFinite(activePlyr.duration)?activePlyr.duration:Infinity;
     activePlyr.currentTime=Math.max(0,Math.min(dur,activePlyr.currentTime+sec));
-    flashSeek(sec);
     return;
   }
   if(activeVideo){
     var vdur=isFinite(activeVideo.duration)?activeVideo.duration:Infinity;
     activeVideo.currentTime=Math.max(0,Math.min(vdur,activeVideo.currentTime+sec));
-    flashSeek(sec);
   }
 }
-function togglePlay(){
-  showQBar();
-  if(activePlyr&&typeof activePlyr.togglePlay==='function'){
-    activePlyr.togglePlay();
-    return;
-  }
-  if(activeVideo){
-    if(activeVideo.paused)activeVideo.play().catch(function(){});
-    else activeVideo.pause();
-  }
-}
-function wakePlyrControls(){
-  if(activePlyr&&activePlyr.elements&&activePlyr.elements.container){
-    try{activePlyr.elements.container.dispatchEvent(new MouseEvent('mousemove',{bubbles:true}))}catch(e){}
-  }
-}
-function attachGestures(container,beforeEl){
-  vGestures.classList.add('active');
-  if(container&&beforeEl&&beforeEl.parentNode===container){
-    container.insertBefore(vGestures,beforeEl);
-  }else{
-    playerMain.insertBefore(vGestures,vHud);
-  }
-  applyBrightness();
-  if(activePlyr)activePlyr.volume=playerVolume;
-  else if(activeVideo)activeVideo.volume=playerVolume;
-}
-
-(function(){
-  var g={active:false,id:null,sx:0,sy:0,mode:null,sb:1,sv:1};
-  var tapTimer=null,lastTapTime=0,lastTapX=0,lastTapY=0;
-  vGestures.addEventListener('pointerdown',function(e){
-    if(e.button&&e.button!==0)return;
-    g.active=true;g.id=e.pointerId;g.sx=e.clientX;g.sy=e.clientY;
-    g.mode=null;g.sb=playerBrightness;g.sv=getVolume();
-    wakePlyrControls();showQBar();
-  });
-  vGestures.addEventListener('pointermove',function(e){
-    if(!g.active||e.pointerId!==g.id)return;
-    var dx=e.clientX-g.sx,dy=e.clientY-g.sy;
-    var rect=vGestures.getBoundingClientRect();
-    if(!g.mode){
-      if(Math.abs(dy)>14&&Math.abs(dy)>Math.abs(dx)*1.2){
-        g.mode=(g.sx-rect.left)<rect.width*0.5?'brightness':'volume';
-        try{vGestures.setPointerCapture(e.pointerId)}catch(err){}
-      }else{return}
-    }
-    var delta=(g.sy-e.clientY)/Math.max(120,rect.height*0.65);
-    if(g.mode==='brightness'){
-      playerBrightness=clamp(g.sb+delta*1.3,0.2,1.5);
-      applyBrightness();
-      showHud('left',BRIGHT_SVG,playerBrightness*100,((playerBrightness-0.2)/1.3)*100);
-    }else{
-      var nv=clamp(g.sv+delta,0,1);
-      setVolume(nv);
-      showHud('right',VOL_SVG,nv*100,nv*100);
-    }
-  });
-  function onUp(e){
-    if(!g.active||e.pointerId!==g.id)return;
-    g.active=false;
-    if(g.mode){g.mode=null;return}
-    var dx=e.clientX-g.sx,dy=e.clientY-g.sy;
-    if(Math.abs(dx)>18||Math.abs(dy)>18)return;
-    var now=Date.now();
-    var rect=vGestures.getBoundingClientRect();
-    var relX=(e.clientX-rect.left)/Math.max(1,rect.width);
-    if(now-lastTapTime<280&&Math.hypot(e.clientX-lastTapX,e.clientY-lastTapY)<70){
-      clearTimeout(tapTimer);tapTimer=null;
-      lastTapTime=0;
-      if(relX<0.42)seekBy(-10);
-      else if(relX>0.58)seekBy(10);
-      else togglePlay();
-    }else{
-      lastTapTime=now;lastTapX=e.clientX;lastTapY=e.clientY;
-      clearTimeout(tapTimer);
-      tapTimer=setTimeout(function(){tapTimer=null;togglePlay()},250);
-    }
-  }
-  vGestures.addEventListener('pointerup',onUp);
-  vGestures.addEventListener('pointercancel',function(){g.active=false;g.mode=null});
-})();
-
+back10Btn.addEventListener('click',function(e){e.stopPropagation();seekBy(-10)});
+fwd10Btn.addEventListener('click',function(e){e.stopPropagation();seekBy(10)});
 document.addEventListener('keydown',function(e){
   if(!player.open||(!activeVideo&&!activePlyr))return;
   if(e.key==='ArrowLeft'){e.preventDefault();seekBy(-10)}
@@ -949,11 +794,6 @@ function closePdf(){
 document.getElementById('pdf-close').addEventListener('click',closePdf);
 
 function cleanupStage(){
-  vGestures.classList.remove('active');
-  if(vGestures.parentNode!==playerMain)playerMain.insertBefore(vGestures,vHud);
-  vHud.classList.remove('show');
-  vSeekL.classList.remove('show');
-  vSeekR.classList.remove('show');
   if(activeHls){try{activeHls.destroy()}catch(e){}activeHls=null}
   if(activePlyr){try{activePlyr.destroy()}catch(e){}activePlyr=null}
   activeVideo=null;
@@ -971,7 +811,7 @@ function renderVideoSource(rawSrc,title,isWsSol,onEnded){
     playerStage.innerHTML='<video id="hls-video" controls autoplay playsinline></video>';
     var videoEl=document.getElementById('hls-video');
     activeVideo=videoEl;
-    updateQBarVisibility(isWsSol);
+    updateControlsVisibility(true,isWsSol);
     if(onEnded)videoEl.addEventListener('ended',onEnded);
     videoEl.addEventListener('pause',showQBar);
     videoEl.addEventListener('play',showQBar);
@@ -984,7 +824,6 @@ function renderVideoSource(rawSrc,title,isWsSol,onEnded){
         if(window.Plyr){
           activePlyr=new Plyr(videoEl,{
             autoplay:true,
-            clickToPlay:false,
             seekTime:10,
             controls:PLYR_CONTROLS,
             fullscreen:{enabled:true,fallback:true,iosNative:true,container:'#player-frame'},
@@ -1005,9 +844,6 @@ function renderVideoSource(rawSrc,title,isWsSol,onEnded){
           });
           activePlyr.on('enterfullscreen',lockLandscape);
           activePlyr.on('exitfullscreen',unlockOrientation);
-          attachGestures(activePlyr.elements.container,activePlyr.elements.controls);
-        }else{
-          attachGestures(null,null);
         }
         videoEl.play().catch(function(){});
       });
@@ -1017,16 +853,12 @@ function renderVideoSource(rawSrc,title,isWsSol,onEnded){
       if(window.Plyr){
         activePlyr=new Plyr(videoEl,{
           autoplay:true,
-          clickToPlay:false,
           seekTime:10,
           controls:PLYR_CONTROLS,
           fullscreen:{enabled:true,fallback:true,iosNative:true,container:'#player-frame'}
         });
         activePlyr.on('enterfullscreen',lockLandscape);
         activePlyr.on('exitfullscreen',unlockOrientation);
-        attachGestures(activePlyr.elements.container,activePlyr.elements.controls);
-      }else{
-        attachGestures(null,null);
       }
       videoEl.addEventListener('loadedmetadata',function(){
         videoEl.play().catch(function(){});
@@ -1040,7 +872,6 @@ function renderVideoSource(rawSrc,title,isWsSol,onEnded){
     if(window.Plyr){
       activePlyr=new Plyr('#yt-plyr',{
         autoplay:true,
-        clickToPlay:false,
         seekTime:10,
         controls:PLYR_CONTROLS,
         fullscreen:{enabled:true,fallback:true,iosNative:true,container:'#player-frame'},
@@ -1048,11 +879,12 @@ function renderVideoSource(rawSrc,title,isWsSol,onEnded){
       });
       activePlyr.on('enterfullscreen',lockLandscape);
       activePlyr.on('exitfullscreen',unlockOrientation);
+      activePlyr.on('pause',showQBar);
+      activePlyr.on('play',showQBar);
       if(onEnded)activePlyr.on('ended',onEnded);
-      updateQBarVisibility(isWsSol);
-      attachGestures(activePlyr.elements.container,activePlyr.elements.controls);
+      updateControlsVisibility(true,isWsSol);
     }else{
-      updateQBarVisibility(isWsSol);
+      updateControlsVisibility(false,isWsSol);
     }
     return;
   }
@@ -1061,28 +893,24 @@ function renderVideoSource(rawSrc,title,isWsSol,onEnded){
     playerStage.innerHTML='<video id="dir-video" controls autoplay playsinline controlsList="nodownload" src="'+esc(url)+'"></video>';
     var dv=document.getElementById('dir-video');
     activeVideo=dv;
-    updateQBarVisibility(isWsSol);
+    updateControlsVisibility(true,isWsSol);
     if(onEnded)dv.addEventListener('ended',onEnded);
     dv.addEventListener('pause',showQBar);
     dv.addEventListener('play',showQBar);
     if(window.Plyr){
       activePlyr=new Plyr(dv,{
         autoplay:true,
-        clickToPlay:false,
         seekTime:10,
         controls:PLYR_CONTROLS,
         fullscreen:{enabled:true,fallback:true,iosNative:true,container:'#player-frame'}
       });
       activePlyr.on('enterfullscreen',lockLandscape);
       activePlyr.on('exitfullscreen',unlockOrientation);
-      attachGestures(activePlyr.elements.container,activePlyr.elements.controls);
-    }else{
-      attachGestures(null,null);
     }
     return;
   }
 
-  updateQBarVisibility(isWsSol);
+  updateControlsVisibility(false,isWsSol);
   playerStage.innerHTML='<iframe src="'+esc(url)+'" allow="autoplay; fullscreen" allowfullscreen title="'+esc(title)+'"></iframe>';
 }
 
@@ -1151,8 +979,7 @@ player.addEventListener('close',function(){
   toggleQSide(false);
   unlockOrientation();
   activeItem=null;
-  playerBrightness=1;
-  updateQBarVisibility(false);
+  updateControlsVisibility(false,false);
   cleanupStage();
 });
 player.addEventListener('click',function(e){if(e.target===player)closePlayer()});
