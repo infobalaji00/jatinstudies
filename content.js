@@ -680,6 +680,15 @@ window.STUDY_DATA = {
    "sub": "Physics",
    "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/df4aad6929d24c36ba38879fa1bf5f8d/index.m3u8?start=1798038378",
    "added": 1798038378000
+  },
+  {
+   "id": "i1a299000004s23",
+   "subject": "science",
+   "kind": "video",
+   "title": "Human Eye and Colourful World L2",
+   "sub": "Physics",
+   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/df4aad6929d24c36ba38879fa1bf5f8d/index.m3u8?start=1798124081",
+   "added": 1798124081000
   }
  ]
 };
