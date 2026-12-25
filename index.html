@@ -110,6 +110,7 @@ main{flex:1}
 .vbar-icon{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;box-shadow:0 8px 20px color-mix(in srgb,var(--c1) 34%,transparent);transition:transform .2s}
 .vbar:hover .vbar-icon{transform:scale(1.06)}
 .vbar-icon svg{width:17px;height:17px;margin-left:2px}
+.vbar-icon.pdf-icon svg{width:20px;height:20px;margin-left:0}
 .vbar-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .vbar-title{font-family:var(--display);font-weight:600;font-size:1.05rem;line-height:1.3;overflow-wrap:anywhere}
 .vbar-meta{color:var(--muted);font-size:.83rem}
@@ -556,40 +557,22 @@ function renderItem(it,i){
   if(date)metaParts.push(date);
   if(it.questions&&it.questions.length)metaParts.push(it.questions.length+' Qs');
   var metaStr=metaParts.join(' · ');
+  var isVid=it.kind==='video';
 
-  if(it.kind==='video'){
-    return '<article class="vbar glass" style="--i:'+Math.min(i,12)+'">'+
-      '<button class="vbar-btn" type="button" data-open="'+esc(it.id)+'" aria-label="Play '+esc(it.title)+'">'+
-        '<span class="vbar-icon">'+ICON.play+'</span>'+
-        '<span class="vbar-info">'+
-          '<span class="vbar-title">'+esc(it.title)+'</span>'+
-          (metaStr?'<span class="vbar-meta">'+esc(metaStr)+'</span>':'')+
-        '</span>'+
-        '<span class="vbar-tag">LECTURE</span>'+
-      '</button></article>';
-  }
-
-  var media='';
-  if(!isDirectUrl(it.fid)){
-    media='<img loading="lazy" alt="" src="https://drive.google.com/thumbnail?id='+encodeURIComponent(it.fid)+'&sz=w640">';
-  }
-  return '<article class="card glass" style="--i:'+Math.min(i,10)+'">'+
-    '<button class="open" type="button" data-open="'+esc(it.id)+'" aria-label="Open '+esc(it.title)+'">'+
-      '<span class="thumb"><span class="ph">'+ICON.pdf+'</span>'+
-      media+
-      '<span class="badge">PDF</span></span>'+
-      '<span class="ctitle">'+esc(it.title)+'</span></button>'+
-    '<div class="cmeta">'+esc(metaStr)+'</div></article>';
+  return '<article class="vbar glass" style="--i:'+Math.min(i,12)+'">'+
+    '<button class="vbar-btn" type="button" data-open="'+esc(it.id)+'" aria-label="'+(isVid?'Play ':'Open ')+esc(it.title)+'">'+
+      '<span class="vbar-icon'+(isVid?'':' pdf-icon')+'">'+(isVid?ICON.play:ICON.pdf)+'</span>'+
+      '<span class="vbar-info">'+
+        '<span class="vbar-title">'+esc(it.title)+'</span>'+
+        (metaStr?'<span class="vbar-meta">'+esc(metaStr)+'</span>':'')+
+      '</span>'+
+      '<span class="vbar-tag">'+(isVid?'LECTURE':'PDF')+'</span>'+
+    '</button></article>';
 }
 
 function renderItemList(items){
   if(!items.length)return '';
-  var allVideos=items.every(function(it){return it.kind==='video'});
-  if(allVideos)return '<div class="bars">'+items.map(renderItem).join('')+'</div>';
-  var videos=items.filter(function(it){return it.kind==='video'});
-  var pdfs=items.filter(function(it){return it.kind!=='video'});
-  return (videos.length?'<div class="bars" style="margin-bottom:18px">'+videos.map(renderItem).join('')+'</div>':'')+
-    (pdfs.length?'<div class="cards">'+pdfs.map(renderItem).join('')+'</div>':'');
+  return '<div class="bars">'+items.map(renderItem).join('')+'</div>';
 }
 
 function renderCustomTree(s,segs){
