@@ -1007,6 +1007,66 @@ window.STUDY_DATA = {
    "sub": "Geography",
    "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//7722961_148_Forest%20and%20Wildlife%20Resources%20All%20PYQs%20Topic-wise.pdf",
    "added": 1798160000014
+  },
+  {
+   "id": "i1a299000037so28",
+   "subject": "social",
+   "kind": "pdf",
+   "folder": "Notes",
+   "title": "The Rise of Nationalism in Europe",
+   "sub": "History",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//4119518_148_THE%20RISE%20OF%20NATIONALISM%20IN%20EUROPE.pdf",
+   "added": 1798160000015
+  },
+  {
+   "id": "i1a299000038so29",
+   "subject": "social",
+   "kind": "pdf",
+   "folder": "Notes",
+   "title": "Sectors of the Indian Economy",
+   "sub": "Economics",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//4245537_161_Sectors%20of%20the%20Indian%20Economy%20Class%2010th.pdf",
+   "added": 1798160000016
+  },
+  {
+   "id": "i1a299000039so30",
+   "subject": "social",
+   "kind": "pdf",
+   "folder": "Notes",
+   "title": "Federalism",
+   "sub": "Civics",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//2919722_147_FederalismClass%2010th.pdf",
+   "added": 1798160000017
+  },
+  {
+   "id": "i1a299000040so31",
+   "subject": "social",
+   "kind": "pdf",
+   "folder": "Notes",
+   "title": "Forest and Wildlife Resources",
+   "sub": "Geography",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//7381074_147_Forest%20and%20Wildlife%20Resources.pdf",
+   "added": 1798160000018
+  },
+  {
+   "id": "i1a299000041so32",
+   "subject": "social",
+   "kind": "pdf",
+   "folder": "Notes",
+   "title": "Nationalism in India",
+   "sub": "History",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//3528505_147_digraj%20sir%20abhy%20batch%20final%2010%20class.pdf",
+   "added": 1798160000019
+  },
+  {
+   "id": "i1a299000042so33",
+   "subject": "social",
+   "kind": "pdf",
+   "folder": "Notes",
+   "title": "Money and Credit L1",
+   "sub": "Economics",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//6821934_147_Money%20and%20Credit%20Class%2010th%20Abhay%20Batch%202026-27%20final.pdf",
+   "added": 1798160000020
   }
  ]
 };
