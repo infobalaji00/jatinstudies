@@ -668,13 +668,14 @@ function renderSubject(s,segs){
       '</div>';
     }
   }else{
-    var allKind=state.items.filter(function(i){return i.subject===s.id&&i.kind===kind}).sort(function(a,b){return b.added-a.added});
+    var allKind=state.items.filter(function(i){
+      return i.subject===s.id&&i.kind===kind&&!(isMaths&&(i.folder||'').trim().indexOf('Worksheets')===0);
+    }).sort(function(a,b){return b.added-a.added});
     var label=kind==='video'?'Lectures':'PDFs';
     heading=s.name+' &middot; '+label;
     var folders=[];
     allKind.forEach(function(it){
       var f=(it.folder||'').trim();
-      if(isMaths&&f.indexOf('Worksheets')===0)return;
       if(f&&folders.indexOf(f)===-1)folders.push(f);
     });
     if(folders.length&&!activeFolder){
@@ -694,12 +695,13 @@ function renderSubject(s,segs){
     }
   }
 
+  var lv=isMaths?v-wsSol.length:v,lp=isMaths?p-wsProb.length:p;
   app.innerHTML='<a class="back glass" href="#">&larr; All subjects</a>'+
     '<div class="banner" style="'+cv(s)+'"><span class="wm" aria-hidden="true">'+iconHtml(s)+'</span><span class="ibadge" aria-hidden="true">'+iconHtml(s)+'</span>'+
       '<div><h1>'+s.name+'</h1><div class="counts"><span class="cpill">'+ICON.video+plural(v,'lecture')+'</span><span class="cpill">'+ICON.pdf+plural(p,'PDF')+'</span></div></div></div>'+
     '<nav class="folders" style="'+cv(s)+'" aria-label="Folders">'+
-      '<a class="folder glass" href="#'+s.id+'/lectures"'+(kind==='video'&&!isWs?' aria-current="page"':'')+'><span class="fi">'+ICON.folder+'</span><span><b>Lectures</b><small>'+plural(v,'file')+'</small></span></a>'+
-      '<a class="folder glass" href="#'+s.id+'/pdfs"'+(kind==='pdf'&&!isWs?' aria-current="page"':'')+'><span class="fi">'+ICON.folder+'</span><span><b>PDFs</b><small>'+plural(p,'file')+'</small></span></a>'+
+      '<a class="folder glass" href="#'+s.id+'/lectures"'+(kind==='video'&&!isWs?' aria-current="page"':'')+'><span class="fi">'+ICON.folder+'</span><span><b>Lectures</b><small>'+plural(lv,'file')+'</small></span></a>'+
+      '<a class="folder glass" href="#'+s.id+'/pdfs"'+(kind==='pdf'&&!isWs?' aria-current="page"':'')+'><span class="fi">'+ICON.folder+'</span><span><b>PDFs</b><small>'+plural(lp,'file')+'</small></span></a>'+
       (isMaths?'<a class="folder glass" href="#maths/worksheets"'+(isWs?' aria-current="page"':'')+'><span class="fi">'+ICON.folder+'</span><span><b>Worksheets</b><small>'+plural(wsItems.length,'file')+'</small></span></a>':'')+
     '</nav>'+
     '<div class="sechead"><h2>'+heading+'</h2></div>'+

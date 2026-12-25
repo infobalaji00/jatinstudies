@@ -1067,6 +1067,66 @@ window.STUDY_DATA = {
    "sub": "Economics",
    "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//6821934_147_Money%20and%20Credit%20Class%2010th%20Abhay%20Batch%202026-27%20final.pdf",
    "added": 1798160000020
+  },
+  {
+   "id": "i1a299000043m23",
+   "subject": "maths",
+   "kind": "pdf",
+   "folder": "Worksheets/Problems",
+   "title": "Pair of Linear Equations",
+   "sub": "Algebra",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//360973_161_Class_10_Pair_of_Linear_Equations_Worksheet_Revised.pdf",
+   "added": 1798170000001
+  },
+  {
+   "id": "i1a299000044m24",
+   "subject": "maths",
+   "kind": "pdf",
+   "folder": "Worksheets/Problems",
+   "title": "Quadratic Equations",
+   "sub": "Algebra",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//5902537_161_Class_10_Quadratic_Equations_Q21_Updated.pdf",
+   "added": 1798170000002
+  },
+  {
+   "id": "i1a299000045m25",
+   "subject": "maths",
+   "kind": "pdf",
+   "folder": "Notes",
+   "title": "Quadratic Equations L1",
+   "sub": "Algebra",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//820836_161_20261216185208270.pdf",
+   "added": 1797421680001
+  },
+  {
+   "id": "i1a299000046m26",
+   "subject": "maths",
+   "kind": "pdf",
+   "folder": "Notes",
+   "title": "Quadratic Equations L2",
+   "sub": "Algebra",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//2953149_161_20261218185919502.pdf",
+   "added": 1797596460001
+  },
+  {
+   "id": "i1a299000047m27",
+   "subject": "maths",
+   "kind": "pdf",
+   "folder": "Notes",
+   "title": "Quadratic Equations L3",
+   "sub": "Algebra",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//3078634_161_20261219184348617.pdf",
+   "added": 1797681000001
+  },
+  {
+   "id": "i1a299000048m28",
+   "subject": "maths",
+   "kind": "pdf",
+   "folder": "Notes",
+   "title": "Arithmetic Progressions L1",
+   "sub": "Algebra",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//3329964_161_20261221220147617.pdf",
+   "added": 1797865715001
   }
  ]
 };
