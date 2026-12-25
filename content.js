@@ -560,6 +560,15 @@ window.STUDY_DATA = {
    "added": 1797489120000
   },
   {
+   "id": "i1a299000005s24",
+   "subject": "science",
+   "kind": "video",
+   "title": "Control and Coordination L2",
+   "sub": "Biology",
+   "fid": "https://dbil3go8szhu6.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4954421/179752525137928210315/179752525137928210315_8210315.m3u8?start=1797520154",
+   "added": 1797520154000
+  },
+  {
    "id": "i1a283d84b00so11",
    "subject": "social",
    "kind": "video",
@@ -689,6 +698,172 @@ window.STUDY_DATA = {
    "sub": "Physics",
    "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/df4aad6929d24c36ba38879fa1bf5f8d/index.m3u8?start=1798124081",
    "added": 1798124081000
+  },
+  {
+   "id": "i1a299000006h8",
+   "subject": "hindi",
+   "kind": "video",
+   "folder": "Kritika/Lectures",
+   "title": "Mata Ka Aanchal",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/file_library/videos/vod_non_drm_ios/4609201/1763822290_6982375435132325/sunny/1763820042411_179096630278267700_video_VOD.m3u8?start=null",
+   "added": 1798150000001
+  },
+  {
+   "id": "i1a299000007h9",
+   "subject": "hindi",
+   "kind": "pdf",
+   "folder": "Kritika/Notes",
+   "title": "Mata Ka Aanchal",
+   "sub": "कृतिका",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//829708_148_%E0%A4%95%E0%A5%83%E0%A4%A4%E0%A4%BF%E0%A4%95%E0%A4%BE%20%E0%A4%AD%E0%A4%BE%E0%A4%97%202%20%E0%A4%AA%E0%A4%BE%E0%A4%A0%201%20%E0%A4%B6%E0%A4%BF%E0%A4%B5%E0%A4%AA%E0%A5%82%E0%A4%9C%E0%A4%A8%20%E0%A4%B8%E0%A4%B9%E0%A4%BE%E0%A4%AF%20%28%E0%A4%AE%E0%A4%BE%E0%A4%A4%E0%A4%BE%20%E0%A4%95%E0%A4%BE%20%E0%A4%85%E0%A4%81%E0%A4%9A%E0%A4%B2%29%20Crash%20Course%20%20Class%2010th%20Hindi.pdf",
+   "added": 1798150000002
+  },
+  {
+   "id": "i1a299000008h10",
+   "subject": "hindi",
+   "kind": "video",
+   "folder": "Grammar/Lectures",
+   "title": "Vachya",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/file_library/videos/vod_non_drm_ios/4610107/1763983378_6473793679333121/sunny/1763983208980_895056416525805000_video_VOD.m3u8?start=null",
+   "added": 1798150000003
+  },
+  {
+   "id": "i1a299000009h11",
+   "subject": "hindi",
+   "kind": "pdf",
+   "folder": "Grammar/Notes",
+   "title": "Vachya",
+   "sub": "व्याकरण",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//1490384_148_%E0%A4%B5%E0%A4%BE%E0%A4%9A%E0%A5%8D%E0%A4%AF.pdf",
+   "added": 1798150000004
+  },
+  {
+   "id": "i1a299000010h12",
+   "subject": "hindi",
+   "kind": "video",
+   "folder": "Grammar/Lectures",
+   "title": "Vigyapan Lekhan",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/file_library/videos/vod_non_drm_ios/4610085/1763982368_9972873067163078/sunny/1763982146141_217113689198976670_video_VOD.m3u8?start=null",
+   "added": 1798150000005
+  },
+  {
+   "id": "i1a299000011h13",
+   "subject": "hindi",
+   "kind": "pdf",
+   "folder": "Grammar/Notes",
+   "title": "Vigyapan Lekhan",
+   "sub": "व्याकरण",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//2864973_148_%E0%A4%B5%E0%A4%BF%E0%A4%9C%E0%A5%8D%E0%A4%9E%E0%A4%BE%E0%A4%AA%E0%A4%A8%20%E0%A4%B2%E0%A5%87%E0%A4%96%E0%A4%A8.pdf",
+   "added": 1798150000006
+  },
+  {
+   "id": "i1a299000012h14",
+   "subject": "hindi",
+   "kind": "video",
+   "folder": "Kshitij/Lectures",
+   "title": "Ch-3 Aatmkatha",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/file_library/videos/vod_non_drm_ios/4609035/1763811286_5003870547846764/sunny/1763803164605_160630437031946400_video_VOD.m3u8?start=null",
+   "added": 1798150000007
+  },
+  {
+   "id": "i1a299000013h15",
+   "subject": "hindi",
+   "kind": "pdf",
+   "folder": "Kshitij/Notes",
+   "title": "Ch-3 Aatmkatha",
+   "sub": "क्षितिज",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//2912583_148_%E0%A4%AA%E0%A4%BE%E0%A4%A0%203%20%E0%A4%86%E0%A4%A4%E0%A5%8D%E0%A4%AE%E0%A4%95%E0%A4%A5%E0%A5%8D%E0%A4%AF%20%28%E0%A4%9C%E0%A4%AF%E0%A4%B6%E0%A4%82%E0%A4%95%E0%A4%B0%20%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%B8%E0%A4%BE%E0%A4%A6%29-Crash%20Course%20%20Class%2010th%20Hindi.pdf",
+   "added": 1798150000008
+  },
+  {
+   "id": "i1a299000014s25",
+   "subject": "science",
+   "kind": "pdf",
+   "folder": "NYQs",
+   "title": "Control and Coordination",
+   "sub": "Biology",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//6780858_161_NYQs_Control%20and%20Coordination_ABHAY%20%28Prashant%20Kirad%29-compressed.pdf",
+   "added": 1797489120002
+  },
+  {
+   "id": "i1a299000015s26",
+   "subject": "science",
+   "kind": "pdf",
+   "folder": "NYQs",
+   "title": "Acid Bases and Salts",
+   "sub": "Chemistry",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//1121454_161_NYQs_Acid%20Bases%20and%20Salts%20%28Prashant%20Kirad%29.pdf",
+   "added": 1797607320002
+  },
+  {
+   "id": "i1a299000016s27",
+   "subject": "science",
+   "kind": "pdf",
+   "folder": "NYQs",
+   "title": "Human Eye",
+   "sub": "Physics",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//2196925_161_NYQs_HUMAN%20EYE%20ABHAY%20%20%28Prashant%20Kirad%29.pdf",
+   "added": 1798038378002
+  },
+  {
+   "id": "i1a299000017s28",
+   "subject": "science",
+   "kind": "pdf",
+   "folder": "Notes",
+   "title": "Control and Coordination L1",
+   "sub": "Biology",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//1770713_161_control%20and%20coordination%20l1.pdf",
+   "added": 1797489120001
+  },
+  {
+   "id": "i1a299000018s29",
+   "subject": "science",
+   "kind": "pdf",
+   "folder": "Notes",
+   "title": "Control and Coordination L2",
+   "sub": "Biology",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//5718575_161_1%20%289%29.pdf",
+   "added": 1797520154001
+  },
+  {
+   "id": "i1a299000019s30",
+   "subject": "science",
+   "kind": "pdf",
+   "folder": "Notes",
+   "title": "Acid Bases and Salts L1",
+   "sub": "Chemistry",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//6513047_161_1%20%2811%29.pdf",
+   "added": 1797607320001
+  },
+  {
+   "id": "i1a299000020s31",
+   "subject": "science",
+   "kind": "pdf",
+   "folder": "Notes",
+   "title": "Acid Bases and Salts L2",
+   "sub": "Chemistry",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//1992702_161_1%20%2813%29.pdf",
+   "added": 1797693360001
+  },
+  {
+   "id": "i1a299000021s32",
+   "subject": "science",
+   "kind": "pdf",
+   "folder": "Notes",
+   "title": "Human Eye L1",
+   "sub": "Physics",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//4286200_161_20261223213032624.pdf",
+   "added": 1798038378001
+  },
+  {
+   "id": "i1a299000022s33",
+   "subject": "science",
+   "kind": "pdf",
+   "folder": "Notes",
+   "title": "Human Eye L2",
+   "sub": "Physics",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//4203569_161_Human%20Eye%20and%20Colourful%20World%20%20L2.pdf",
+   "added": 1798124081001
   }
  ]
 };
