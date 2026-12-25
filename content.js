@@ -22,6 +22,7 @@ window.STUDY_DATA = {
    "id": "i1a2377268fcp1",
    "subject": "social",
    "kind": "pdf",
+   "folder": "Notes",
    "title": "Development L1",
    "fid": "1DHMNtnCQvMlBiB4OB5QDeY7LzIGangzg",
    "added": 1796226574588
@@ -210,6 +211,7 @@ window.STUDY_DATA = {
    "id": "i1a255ebaa52so4",
    "subject": "social",
    "kind": "pdf",
+   "folder": "Notes",
    "title": "Resource And Development",
    "fid": "1qbKcAknpPas4yIxadWevrDasx1UoPfyp",
    "added": 1796737837650
@@ -287,6 +289,7 @@ window.STUDY_DATA = {
    "id": "i1a24f31e640so7",
    "subject": "social",
    "kind": "pdf",
+   "folder": "Notes",
    "title": "Power Sharing",
    "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//6323750_148_Power%20Sharing.pdf",
    "added": 1796625000000
@@ -864,6 +867,146 @@ window.STUDY_DATA = {
    "sub": "Physics",
    "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//4203569_161_Human%20Eye%20and%20Colourful%20World%20%20L2.pdf",
    "added": 1798124081001
+  },
+  {
+   "id": "i1a299000023h16",
+   "subject": "hindi",
+   "kind": "pdf",
+   "folder": "Grammar/MCQs",
+   "title": "Rachna ke Aadhar per Vakya Bhed | Padh Parichay | Vachya",
+   "sub": "व्याकरण",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//3821752_148_A.pdf",
+   "added": 1798160000001
+  },
+  {
+   "id": "i1a299000024so15",
+   "subject": "social",
+   "kind": "pdf",
+   "folder": "Homework Solutions",
+   "title": "Power Sharing",
+   "sub": "Civics",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//691950_161_Power%20Sharing%20Abhay%20class%2010th%20Home%20Work%20Solution.pdf",
+   "added": 1798160000002
+  },
+  {
+   "id": "i1a299000025so16",
+   "subject": "social",
+   "kind": "pdf",
+   "folder": "Homework Solutions",
+   "title": "Resource and Development",
+   "sub": "Geography",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//4125283_161_Resources%20and%20Development%20Abhay%20class%2010th%20Home%20Work%20Solution.pdf",
+   "added": 1798160000003
+  },
+  {
+   "id": "i1a299000026so17",
+   "subject": "social",
+   "kind": "pdf",
+   "folder": "Homework Solutions",
+   "title": "The Rise Of Nationalism In Europe",
+   "sub": "History",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//6570252_125_The%20Rise%20of%20Nationalism%20in%20Europe%20Abhay%20class%2010th%20Home%20Work%20Solution.pdf",
+   "added": 1798160000004
+  },
+  {
+   "id": "i1a299000027so18",
+   "subject": "social",
+   "kind": "pdf",
+   "folder": "Homework Solutions",
+   "title": "Federalism",
+   "sub": "Civics",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//7892248_147_Federalism%20Abhay%20class%2010th%20Home%20Work%20Solution.pdf",
+   "added": 1798160000005
+  },
+  {
+   "id": "i1a299000028so19",
+   "subject": "social",
+   "kind": "pdf",
+   "folder": "Homework Solutions",
+   "title": "Sectors of Indian Economy",
+   "sub": "Economics",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//6309085_147_Sectors%20of%20the%20Indian%20Economy%20Abhay%20class%2010th%20Home%20Work%20Solution.pdf",
+   "added": 1798160000006
+  },
+  {
+   "id": "i1a299000029so20",
+   "subject": "social",
+   "kind": "pdf",
+   "folder": "Homework Solutions",
+   "title": "Forest And Wildlife Resources",
+   "sub": "Geography",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//5991866_148_Forest%20and%20wildlife%20resources%20Abhay%20class%2010th%20Home%20Work%20Solution.pdf",
+   "added": 1798160000007
+  },
+  {
+   "id": "i1a299000030so21",
+   "subject": "social",
+   "kind": "pdf",
+   "folder": "PYQs",
+   "title": "Development",
+   "sub": "Economics",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//4991647_161_Development%20All%20PYQs%20Topic-wise.pdf",
+   "added": 1798160000008
+  },
+  {
+   "id": "i1a299000031so22",
+   "subject": "social",
+   "kind": "pdf",
+   "folder": "PYQs",
+   "title": "Power Sharing",
+   "sub": "Civics",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//4944779_161_Power%20Sharing%20-%20All%20PYQs%20Topic-wise.pdf",
+   "added": 1798160000009
+  },
+  {
+   "id": "i1a299000032so23",
+   "subject": "social",
+   "kind": "pdf",
+   "folder": "PYQs",
+   "title": "Resource and Development",
+   "sub": "Geography",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//1937986_161_Resources%20and%20Development-%20All%20PYQs%20Topic-wise.pdf",
+   "added": 1798160000010
+  },
+  {
+   "id": "i1a299000033so24",
+   "subject": "social",
+   "kind": "pdf",
+   "folder": "PYQs",
+   "title": "The Rise of Nationalism in Europe",
+   "sub": "History",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//1457565_125_The%20Rise%20of%20Nationalism%20in%20Europe%20All%20PYQs%20Topic-wise%20%281%29.pdf",
+   "added": 1798160000011
+  },
+  {
+   "id": "i1a299000034so25",
+   "subject": "social",
+   "kind": "pdf",
+   "folder": "PYQs",
+   "title": "Federalism",
+   "sub": "Civics",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//4248264_147_Federalism%20All%20PYQs%20Topic-wise.pdf",
+   "added": 1798160000012
+  },
+  {
+   "id": "i1a299000035so26",
+   "subject": "social",
+   "kind": "pdf",
+   "folder": "PYQs",
+   "title": "Sectors of the Indian Economy",
+   "sub": "Economics",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//1991864_147_Sectors%20of%20the%20Indian%20Economy%20All%20PYQs%20Topic-wise.pdf",
+   "added": 1798160000013
+  },
+  {
+   "id": "i1a299000036so27",
+   "subject": "social",
+   "kind": "pdf",
+   "folder": "PYQs",
+   "title": "Forest and Wildlife Resources",
+   "sub": "Geography",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//7722961_148_Forest%20and%20Wildlife%20Resources%20All%20PYQs%20Topic-wise.pdf",
+   "added": 1798160000014
   }
  ]
 };
