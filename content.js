@@ -1132,8 +1132,8 @@ window.STUDY_DATA = {
    "id": "i1a299000049so34",
    "subject": "social",
    "kind": "video",
-   "title": "Gender, Religion and Caste",
-   "sub": "Civics",
+   "title": "Money and Credit L2",
+   "sub": "Economics",
    "fid": "https://dt5z057043aih.cloudfront.net/out/v1/54c39eb03d8e41f2a8378878c7515750/index_4.m3u8?start=1798285513",
    "added": 1798285513000
   }
