@@ -1145,6 +1145,15 @@ window.STUDY_DATA = {
    "sub": "Biology",
    "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/df4aad6929d24c36ba38879fa1bf5f8d/index.m3u8?start=1798297688",
    "added": 1798297688000
+  },
+  {
+   "id": "i1a299000051so35",
+   "subject": "social",
+   "kind": "video",
+   "title": "Gender, Religion and Caste",
+   "sub": "Civics",
+   "fid": "https://dt5z057043aih.cloudfront.net/out/v1/54c39eb03d8e41f2a8378878c7515750/index.m3u8?start=1798458441",
+   "added": 1798458441000
   }
  ]
 };
