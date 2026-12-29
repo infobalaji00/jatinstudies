@@ -1162,6 +1162,15 @@ window.STUDY_DATA = {
    "title": "Arithmetic Progressions L2",
    "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/add3f5cf95c748ea91e6117fd6ca7607/index.m3u8?start=1798470381",
    "added": 1798470381000
+  },
+  {
+   "id": "i1a299000053so36",
+   "subject": "social",
+   "kind": "video",
+   "title": "Water Resources",
+   "sub": "Geography",
+   "fid": "https://dt5z057043aih.cloudfront.net/out/v1/54c39eb03d8e41f2a8378878c7515750/index.m3u8?start=1798544535",
+   "added": 1798544535000
   }
  ]
 };
