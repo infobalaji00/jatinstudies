@@ -1179,6 +1179,15 @@ window.STUDY_DATA = {
    "title": "Arithmetic Progressions L3",
    "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/add3f5cf95c748ea91e6117fd6ca7607/index.m3u8?start=1798556741",
    "added": 1798556741000
+  },
+  {
+   "id": "i1a299000055so37",
+   "subject": "social",
+   "kind": "video",
+   "title": "The Making of a Global World",
+   "sub": "History",
+   "fid": "https://dt5z057043aih.cloudfront.net/out/v1/54c39eb03d8e41f2a8378878c7515750/index.m3u8?start=1798631244",
+   "added": 1798631244000
   }
  ]
 };
