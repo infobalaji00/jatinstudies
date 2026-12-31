@@ -1206,6 +1206,15 @@ window.STUDY_DATA = {
    "sub": "Economics",
    "fid": "https://dt5z057043aih.cloudfront.net/out/v1/54c39eb03d8e41f2a8378878c7515750/index.m3u8?start=1798717447",
    "added": 1798717447000
+  },
+  {
+   "id": "i1a299000058s36",
+   "subject": "science",
+   "kind": "video",
+   "title": "Reproduction L3",
+   "sub": "Biology",
+   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/df4aad6929d24c36ba38879fa1bf5f8d/index.m3u8?start=1798729627",
+   "added": 1798729627000
   }
  ]
 };
