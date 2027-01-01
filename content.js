@@ -1215,6 +1215,14 @@ window.STUDY_DATA = {
    "sub": "Biology",
    "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/df4aad6929d24c36ba38879fa1bf5f8d/index.m3u8?start=1798729627",
    "added": 1798729627000
+  },
+  {
+   "id": "i1a299000059m31",
+   "subject": "maths",
+   "kind": "video",
+   "title": "Trigonometry L1",
+   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/add3f5cf95c748ea91e6117fd6ca7607/index.m3u8?start=1798803679",
+   "added": 1798803679000
   }
  ]
 };
