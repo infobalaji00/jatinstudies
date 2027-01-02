@@ -188,7 +188,8 @@ window.STUDY_DATA = {
    "subject": "social",
    "kind": "video",
    "title": "Power Sharing L1",
-   "fid": "https://dt5z057043aih.cloudfront.net/out/v1/54c39eb03d8e41f2a8378878c7515750/index.m3u8?start=1796644124&end=1796651324",
+   "sub": "Civics",
+   "fid": "https://dbil3go8szhu6.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4945332/179664825974121304992/179664825974121304992_1304992.m3u8",
    "added": 1796644264331
   },
   {
@@ -203,8 +204,9 @@ window.STUDY_DATA = {
    "id": "i1a2557c2335so3",
    "subject": "social",
    "kind": "video",
-   "title": "Development L1",
-   "fid": "https://dt5z057043aih.cloudfront.net/out/v1/54c39eb03d8e41f2a8378878c7515750/index.m3u8?start=1796730372&end=1796737572",
+   "title": "Resources and Development",
+   "sub": "Geography",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/file_library/videos/vod_non_drm_ios/4946511/1796737405_3687037821421472/s/1796736955930_899349295698368800_video_VOD.m3u8",
    "added": 1796730528565
   },
   {
@@ -246,7 +248,8 @@ window.STUDY_DATA = {
    "subject": "social",
    "kind": "video",
    "title": "H- Rise of Nationalism In Europe L1",
-   "fid": "https://dt5z057043aih.cloudfront.net/out/v1/54c39eb03d8e41f2a8378878c7515750/index.m3u8?start=1796827228&end=1796834428",
+   "sub": "History",
+   "fid": "https://dbil3go8szhu6.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4947922/179683263527301304992/179683263527301304992_1304992.m3u8",
    "added": 1796827330000
   },
   {
@@ -342,7 +345,8 @@ window.STUDY_DATA = {
    "subject": "social",
    "kind": "video",
    "title": "Sectors Of the Indian Economy",
-   "fid": "https://dt5z057043aih.cloudfront.net/out/v1/54c39eb03d8e41f2a8378878c7515750/index.m3u8?start=1797248486&end=1797255686",
+   "sub": "Economics",
+   "fid": "https://dbil3go8szhu6.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4951430/179725400712361304992/179725400712361304992_1304992.m3u8",
    "added": 1797250260000
   },
   {
@@ -541,8 +545,9 @@ window.STUDY_DATA = {
    "id": "i1a2797e8c00so10",
    "subject": "social",
    "kind": "video",
-   "title": "Fedralism L1",
-   "fid": "https://dt5z057043aih.cloudfront.net/out/v1/54c39eb03d8e41f2a8378878c7515750/index.m3u8?start=1797335256&end=1797342456",
+   "title": "Federalism L1",
+   "sub": "Civics",
+   "fid": "https://dbil3go8szhu6.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4952387/179734075582181304992/179734075582181304992_1304992.m3u8",
    "added": 1797335820020
   },
   {
@@ -577,7 +582,7 @@ window.STUDY_DATA = {
    "kind": "video",
    "title": "Nationalism in India L1",
    "sub": "History",
-   "fid": "https://dt5z057043aih.cloudfront.net/out/v1/54c39eb03d8e41f2a8378878c7515750/index.m3u8?start=1797508093&end=1797515293",
+   "fid": "https://dbil3go8szhu6.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4954166/179751235292041304992/179751235292041304992_1304992.m3u8",
    "added": 1797508320000
   },
   {
@@ -620,7 +625,7 @@ window.STUDY_DATA = {
    "kind": "video",
    "title": "Nationalism in India L2",
    "sub": "History",
-   "fid": "https://dt5z057043aih.cloudfront.net/out/v1/54c39eb03d8e41f2a8378878c7515750/index.m3u8?start=1797852773&end=1797859973",
+   "fid": "https://dbil3go8szhu6.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4957103/179785904360221304992/179785904360221304992_1304992.m3u8",
    "added": 1797856140000
   },
   {
@@ -637,7 +642,7 @@ window.STUDY_DATA = {
    "kind": "video",
    "title": "Money and Credit L1",
    "sub": "Economics",
-   "fid": "https://dt5z057043aih.cloudfront.net/out/v1/54c39eb03d8e41f2a8378878c7515750/index.m3u8?start=1797940592&end=1797947792",
+   "fid": "https://dbil3go8szhu6.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4957907/179794117048081304992/179794117048081304992_1304992.m3u8",
    "added": 1797940592000
   },
   {
@@ -679,9 +684,9 @@ window.STUDY_DATA = {
    "id": "i1a299000002so14",
    "subject": "social",
    "kind": "video",
-   "title": "Money and Credit L2",
+   "title": "Money and Credit L1 (Cont.)",
    "sub": "Economics",
-   "fid": "https://dt5z057043aih.cloudfront.net/out/v1/54c39eb03d8e41f2a8378878c7515750/index.m3u8?start=1798027432&end=1798034617",
+   "fid": "https://dbil3go8szhu6.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4959029/179803020983651304992/179803020983651304992_1304992.m3u8",
    "added": 1798027417000
   },
   {
@@ -1134,7 +1139,7 @@ window.STUDY_DATA = {
    "kind": "video",
    "title": "Money and Credit L2",
    "sub": "Economics",
-   "fid": "https://dt5z057043aih.cloudfront.net/out/v1/54c39eb03d8e41f2a8378878c7515750/index_4.m3u8?start=1798285528&end=1798292713",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/file_library/videos/vod_non_drm_ios/4961286/1798290346_8918181135511913/s/1798290145623_809737569722760600_video_VOD.m3u8",
    "added": 1798285513000
   },
   {
@@ -1152,7 +1157,7 @@ window.STUDY_DATA = {
    "kind": "video",
    "title": "Gender, Religion and Caste",
    "sub": "Civics",
-   "fid": "https://dt5z057043aih.cloudfront.net/out/v1/54c39eb03d8e41f2a8378878c7515750/index.m3u8?start=1798458441&end=1798465641",
+   "fid": "https://dbil3go8szhu6.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4962395/179846380158391304992/179846380158391304992_1304992.m3u8",
    "added": 1798458441000
   },
   {
@@ -1169,7 +1174,7 @@ window.STUDY_DATA = {
    "kind": "video",
    "title": "Water Resources",
    "sub": "Geography",
-   "fid": "https://dt5z057043aih.cloudfront.net/out/v1/54c39eb03d8e41f2a8378878c7515750/index.m3u8?start=1798544550&end=1798551735",
+   "fid": "https://dbil3go8szhu6.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4963289/179854953634221304992/179854953634221304992_1304992.m3u8",
    "added": 1798544535000
   },
   {
@@ -1186,7 +1191,7 @@ window.STUDY_DATA = {
    "kind": "video",
    "title": "The Making of a Global World",
    "sub": "History",
-   "fid": "https://dt5z057043aih.cloudfront.net/out/v1/54c39eb03d8e41f2a8378878c7515750/index.m3u8?start=1798631259&end=1798638444",
+   "fid": "https://dbil3go8szhu6.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4964060/179863507334251304992/179863507334251304992_1304992.m3u8",
    "added": 1798631244000
   },
   {
@@ -1204,7 +1209,7 @@ window.STUDY_DATA = {
    "kind": "video",
    "title": "Globalisation and the Indian Economy L1",
    "sub": "Economics",
-   "fid": "https://dt5z057043aih.cloudfront.net/out/v1/54c39eb03d8e41f2a8378878c7515750/index.m3u8?start=1798717447&end=1798724647",
+   "fid": "https://dbil3go8szhu6.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4964743/179872114687441304992/179872114687441304992_1304992.m3u8",
    "added": 1798717447000
   },
   {
@@ -1416,6 +1421,185 @@ window.STUDY_DATA = {
    "sub": "Biology",
    "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//5884744_161_1%20%2820%29.pdf",
    "added": 1798729627001
+  },
+  {
+   "id": "i1a299000072so39",
+   "subject": "social",
+   "kind": "video",
+   "title": "Forest and Wildlife Resources",
+   "sub": "Geography",
+   "fid": "https://dbil3go8szhu6.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4952524/179734952394591304992/179734952394591304992_1304992.m3u8",
+   "added": 1797349523000
+  },
+  {
+   "id": "i1a299000073so40",
+   "subject": "social",
+   "kind": "pdf",
+   "folder": "Notes",
+   "title": "Money and Credit L2",
+   "sub": "Economics",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//1544179_148_credit.pdf",
+   "added": 1798285513001
+  },
+  {
+   "id": "i1a299000074so41",
+   "subject": "social",
+   "kind": "pdf",
+   "folder": "Notes",
+   "title": "Gender, Religion and Caste",
+   "sub": "Civics",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//6545844_148_gender.pdf",
+   "added": 1798458441001
+  },
+  {
+   "id": "i1a299000075so42",
+   "subject": "social",
+   "kind": "pdf",
+   "folder": "Notes",
+   "title": "Water Resources",
+   "sub": "Geography",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//1426730_148_Water%20Resources.pdf",
+   "added": 1798544535001
+  },
+  {
+   "id": "i1a299000076so43",
+   "subject": "social",
+   "kind": "pdf",
+   "folder": "Notes",
+   "title": "The Making of a Global World",
+   "sub": "History",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//7748257_147_the%20making%20of%20globle%20world.pdf",
+   "added": 1798631244001
+  },
+  {
+   "id": "i1a299000077so44",
+   "subject": "social",
+   "kind": "pdf",
+   "folder": "Notes",
+   "title": "Globalisation and the Indian Economy",
+   "sub": "Economics",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//5550261_147_Globalisation%20and%20the%20indian%20Economy.pdf",
+   "added": 1798717447001
+  },
+  {
+   "id": "i1a299000078so45",
+   "subject": "social",
+   "kind": "pdf",
+   "folder": "Homework Solutions",
+   "title": "Nationalism in India",
+   "sub": "History",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//6680709_147_Nationalism%20in%20India%20Abhay%20class%2010th%20Home%20Work%20Solution.pdf",
+   "added": 1798542000001
+  },
+  {
+   "id": "i1a299000079so46",
+   "subject": "social",
+   "kind": "pdf",
+   "folder": "Homework Solutions",
+   "title": "Money and Credit",
+   "sub": "Economics",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//2555052_147_Abhay%20class%2010th%20Home%20Work%20Solution.pdf",
+   "added": 1798542000002
+  },
+  {
+   "id": "i1a299000080so47",
+   "subject": "social",
+   "kind": "pdf",
+   "folder": "Homework Solutions",
+   "title": "Gender, Religion and Caste",
+   "sub": "Civics",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//6051310_147_Gender%2C%20Religion%20and%20Caste%20Abhay%20class%2010th%20Home%20Work%20Solution%20%281%29.pdf",
+   "added": 1798542000003
+  },
+  {
+   "id": "i1a299000081so48",
+   "subject": "social",
+   "kind": "pdf",
+   "folder": "Homework Solutions",
+   "title": "Water Resources",
+   "sub": "Geography",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//7660827_148_Water%20Resources%20Abhay%20class%2010th%20Home%20Work%20Solution.pdf",
+   "added": 1798892700001
+  },
+  {
+   "id": "i1a299000082so49",
+   "subject": "social",
+   "kind": "pdf",
+   "folder": "Homework Solutions",
+   "title": "The Making of a Global World",
+   "sub": "History",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//4663941_148_The%20Making%20of%20Global%20World%20Abhay%20class%2010th%20Home%20Work%20Solution.pdf",
+   "added": 1798892700002
+  },
+  {
+   "id": "i1a299000083so50",
+   "subject": "social",
+   "kind": "pdf",
+   "folder": "Homework Solutions",
+   "title": "Globalisation and the Indian Economy",
+   "sub": "Economics",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//6690426_148_Globalisation%20and%20the%20Indian%20Economy%20Abhay%20class%2010th%20Home%20Work%20Solution.pdf",
+   "added": 1798892700003
+  },
+  {
+   "id": "i1a299000084so51",
+   "subject": "social",
+   "kind": "pdf",
+   "folder": "PYQs",
+   "title": "Nationalism in India",
+   "sub": "History",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//958643_147_Nationalism%20in%20India%20All%20PYQs%20Topic-wise.pdf",
+   "added": 1798542000004
+  },
+  {
+   "id": "i1a299000085so52",
+   "subject": "social",
+   "kind": "pdf",
+   "folder": "PYQs",
+   "title": "Money and Credit",
+   "sub": "Economics",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//7746523_147_All%20PYQs%20Topic-wise.pdf",
+   "added": 1798542000005
+  },
+  {
+   "id": "i1a299000086so53",
+   "subject": "social",
+   "kind": "pdf",
+   "folder": "PYQs",
+   "title": "Gender, Religion and Caste",
+   "sub": "Civics",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//4821083_147_grcAll%20PYQs%20Topic-wise.pdf",
+   "added": 1798542000006
+  },
+  {
+   "id": "i1a299000087so54",
+   "subject": "social",
+   "kind": "pdf",
+   "folder": "PYQs",
+   "title": "Water Resources",
+   "sub": "Geography",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//6194531_147_water%20resources%20All%20PYQs%20Topic-wise.pdf",
+   "added": 1798892700004
+  },
+  {
+   "id": "i1a299000088so55",
+   "subject": "social",
+   "kind": "pdf",
+   "folder": "PYQs",
+   "title": "The Making of a Global World",
+   "sub": "History",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//4103972_148_The%20Making%20of%20a%20Global%20World%20All%20PYQs%20Topic-wise.pdf",
+   "added": 1798892700005
+  },
+  {
+   "id": "i1a299000089so56",
+   "subject": "social",
+   "kind": "pdf",
+   "folder": "PYQs",
+   "title": "Globalisation and the Indian Economy",
+   "sub": "Economics",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//6536687_148_Globalisation%20%26%20Indian%20Economy%20All%20PYQs%20Topic-wise%20%281%29.pdf",
+   "added": 1798892700006
   }
  ]
 };
