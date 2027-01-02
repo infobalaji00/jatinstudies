@@ -2220,6 +2220,15 @@ window.STUDY_DATA = {
    "sub": "Grammar",
    "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//1162169_148_Subject-Verb%20Concord.pdf",
    "added": 1798701000044
+  },
+  {
+   "id": "i1a299000152s41",
+   "subject": "science",
+   "kind": "video",
+   "title": "Electricity L1",
+   "sub": "Physics",
+   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/df4aad6929d24c36ba38879fa1bf5f8d/index.m3u8?start=1798902419&end=1798909619",
+   "added": 1798902419000
   }
  ]
 };
