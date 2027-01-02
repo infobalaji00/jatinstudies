@@ -180,7 +180,7 @@ window.STUDY_DATA = {
    "subject": "science",
    "kind": "video",
    "title": "Chemical Reactions And Equations L2",
-   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/df4aad6929d24c36ba38879fa1bf5f8d/index.m3u8?start=1796569448&end=1796576648",
+   "fid": "https://dbil3go8szhu6.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4944603/179657284315108210315/179657284315108210315_8210315.m3u8",
    "added": 1796570069976
   },
   {
@@ -238,7 +238,7 @@ window.STUDY_DATA = {
    "subject": "science",
    "kind": "video",
    "title": "Chemical Reactions L3",
-   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/df4aad6929d24c36ba38879fa1bf5f8d/index.m3u8?start=1796816219&end=1796823419",
+   "fid": "https://dbil3go8szhu6.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4947664/179681977221708210315/179681977221708210315_8210315.m3u8",
    "added": 1796816305028
   },
   {
@@ -300,7 +300,7 @@ window.STUDY_DATA = {
    "kind": "video",
    "title": "Light L1",
    "sub": "Physics",
-   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/df4aad6929d24c36ba38879fa1bf5f8d/index.m3u8?start=1796915110&end=1796922310",
+   "fid": "https://dbil3go8szhu6.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4948999/179692078581658210315/179692078581658210315_8210315.m3u8",
    "added": 1796915400000
   },
   {
@@ -317,7 +317,7 @@ window.STUDY_DATA = {
    "kind": "video",
    "title": "Light L2",
    "sub": "Physics",
-   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/df4aad6929d24c36ba38879fa1bf5f8d/index.m3u8?start=1797001808&end=1797009008",
+   "fid": "https://dbil3go8szhu6.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4949966/179700658865188210315/179700658865188210315_8210315.m3u8",
    "added": 1797001920000
   },
   {
@@ -334,7 +334,7 @@ window.STUDY_DATA = {
    "kind": "video",
    "title": "Light L3",
    "sub": "Physics",
-   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/df4aad6929d24c36ba38879fa1bf5f8d/index.m3u8?start=1797087708&end=1797094908",
+   "fid": "https://dbil3go8szhu6.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4950574/179709278392158210315/179709278392158210315_8210315.m3u8",
    "added": 1797087900000
   },
   {
@@ -594,7 +594,7 @@ window.STUDY_DATA = {
    "kind": "video",
    "title": "Acid Bases And Salts",
    "sub": "Chemistry",
-   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/df4aad6929d24c36ba38879fa1bf5f8d/index.m3u8?start=1797606709&end=1797613909",
+   "fid": "https://dbil3go8szhu6.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4955437/179761173368288210315/179761173368288210315_8210315.m3u8",
    "added": 1797607320000
   },
   {
@@ -611,7 +611,7 @@ window.STUDY_DATA = {
    "kind": "video",
    "title": "Acids Bases and Salts L2",
    "sub": "Chemistry",
-   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/df4aad6929d24c36ba38879fa1bf5f8d/index.m3u8?start=1797693151&end=1797700351",
+   "fid": "https://dbil3go8szhu6.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4956101/179769788780738210315/179769788780738210315_8210315.m3u8",
    "added": 1797693360000
   },
   {
