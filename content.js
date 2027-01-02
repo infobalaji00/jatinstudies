@@ -494,7 +494,7 @@ window.STUDY_DATA = {
    "subject": "science",
    "kind": "pdf",
    "folder": "Notes",
-   "title": "Chemical Equations L2",
+   "title": "Chemical Equations L3",
    "sub": "Chemistry",
    "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//4443725_161_1%20%286%29.pdf",
    "added": 1797335820016
@@ -690,7 +690,7 @@ window.STUDY_DATA = {
    "kind": "video",
    "title": "Human Eye and Colourful World L1",
    "sub": "Physics",
-   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/df4aad6929d24c36ba38879fa1bf5f8d/index.m3u8?start=1798038378&end=1798045578",
+   "fid": "https://dbil3go8szhu6.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4959266/179804159748868210315/179804159748868210315_8210315.m3u8",
    "added": 1798038378000
   },
   {
@@ -699,7 +699,7 @@ window.STUDY_DATA = {
    "kind": "video",
    "title": "Human Eye and Colourful World L2",
    "sub": "Physics",
-   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/df4aad6929d24c36ba38879fa1bf5f8d/index.m3u8?start=1798124096&end=1798131281",
+   "fid": "https://dbil3go8szhu6.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4960144/179812832539628210315/179812832539628210315_8210315.m3u8",
    "added": 1798124081000
   },
   {
@@ -1143,7 +1143,7 @@ window.STUDY_DATA = {
    "kind": "video",
    "title": "Reproduction",
    "sub": "Biology",
-   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/df4aad6929d24c36ba38879fa1bf5f8d/index.m3u8?start=1798297688&end=1798304888",
+   "fid": "https://dbil3go8szhu6.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4961492/179830297356298210315/179830297356298210315_8210315.m3u8",
    "added": 1798297688000
   },
   {
@@ -1195,7 +1195,7 @@ window.STUDY_DATA = {
    "kind": "video",
    "title": "Reproduction L2",
    "sub": "Biology",
-   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/df4aad6929d24c36ba38879fa1bf5f8d/index.m3u8?start=1798642990&end=1798650190",
+   "fid": "https://dbil3go8szhu6.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4964218/179864816419608210315/179864816419608210315_8210315.m3u8",
    "added": 1798642990000
   },
   {
@@ -1213,7 +1213,7 @@ window.STUDY_DATA = {
    "kind": "video",
    "title": "Reproduction L3",
    "sub": "Biology",
-   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/df4aad6929d24c36ba38879fa1bf5f8d/index.m3u8?start=1798729627&end=1798736827",
+   "fid": "https://dbil3go8szhu6.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4964839/179873258480038210315/179873258480038210315_8210315.m3u8",
    "added": 1798729627000
   },
   {
@@ -1376,6 +1376,46 @@ window.STUDY_DATA = {
     "https://dylnd2lqy6eys.cloudfront.net/file_library/videos/vod_non_drm_ios/4961583/1798355894_1000998252640456/s/1798355175253_273207142181874340_video_VOD.m3u8"
    ],
    "added": 1797950000003
+  },
+  {
+   "id": "i1a299000068s37",
+   "subject": "science",
+   "kind": "pdf",
+   "folder": "NYQs",
+   "title": "Reproduction",
+   "sub": "Biology",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//3969033_161_NYQs%20How%20do%20Organisms%20Reproduce%20ABHAY%20%28Top%2025%29%20%283%29.pdf",
+   "added": 1798642990002
+  },
+  {
+   "id": "i1a299000069s38",
+   "subject": "science",
+   "kind": "pdf",
+   "folder": "Notes",
+   "title": "Reproduction L1",
+   "sub": "Biology",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//7861447_161_1%20%2816%29.pdf",
+   "added": 1798297688001
+  },
+  {
+   "id": "i1a299000070s39",
+   "subject": "science",
+   "kind": "pdf",
+   "folder": "Notes",
+   "title": "Reproduction L2",
+   "sub": "Biology",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//392100_148_1%20%281%29.pdf",
+   "added": 1798642990001
+  },
+  {
+   "id": "i1a299000071s40",
+   "subject": "science",
+   "kind": "pdf",
+   "folder": "Notes",
+   "title": "Reproduction L3",
+   "sub": "Biology",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//5884744_161_1%20%2820%29.pdf",
+   "added": 1798729627001
   }
  ]
 };
