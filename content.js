@@ -1223,6 +1223,14 @@ window.STUDY_DATA = {
    "title": "Trigonometry L1",
    "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/add3f5cf95c748ea91e6117fd6ca7607/index.m3u8?start=1798803679",
    "added": 1798803679000
+  },
+  {
+   "id": "i1a299000060m32",
+   "subject": "maths",
+   "kind": "video",
+   "title": "Trigonometry L2",
+   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/add3f5cf95c748ea91e6117fd6ca7607/index.m3u8?start=1798890367",
+   "added": 1798890367000
   }
  ]
 };
