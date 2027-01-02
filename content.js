@@ -1234,7 +1234,7 @@ window.STUDY_DATA = {
    "subject": "maths",
    "kind": "video",
    "title": "Trigonometry L2",
-   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/add3f5cf95c748ea91e6117fd6ca7607/index.m3u8?start=1798890382&end=1798897567",
+   "fid": "https://dbil3go8szhu6.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4965680/179889533782461664920/179889533782461664920_1664920.m3u8",
    "added": 1798890367000
   },
   {
@@ -1780,6 +1780,446 @@ window.STUDY_DATA = {
    "sub": "व्याकरण",
    "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//942811_148_%E0%A4%85%E0%A4%B2%E0%A4%82%E0%A4%95%E0%A4%BE%E0%A4%B0%20.pdf",
    "added": 1798269960000
+  },
+  {
+   "id": "i1a299000108e7",
+   "subject": "english",
+   "kind": "video",
+   "folder": "Textbook/Lectures",
+   "title": "Dust of Snow",
+   "sub": "First Flight",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/file_library/videos/vod_non_drm_ios/4620639/1764941929_9535118185160671/sunny/1764941866645_264429795352452400_video_VOD.m3u8",
+   "added": 1798701000001
+  },
+  {
+   "id": "i1a299000109e8",
+   "subject": "english",
+   "kind": "pdf",
+   "folder": "Textbook/Notes",
+   "title": "Dust of Snow",
+   "sub": "First Flight",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//532397_148_Dust%20of%20Snow%20.pdf",
+   "added": 1798701000002
+  },
+  {
+   "id": "i1a299000110e9",
+   "subject": "english",
+   "kind": "video",
+   "folder": "Textbook/Lectures",
+   "title": "Fire and Ice",
+   "sub": "First Flight",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/file_library/videos/vod_non_drm_ios/4626722/1765522898_6478190017505490/sunny/1765522823259_697646312682629200_video_VOD.m3u8",
+   "added": 1798701000003
+  },
+  {
+   "id": "i1a299000111e10",
+   "subject": "english",
+   "kind": "pdf",
+   "folder": "Textbook/Notes",
+   "title": "Fire and Ice",
+   "sub": "First Flight",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//6142139_148_Fire%20and%20Ice.pdf",
+   "added": 1798701000004
+  },
+  {
+   "id": "i1a299000112e11",
+   "subject": "english",
+   "kind": "video",
+   "folder": "Textbook/Lectures",
+   "title": "Nelson Mandela",
+   "sub": "First Flight",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/file_library/videos/vod_non_drm_ios/4626705/1765522840_6501940698151975/sunny/1765522468117_593105459707058200_video_VOD.m3u8",
+   "added": 1798701000005
+  },
+  {
+   "id": "i1a299000113e12",
+   "subject": "english",
+   "kind": "pdf",
+   "folder": "Textbook/Notes",
+   "title": "Nelson Mandela",
+   "sub": "First Flight",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//16888_148_Nelson%20Mandela.pdf",
+   "added": 1798701000006
+  },
+  {
+   "id": "i1a299000114e13",
+   "subject": "english",
+   "kind": "video",
+   "folder": "Textbook/Lectures",
+   "title": "Tiger in the Zoo",
+   "sub": "First Flight",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/file_library/videos/vod_non_drm_ios/4626709/1765522844_2424823616211960/sunny/1765522592988_707876747797158300_video_VOD.m3u8",
+   "added": 1798701000007
+  },
+  {
+   "id": "i1a299000115e14",
+   "subject": "english",
+   "kind": "pdf",
+   "folder": "Textbook/Notes",
+   "title": "Tiger in the Zoo",
+   "sub": "First Flight",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//5634531_148_Tiger%20in%20the%20Zoo.pdf",
+   "added": 1798701000008
+  },
+  {
+   "id": "i1a299000116e15",
+   "subject": "english",
+   "kind": "video",
+   "folder": "Textbook/Lectures",
+   "title": "The Ball Poem",
+   "sub": "First Flight",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/file_library/videos/vod_non_drm_ios/4626712/1765522880_3950322701316979/sunny/1765522632610_843023651588314000_video_VOD.m3u8",
+   "added": 1798701000009
+  },
+  {
+   "id": "i1a299000117e16",
+   "subject": "english",
+   "kind": "pdf",
+   "folder": "Textbook/Notes",
+   "title": "The Ball Poem",
+   "sub": "First Flight",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//95076_148_The%20ball%20poem.pdf",
+   "added": 1798701000010
+  },
+  {
+   "id": "i1a299000118e17",
+   "subject": "english",
+   "kind": "video",
+   "folder": "Textbook/Lectures",
+   "title": "Two Stories about Flying",
+   "sub": "First Flight",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/file_library/videos/vod_non_drm_ios/4626715/1765522881_6562084058600709/sunny/1765522644480_535252774849917060_video_VOD.m3u8",
+   "added": 1798701000011
+  },
+  {
+   "id": "i1a299000119e18",
+   "subject": "english",
+   "kind": "pdf",
+   "folder": "Textbook/Notes",
+   "title": "Two Stories about Flying",
+   "sub": "First Flight",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//4392672_148_Two%20Stories%20about%20Flying.pdf",
+   "added": 1798701000012
+  },
+  {
+   "id": "i1a299000120e19",
+   "subject": "english",
+   "kind": "video",
+   "folder": "Textbook/Lectures",
+   "title": "How to Tell Wild Animals",
+   "sub": "First Flight",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/file_library/videos/vod_non_drm_ios/4626718/1765522884_4271705491593086/sunny/1765522760282_736150612908142000_video_VOD.m3u8",
+   "added": 1798701000013
+  },
+  {
+   "id": "i1a299000121e20",
+   "subject": "english",
+   "kind": "pdf",
+   "folder": "Textbook/Notes",
+   "title": "How to Tell Wild Animals",
+   "sub": "First Flight",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//7255333_148_How%20to%20Tell%20Wild%20Animals.pdf",
+   "added": 1798701000014
+  },
+  {
+   "id": "i1a299000122e21",
+   "subject": "english",
+   "kind": "video",
+   "folder": "Textbook/Lectures",
+   "title": "From the Diary of Anne Frank",
+   "sub": "First Flight",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/file_library/videos/vod_non_drm_ios/4626720/1765522886_9270119943919346/sunny/1765522802872_111992003206776510_video_VOD.m3u8",
+   "added": 1798701000015
+  },
+  {
+   "id": "i1a299000123e22",
+   "subject": "english",
+   "kind": "pdf",
+   "folder": "Textbook/Notes",
+   "title": "From the Diary of Anne Frank",
+   "sub": "First Flight",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//1077153_148_From%20the%20Diary%20of%20Anne%20Frank.pdf",
+   "added": 1798701000016
+  },
+  {
+   "id": "i1a299000124e23",
+   "subject": "english",
+   "kind": "video",
+   "folder": "Textbook/Lectures",
+   "title": "Glimpses of India",
+   "sub": "First Flight",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/file_library/videos/vod_non_drm_ios/4626781/1765523400_7334450374428194/sunny/1765523140478_419196125864140200_video_VOD.m3u8",
+   "added": 1798701000017
+  },
+  {
+   "id": "i1a299000125e24",
+   "subject": "english",
+   "kind": "pdf",
+   "folder": "Textbook/Notes",
+   "title": "Glimpses of India",
+   "sub": "First Flight",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//2994175_148_Glimpses%20of%20India%20.pdf",
+   "added": 1798701000018
+  },
+  {
+   "id": "i1a299000126e25",
+   "subject": "english",
+   "kind": "video",
+   "folder": "Textbook/Lectures",
+   "title": "Amanda",
+   "sub": "First Flight",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/file_library/videos/vod_non_drm_ios/4626780/1765523399_5660590128514091/sunny/1765523115335_258173463373702400_video_VOD.m3u8",
+   "added": 1798701000019
+  },
+  {
+   "id": "i1a299000127e26",
+   "subject": "english",
+   "kind": "pdf",
+   "folder": "Textbook/Notes",
+   "title": "Amanda",
+   "sub": "First Flight",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//7331372_148_Amanda.pdf",
+   "added": 1798701000020
+  },
+  {
+   "id": "i1a299000128e27",
+   "subject": "english",
+   "kind": "video",
+   "folder": "Supplementary/Lectures",
+   "title": "A Triumph of Surgery",
+   "sub": "Footprints Without Feet",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/file_library/videos/vod_non_drm_ios/4626703/1765522838_8852504182151898/sunny/1765522461412_414873118380108800_video_VOD.m3u8",
+   "added": 1798701000021
+  },
+  {
+   "id": "i1a299000129e28",
+   "subject": "english",
+   "kind": "pdf",
+   "folder": "Supplementary/Notes",
+   "title": "A Triumph of Surgery",
+   "sub": "Footprints Without Feet",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//805780_148_A%20Triumph%20of%20Surgery.pdf",
+   "added": 1798701000022
+  },
+  {
+   "id": "i1a299000130e29",
+   "subject": "english",
+   "kind": "video",
+   "folder": "Supplementary/Lectures",
+   "title": "The Midnight Visitor",
+   "sub": "Footprints Without Feet",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/file_library/videos/vod_non_drm_ios/4626704/1765522839_6483391745290881/sunny/1765522465025_287624331915448320_video_VOD.m3u8",
+   "added": 1798701000023
+  },
+  {
+   "id": "i1a299000131e30",
+   "subject": "english",
+   "kind": "pdf",
+   "folder": "Supplementary/Notes",
+   "title": "The Midnight Visitor",
+   "sub": "Footprints Without Feet",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//2184182_148_The%20Midnight%20Visitor.pdf",
+   "added": 1798701000024
+  },
+  {
+   "id": "i1a299000132e31",
+   "subject": "english",
+   "kind": "video",
+   "folder": "Supplementary/Lectures",
+   "title": "The Thief's Story",
+   "sub": "Footprints Without Feet",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/file_library/videos/vod_non_drm_ios/4626710/1765522845_2516512422084803/sunny/1765522606482_103027149131600060_video_VOD.m3u8",
+   "added": 1798701000025
+  },
+  {
+   "id": "i1a299000133e32",
+   "subject": "english",
+   "kind": "pdf",
+   "folder": "Supplementary/Notes",
+   "title": "The Thief's Story",
+   "sub": "Footprints Without Feet",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//8779_148_The%20thief%20story.pdf",
+   "added": 1798701000026
+  },
+  {
+   "id": "i1a299000134e33",
+   "subject": "english",
+   "kind": "video",
+   "folder": "Supplementary/Lectures",
+   "title": "A Question of Trust",
+   "sub": "Footprints Without Feet",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/file_library/videos/vod_non_drm_ios/4626721/1765522887_2764794687898224/sunny/1765522814946_194981336333054080_video_VOD.m3u8",
+   "added": 1798701000027
+  },
+  {
+   "id": "i1a299000135e34",
+   "subject": "english",
+   "kind": "pdf",
+   "folder": "Supplementary/Notes",
+   "title": "A Question of Trust",
+   "sub": "Footprints Without Feet",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//5324928_148_A%20Question%20of%20Trust.pdf",
+   "added": 1798701000028
+  },
+  {
+   "id": "i1a299000136e35",
+   "subject": "english",
+   "kind": "video",
+   "folder": "Writing Skills/Lectures",
+   "title": "Formal Letter",
+   "sub": "Writing Skills",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/file_library/videos/vod_non_drm_ios/4626711/1765522865_2177870958281981/sunny/1765522615040_12899155435972164_video_VOD.m3u8",
+   "added": 1798701000029
+  },
+  {
+   "id": "i1a299000137e36",
+   "subject": "english",
+   "kind": "pdf",
+   "folder": "Writing Skills/Notes",
+   "title": "Formal Letter",
+   "sub": "Writing Skills",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//22017_148_Formal%20Letter%20%282%29.pdf",
+   "added": 1798701000030
+  },
+  {
+   "id": "i1a299000138e37",
+   "subject": "english",
+   "kind": "video",
+   "folder": "Reading Comprehension/Lectures",
+   "title": "Reading Comprehension",
+   "sub": "Reading",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/file_library/videos/vod_non_drm_ios/4626773/1765523386_6831794729140069/sunny/1765522988506_688391605913634800_video_VOD.m3u8",
+   "added": 1798701000031
+  },
+  {
+   "id": "i1a299000139e38",
+   "subject": "english",
+   "kind": "pdf",
+   "folder": "Reading Comprehension/Notes",
+   "title": "Reading Comprehension",
+   "sub": "Reading",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//6846813_148_Reading%20Cpmorehension%20%281%29.pdf",
+   "added": 1798701000032
+  },
+  {
+   "id": "i1a299000140e39",
+   "subject": "english",
+   "kind": "video",
+   "folder": "Grammar/Lectures",
+   "title": "Tenses",
+   "sub": "Grammar",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/file_library/videos/vod_non_drm_ios/4626716/1765522882_5087192429697316/sunny/1765522656042_38234405486650430_video_VOD.m3u8",
+   "added": 1798701000033
+  },
+  {
+   "id": "i1a299000141e40",
+   "subject": "english",
+   "kind": "pdf",
+   "folder": "Grammar/Notes",
+   "title": "Tenses",
+   "sub": "Grammar",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//6950217_148_Tenses%20%281%29.pdf",
+   "added": 1798701000034
+  },
+  {
+   "id": "i1a299000142e41",
+   "subject": "english",
+   "kind": "video",
+   "folder": "Grammar/Lectures",
+   "title": "Determiners",
+   "sub": "Grammar",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/file_library/videos/vod_non_drm_ios/4626708/1765522843_1457344539946869/sunny/1765522534930_412895136113083000_video_VOD.m3u8",
+   "added": 1798701000035
+  },
+  {
+   "id": "i1a299000143e42",
+   "subject": "english",
+   "kind": "pdf",
+   "folder": "Grammar/Notes",
+   "title": "Determiners",
+   "sub": "Grammar",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//520193_148_Determiners.pdf",
+   "added": 1798701000036
+  },
+  {
+   "id": "i1a299000144e43",
+   "subject": "english",
+   "kind": "video",
+   "folder": "Grammar/Lectures",
+   "title": "Modals",
+   "sub": "Grammar",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/file_library/videos/vod_non_drm_ios/4626775/1765523387_9156041766961430/sunny/1765523006388_178426485830812130_video_VOD.m3u8",
+   "added": 1798701000037
+  },
+  {
+   "id": "i1a299000145e44",
+   "subject": "english",
+   "kind": "pdf",
+   "folder": "Grammar/Notes",
+   "title": "Modals",
+   "sub": "Grammar",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//6614378_148_Models.pdf",
+   "added": 1798701000038
+  },
+  {
+   "id": "i1a299000146e45",
+   "subject": "english",
+   "kind": "video",
+   "folder": "Grammar/Lectures",
+   "title": "Reported Speech",
+   "sub": "Grammar",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/file_library/videos/vod_non_drm_ios/4626717/1765522883_4981201973184914/sunny/1765522719263_781731995225774100_video_VOD.m3u8",
+   "added": 1798701000039
+  },
+  {
+   "id": "i1a299000147e46",
+   "subject": "english",
+   "kind": "pdf",
+   "folder": "Grammar/Notes",
+   "title": "Reported Speech",
+   "sub": "Grammar",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//3447064_148_Reported%20Speech.pdf",
+   "added": 1798701000040
+  },
+  {
+   "id": "i1a299000148e47",
+   "subject": "english",
+   "kind": "video",
+   "folder": "Grammar/Lectures",
+   "title": "Error Correction",
+   "sub": "Grammar",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/file_library/videos/vod_non_drm_ios/4626719/1765522885_8697535471889932/sunny/1765522771303_839577328479071200_video_VOD.m3u8",
+   "added": 1798701000041
+  },
+  {
+   "id": "i1a299000149e48",
+   "subject": "english",
+   "kind": "pdf",
+   "folder": "Grammar/Notes",
+   "title": "Error Correction",
+   "sub": "Grammar",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//369432_148_Error%20Correction.pdf",
+   "added": 1798701000042
+  },
+  {
+   "id": "i1a299000150e49",
+   "subject": "english",
+   "kind": "video",
+   "folder": "Grammar/Lectures",
+   "title": "Subject-Verb Concord",
+   "sub": "Grammar",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/file_library/videos/vod_non_drm_ios/4626707/1765522842_9368113456549102/sunny/1765522518108_688314837561953500_video_VOD.m3u8",
+   "added": 1798701000043
+  },
+  {
+   "id": "i1a299000151e50",
+   "subject": "english",
+   "kind": "pdf",
+   "folder": "Grammar/Notes",
+   "title": "Subject-Verb Concord",
+   "sub": "Grammar",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//1162169_148_Subject-Verb%20Concord.pdf",
+   "added": 1798701000044
   }
  ]
 };
