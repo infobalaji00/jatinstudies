@@ -1600,6 +1600,186 @@ window.STUDY_DATA = {
    "sub": "Economics",
    "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//6536687_148_Globalisation%20%26%20Indian%20Economy%20All%20PYQs%20Topic-wise%20%281%29.pdf",
    "added": 1798892700006
+  },
+  {
+   "id": "i1a299000090h17",
+   "subject": "hindi",
+   "kind": "video",
+   "folder": "Kshitij/Lectures",
+   "title": "Ch-4 Utsah, At Nahi Rahi Hai",
+   "sub": "क्षितिज",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/file_library/videos/vod_non_drm_ios/4609036/1763811288_9112965569212646/sunny/1763804156706_452550857991475900_video_VOD.m3u8",
+   "added": 1798265220000
+  },
+  {
+   "id": "i1a299000091h18",
+   "subject": "hindi",
+   "kind": "pdf",
+   "folder": "Kshitij/Notes",
+   "title": "Ch-4 Utsah, At Nahi Rahi Hai",
+   "sub": "क्षितिज",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//110006_148_%E0%A4%AA%E0%A4%BE%E0%A4%A0%204%20%E0%A4%89%E0%A4%A4%E0%A5%8D%E0%A4%B8%E0%A4%BE%E0%A4%B9%2C%20%E0%A4%85%E0%A4%9F%20%E0%A4%A8%E0%A4%B9%E0%A5%80%E0%A4%82%20%E0%A4%B0%E0%A4%B9%E0%A5%80%20%E0%A4%B9%E0%A5%88%20%28%E0%A4%B8%E0%A5%82%E0%A4%B0%E0%A5%8D%E0%A4%AF%E0%A4%95%E0%A4%BE%E0%A4%82%E0%A4%A4%20%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A4%BE%E0%A4%A0%E0%A5%80%20%27%E0%A4%A8%E0%A4%BF%E0%A4%B0%E0%A4%BE%E0%A4%B2%E0%A4%BE%27%29-Crash%20Course%20%20Class%2010th%20Hindi.pdf",
+   "added": 1798265280000
+  },
+  {
+   "id": "i1a299000092h19",
+   "subject": "hindi",
+   "kind": "video",
+   "folder": "Kshitij/Lectures",
+   "title": "Ch-5 Yah Danturit Muskaan, Fasal",
+   "sub": "क्षितिज",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/file_library/videos/vod_non_drm_ios/4609165/1763819592_1923492177715143/sunny/1763811383722_555359253935245500_video_VOD.m3u8",
+   "added": 1798268100000
+  },
+  {
+   "id": "i1a299000093h20",
+   "subject": "hindi",
+   "kind": "pdf",
+   "folder": "Kshitij/Notes",
+   "title": "Ch-5 Yah Danturit Muskaan, Fasal",
+   "sub": "क्षितिज",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//3914720_148_%E0%A4%AA%E0%A4%BE%E0%A4%A0%205%20%E0%A4%AF%E0%A4%B9%20%E0%A4%A6%E0%A4%82%E0%A4%A4%E0%A5%81%E0%A4%B0%E0%A4%BF%E0%A4%A4%20%E0%A4%AE%E0%A5%81%E0%A4%B8%E0%A4%95%E0%A4%BE%E0%A4%A8%20%2C%E0%A4%AB%E0%A4%B8%E0%A4%B2%20%28%E0%A4%A8%E0%A4%BE%E0%A4%97%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%9C%E0%A5%81%E0%A4%A8%29%20Crash%20Course%20%20Class%2010th%20Hindi.pdf",
+   "added": 1798269660000
+  },
+  {
+   "id": "i1a299000094h21",
+   "subject": "hindi",
+   "kind": "video",
+   "folder": "Kshitij/Lectures",
+   "title": "Ch-6 Sangatkar",
+   "sub": "क्षितिज",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/file_library/videos/vod_non_drm_ios/4609166/1763819593_1235919020919647/sunny/1763812994803_170477057298469200_video_VOD.m3u8",
+   "added": 1798268160000
+  },
+  {
+   "id": "i1a299000095h22",
+   "subject": "hindi",
+   "kind": "pdf",
+   "folder": "Kshitij/Notes",
+   "title": "Ch-6 Sangatkar",
+   "sub": "क्षितिज",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//555492_148_%E0%A4%AA%E0%A4%BE%E0%A4%A0%206%20%E0%A4%B8%E0%A4%82%E0%A4%97%E0%A4%A4%E0%A4%95%E0%A4%BE%E0%A4%B0%20%28%E0%A4%AE%E0%A4%82%E0%A4%97%E0%A4%B2%E0%A5%87%E0%A4%B6%20%E0%A4%A1%E0%A4%AC%E0%A4%B0%E0%A4%BE%E0%A4%B2%29%20Crash%20Course%20%20Class%2010th%20Hindi.pdf",
+   "added": 1798269660001
+  },
+  {
+   "id": "i1a299000096h23",
+   "subject": "hindi",
+   "kind": "video",
+   "folder": "Kshitij/Lectures",
+   "title": "Ch-7 Netaji Ka Chashma",
+   "sub": "क्षितिज",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/file_library/videos/vod_non_drm_ios/4609168/1763819596_5014183704406205/sunny/1763817438134_754752721321543800_video_VOD.m3u8",
+   "added": 1798708740000
+  },
+  {
+   "id": "i1a299000097h24",
+   "subject": "hindi",
+   "kind": "pdf",
+   "folder": "Kshitij/Notes",
+   "title": "Ch-7 Netaji Ka Chashma",
+   "sub": "क्षितिज",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//4830224_148_%E0%A4%AA%E0%A4%BE%E0%A4%A0%20%207%20%E0%A4%A8%E0%A5%87%E0%A4%A4%E0%A4%BE%E0%A4%9C%E0%A5%80%20%E0%A4%95%E0%A4%BE%20%E0%A4%9A%E0%A4%B6%E0%A5%8D%E0%A4%AE%E0%A4%BE%20%28%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%AF%E0%A4%82%20%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%B6%29%20Crash%20Course%20%20Class%2010th%20Hindi.pdf",
+   "added": 1798708920000
+  },
+  {
+   "id": "i1a299000098h25",
+   "subject": "hindi",
+   "kind": "video",
+   "folder": "Kshitij/Lectures",
+   "title": "Ch-8 Balgobin Bhagat",
+   "sub": "क्षितिज",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/file_library/videos/vod_non_drm_ios/4609167/1763819595_3540422720996629/sunny/1763814884153_772190858756582800_video_VOD.m3u8",
+   "added": 1798708800000
+  },
+  {
+   "id": "i1a299000099h26",
+   "subject": "hindi",
+   "kind": "pdf",
+   "folder": "Kshitij/Notes",
+   "title": "Ch-8 Balgobin Bhagat",
+   "sub": "क्षितिज",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//3282573_148_%E0%A4%AA%E0%A4%BE%E0%A4%A0%208%20%E0%A4%AC%E0%A4%BE%E0%A4%B2%E0%A4%97%E0%A5%8B%E0%A4%AC%E0%A4%BF%E0%A4%A8%20%E0%A4%AD%E0%A4%97%E0%A4%A4%20%28%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%B5%E0%A5%83%E0%A4%95%E0%A5%8D%E0%A4%B7%20%E0%A4%AC%E0%A5%87%E0%A4%A8%E0%A5%80%E0%A4%AA%E0%A5%81%E0%A4%B0%E0%A5%80%29%20Crash%20Course%20%20Class%2010th%20Hindi.pdf",
+   "added": 1798708920001
+  },
+  {
+   "id": "i1a299000100h27",
+   "subject": "hindi",
+   "kind": "video",
+   "folder": "Kritika/Lectures",
+   "title": "Ch-2 Sana-Sana Hath Jodi",
+   "sub": "कृतिका",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/file_library/videos/vod_non_drm_ios/4609202/1763822291_4071173806793125/sunny/1763820789849_744233294294103900_video_VOD.m3u8",
+   "added": 1798265340000
+  },
+  {
+   "id": "i1a299000101h28",
+   "subject": "hindi",
+   "kind": "pdf",
+   "folder": "Kritika/Notes",
+   "title": "Ch-2 Sana-Sana Hath Jodi",
+   "sub": "कृतिका",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//6874700_148_%E0%A4%95%E0%A5%83%E0%A4%A4%E0%A4%BF%E0%A4%95%E0%A4%BE%20%E0%A4%AD%E0%A4%BE%E0%A4%97%202%20%E0%A4%AA%E0%A4%BE%E0%A4%A0%202%20%E0%A4%B8%E0%A4%BE%E0%A4%A8%E0%A4%BE-%E0%A4%B8%E0%A4%BE%E0%A4%A8%E0%A4%BE%20%E0%A4%B9%E0%A4%BE%E0%A4%A5%20%E0%A4%9C%E0%A5%8B%E0%A4%A1%E0%A4%BC%E0%A4%BF%20%28%E0%A4%AE%E0%A4%A7%E0%A5%81%20%E0%A4%95%E0%A4%BE%E0%A4%82%E0%A4%95%E0%A4%B0%E0%A4%BF%E0%A4%AF%E0%A4%BE%29.pdf",
+   "added": 1798265400000
+  },
+  {
+   "id": "i1a299000102h29",
+   "subject": "hindi",
+   "kind": "video",
+   "folder": "Kritika/Lectures",
+   "title": "Ch-3 Main Kyon Likhta Hoon",
+   "sub": "कृतिका",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/file_library/videos/vod_non_drm_ios/4609203/1763822292_9489775757480324/sunny/1763821813911_813412716569182300_video_VOD.m3u8",
+   "added": 1798268220000
+  },
+  {
+   "id": "i1a299000103h30",
+   "subject": "hindi",
+   "kind": "pdf",
+   "folder": "Kritika/Notes",
+   "title": "Ch-3 Main Kyon Likhta Hoon",
+   "sub": "कृतिका",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//7211484_148_%E0%A4%95%E0%A5%83%E0%A4%A4%E0%A4%BF%E0%A4%95%E0%A4%BE%20%E0%A4%AD%E0%A4%BE%E0%A4%97%202%20%E0%A4%AA%E0%A4%BE%E0%A4%A0%203%20%E0%A4%AE%E0%A5%88%E0%A4%82%20%E0%A4%95%E0%A5%8D%E0%A4%AF%E0%A5%8B%E0%A4%82%20%E0%A4%B2%E0%A4%BF%E0%A4%96%E0%A4%A4%E0%A4%BE%20%E0%A4%B9%E0%A5%82%E0%A4%81%20%28%E0%A4%85%E0%A4%9C%E0%A5%8D%E0%A4%9E%E0%A5%87%E0%A4%AF%29%20Crash%20Course%20%20Class%2010th%20Hindi.pdf",
+   "added": 1798269720000
+  },
+  {
+   "id": "i1a299000104h31",
+   "subject": "hindi",
+   "kind": "video",
+   "folder": "Grammar/Lectures",
+   "title": "Rachna ke Aadhar per Vakya Bhed",
+   "sub": "व्याकरण",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/file_library/videos/vod_non_drm_ios/4610106/1763983377_3340434072923344/sunny/1763983016665_692355850177168500_video_VOD.m3u8",
+   "added": 1798265820000
+  },
+  {
+   "id": "i1a299000105h32",
+   "subject": "hindi",
+   "kind": "pdf",
+   "folder": "Grammar/Notes",
+   "title": "Rachna ke Aadhar per Vakya Bhed",
+   "sub": "व्याकरण",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//5319522_148_%E0%A4%B0%E0%A4%9A%E0%A4%A8%E0%A4%BE%20%E0%A4%95%E0%A5%87%20%E0%A4%86%E0%A4%A7%E0%A4%BE%E0%A4%B0%20%E0%A4%AA%E0%A4%B0%20%E0%A4%B5%E0%A4%BE%E0%A4%95%E0%A5%8D%E0%A4%AF%20%E0%A4%AD%E0%A5%87%E0%A4%A6.pdf",
+   "added": 1798265880000
+  },
+  {
+   "id": "i1a299000106h33",
+   "subject": "hindi",
+   "kind": "video",
+   "folder": "Grammar/Lectures",
+   "title": "Alankar",
+   "sub": "व्याकरण",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/file_library/videos/vod_non_drm_ios/4610108/1763983379_5962284683450209/sunny/1763983321792_156907627616875420_video_VOD.m3u8",
+   "added": 1798268640000
+  },
+  {
+   "id": "i1a299000107h34",
+   "subject": "hindi",
+   "kind": "pdf",
+   "folder": "Grammar/Notes",
+   "title": "Alankar",
+   "sub": "व्याकरण",
+   "fid": "https://dylnd2lqy6eys.cloudfront.net/1770981347/admin_v2/content/pdf//942811_148_%E0%A4%85%E0%A4%B2%E0%A4%82%E0%A4%95%E0%A4%BE%E0%A4%B0%20.pdf",
+   "added": 1798269960000
   }
  ]
 };
