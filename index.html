@@ -160,6 +160,8 @@ dialog::backdrop{background:rgba(12,8,40,.62);backdrop-filter:blur(6px)}
 .player-stage iframe,.player-stage video{width:100%;height:100%;border:0;display:block;outline:none}
 .frame.pdf iframe{width:100%;height:100%;border:0;display:block;outline:none}
 .plyr{width:100%;height:100%}
+.verr{position:absolute;inset:0;z-index:20;display:grid;place-items:center;padding:24px;text-align:center;background:rgba(12,10,28,.92);color:#F2F0FF;font-size:.98rem;line-height:1.5}
+.verr b{display:block;font-family:var(--display);font-size:1.15rem;margin-bottom:6px;color:#FF7BB4}
 
 /* Visible left/right -10s / +10s buttons inside .player-main */
 .vskip{position:absolute;top:50%;transform:translateY(-50%);z-index:34;display:none;align-items:center;justify-content:center;
@@ -527,6 +529,10 @@ function resolveUrl(val){
     if(gh)return 'https://cdn.jsdelivr.net/gh/'+gh[1]+'/'+gh[2]+'@'+gh[3]+'/'+gh[4];
     var rawGh=s.match(/^https?:\/\/raw\.githubusercontent\.com\/([^\/]+)\/([^\/]+)\/([^\/]+)\/(.+)$/i);
     if(rawGh)return 'https://cdn.jsdelivr.net/gh/'+rawGh[1]+'/'+rawGh[2]+'@'+rawGh[3]+'/'+rawGh[4];
+    if(/\/out\/v1\/.*\.m3u8/i.test(s)&&!/[?&]end=/.test(s)){
+      var sm=s.match(/[?&]start=(\d+)/);
+      if(sm)s+=(s.indexOf('?')>-1?'&':'?')+'end='+(Number(sm[1])+7200);
+    }
     return s;
   }
   return 'https://drive.google.com/file/d/'+s+'/preview';
@@ -785,6 +791,14 @@ function cleanupStage(){
   playerStage.innerHTML='';
 }
 
+function showVideoError(msg){
+  updateControlsVisibility(false,!!(activeItem&&activeItem.questions&&activeItem.questions.length));
+  var box=document.createElement('div');
+  box.className='verr';
+  box.innerHTML='<div><b>Video unavailable</b><span>'+esc(msg)+'</span></div>';
+  playerStage.appendChild(box);
+}
+
 var PLYR_CONTROLS=['play-large','progress','current-time','duration','settings','fullscreen'];
 
 function renderVideoSource(rawSrc,title,isWsSol,onEnded){
@@ -801,8 +815,23 @@ function renderVideoSource(rawSrc,title,isWsSol,onEnded){
     videoEl.addEventListener('pause',showQBar);
     videoEl.addEventListener('play',showQBar);
     if(window.Hls&&Hls.isSupported()){
-      activeHls=new Hls({enableWorker:true,lowLatencyMode:true});
+      var recoveredMedia=false;
+      activeHls=new Hls({enableWorker:true,lowLatencyMode:false,startPosition:0});
       activeHls.loadSource(url);
+      activeHls.on(Hls.Events.ERROR,function(event,data){
+        if(!data||!data.fatal)return;
+        if(data.type===Hls.ErrorTypes.MEDIA_ERROR&&!recoveredMedia){
+          recoveredMedia=true;
+          try{activeHls.recoverMediaError()}catch(e){}
+          return;
+        }
+        var code=data.response&&data.response.code;
+        var msg=code===404
+          ?'This live recording expired from the 15-day server window (HTTP 404). Replace it with a permanent VOD link.'
+          :'This stream could not be loaded'+(code?' (HTTP '+code+')':'')+'. Check your internet or update the link.';
+        if(activeHls){try{activeHls.destroy()}catch(e){}activeHls=null}
+        showVideoError(msg);
+      });
       activeHls.on(Hls.Events.MANIFEST_PARSED,function(event,data){
         var availableQualities=data.levels.map(function(l){return l.height}).filter(function(v,i,a){return v&&a.indexOf(v)===i}).sort(function(a,b){return b-a});
         availableQualities.unshift(0);
@@ -817,6 +846,7 @@ function renderVideoSource(rawSrc,title,isWsSol,onEnded){
               options:availableQualities,
               forced:true,
               onChange:function(newQuality){
+                if(!activeHls)return;
                 if(newQuality===0){activeHls.currentLevel=-1}
                 else{
                   activeHls.levels.forEach(function(level,idx){
@@ -835,6 +865,9 @@ function renderVideoSource(rawSrc,title,isWsSol,onEnded){
       activeHls.attachMedia(videoEl);
     }else if(videoEl.canPlayType('application/vnd.apple.mpegurl')){
       videoEl.src=url;
+      videoEl.addEventListener('error',function(){
+        showVideoError('This stream has expired or failed to load.');
+      },{once:true});
       if(window.Plyr){
         activePlyr=new Plyr(videoEl,{
           autoplay:true,

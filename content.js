@@ -681,7 +681,7 @@ window.STUDY_DATA = {
    "kind": "video",
    "title": "Money and Credit L2",
    "sub": "Economics",
-   "fid": "https://dt5z057043aih.cloudfront.net/out/v1/54c39eb03d8e41f2a8378878c7515750/index.m3u8?start=1798027417",
+   "fid": "https://dt5z057043aih.cloudfront.net/out/v1/54c39eb03d8e41f2a8378878c7515750/index.m3u8?start=1798027432&end=1798034617",
    "added": 1798027417000
   },
   {
@@ -690,7 +690,7 @@ window.STUDY_DATA = {
    "kind": "video",
    "title": "Human Eye and Colourful World L1",
    "sub": "Physics",
-   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/df4aad6929d24c36ba38879fa1bf5f8d/index.m3u8?start=1798038378",
+   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/df4aad6929d24c36ba38879fa1bf5f8d/index.m3u8?start=1798038378&end=1798045578",
    "added": 1798038378000
   },
   {
@@ -699,7 +699,7 @@ window.STUDY_DATA = {
    "kind": "video",
    "title": "Human Eye and Colourful World L2",
    "sub": "Physics",
-   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/df4aad6929d24c36ba38879fa1bf5f8d/index.m3u8?start=1798124081",
+   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/df4aad6929d24c36ba38879fa1bf5f8d/index.m3u8?start=1798124096&end=1798131281",
    "added": 1798124081000
   },
   {
@@ -1134,7 +1134,7 @@ window.STUDY_DATA = {
    "kind": "video",
    "title": "Money and Credit L2",
    "sub": "Economics",
-   "fid": "https://dt5z057043aih.cloudfront.net/out/v1/54c39eb03d8e41f2a8378878c7515750/index_4.m3u8?start=1798285513",
+   "fid": "https://dt5z057043aih.cloudfront.net/out/v1/54c39eb03d8e41f2a8378878c7515750/index_4.m3u8?start=1798285528&end=1798292713",
    "added": 1798285513000
   },
   {
@@ -1143,7 +1143,7 @@ window.STUDY_DATA = {
    "kind": "video",
    "title": "Reproduction",
    "sub": "Biology",
-   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/df4aad6929d24c36ba38879fa1bf5f8d/index.m3u8?start=1798297688",
+   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/df4aad6929d24c36ba38879fa1bf5f8d/index.m3u8?start=1798297688&end=1798304888",
    "added": 1798297688000
   },
   {
@@ -1152,7 +1152,7 @@ window.STUDY_DATA = {
    "kind": "video",
    "title": "Gender, Religion and Caste",
    "sub": "Civics",
-   "fid": "https://dt5z057043aih.cloudfront.net/out/v1/54c39eb03d8e41f2a8378878c7515750/index.m3u8?start=1798458441",
+   "fid": "https://dt5z057043aih.cloudfront.net/out/v1/54c39eb03d8e41f2a8378878c7515750/index.m3u8?start=1798458441&end=1798465641",
    "added": 1798458441000
   },
   {
@@ -1160,7 +1160,7 @@ window.STUDY_DATA = {
    "subject": "maths",
    "kind": "video",
    "title": "Arithmetic Progressions L2",
-   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/add3f5cf95c748ea91e6117fd6ca7607/index.m3u8?start=1798470381",
+   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/add3f5cf95c748ea91e6117fd6ca7607/index.m3u8?start=1798470396&end=1798477581",
    "added": 1798470381000
   },
   {
@@ -1169,7 +1169,7 @@ window.STUDY_DATA = {
    "kind": "video",
    "title": "Water Resources",
    "sub": "Geography",
-   "fid": "https://dt5z057043aih.cloudfront.net/out/v1/54c39eb03d8e41f2a8378878c7515750/index.m3u8?start=1798544535",
+   "fid": "https://dt5z057043aih.cloudfront.net/out/v1/54c39eb03d8e41f2a8378878c7515750/index.m3u8?start=1798544550&end=1798551735",
    "added": 1798544535000
   },
   {
@@ -1177,7 +1177,7 @@ window.STUDY_DATA = {
    "subject": "maths",
    "kind": "video",
    "title": "Arithmetic Progressions L3",
-   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/add3f5cf95c748ea91e6117fd6ca7607/index.m3u8?start=1798556741",
+   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/add3f5cf95c748ea91e6117fd6ca7607/index.m3u8?start=1798556756&end=1798563941",
    "added": 1798556741000
   },
   {
@@ -1186,7 +1186,7 @@ window.STUDY_DATA = {
    "kind": "video",
    "title": "The Making of a Global World",
    "sub": "History",
-   "fid": "https://dt5z057043aih.cloudfront.net/out/v1/54c39eb03d8e41f2a8378878c7515750/index.m3u8?start=1798631244",
+   "fid": "https://dt5z057043aih.cloudfront.net/out/v1/54c39eb03d8e41f2a8378878c7515750/index.m3u8?start=1798631259&end=1798638444",
    "added": 1798631244000
   },
   {
@@ -1195,7 +1195,7 @@ window.STUDY_DATA = {
    "kind": "video",
    "title": "Reproduction L2",
    "sub": "Biology",
-   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/df4aad6929d24c36ba38879fa1bf5f8d/index.m3u8?start=1798642990",
+   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/df4aad6929d24c36ba38879fa1bf5f8d/index.m3u8?start=1798642990&end=1798650190",
    "added": 1798642990000
   },
   {
@@ -1204,7 +1204,7 @@ window.STUDY_DATA = {
    "kind": "video",
    "title": "Globalisation and the Indian Economy L1",
    "sub": "Economics",
-   "fid": "https://dt5z057043aih.cloudfront.net/out/v1/54c39eb03d8e41f2a8378878c7515750/index.m3u8?start=1798717447",
+   "fid": "https://dt5z057043aih.cloudfront.net/out/v1/54c39eb03d8e41f2a8378878c7515750/index.m3u8?start=1798717447&end=1798724647",
    "added": 1798717447000
   },
   {
@@ -1213,7 +1213,7 @@ window.STUDY_DATA = {
    "kind": "video",
    "title": "Reproduction L3",
    "sub": "Biology",
-   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/df4aad6929d24c36ba38879fa1bf5f8d/index.m3u8?start=1798729627",
+   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/df4aad6929d24c36ba38879fa1bf5f8d/index.m3u8?start=1798729627&end=1798736827",
    "added": 1798729627000
   },
   {
@@ -1221,7 +1221,7 @@ window.STUDY_DATA = {
    "subject": "maths",
    "kind": "video",
    "title": "Trigonometry L1",
-   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/add3f5cf95c748ea91e6117fd6ca7607/index.m3u8?start=1798803679",
+   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/add3f5cf95c748ea91e6117fd6ca7607/index.m3u8?start=1798803694&end=1798810879",
    "added": 1798803679000
   },
   {
@@ -1229,7 +1229,7 @@ window.STUDY_DATA = {
    "subject": "maths",
    "kind": "video",
    "title": "Trigonometry L2",
-   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/add3f5cf95c748ea91e6117fd6ca7607/index.m3u8?start=1798890367",
+   "fid": "https://d1oxe6vjn5slmc.cloudfront.net/out/v1/add3f5cf95c748ea91e6117fd6ca7607/index.m3u8?start=1798890382&end=1798897567",
    "added": 1798890367000
   }
  ]
